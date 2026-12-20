@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Privacy Policy – QwikPDF</title>
+  <meta name="description" content="QwikPDF Privacy Policy. Your files are never uploaded to any server. All PDF processing happens entirely in your browser.">
+
+  <link rel="canonical" href="https://qwikpdf.com/pages/privacy.html">
+  <link rel="icon" href="/img/favicon.png" type="image/x-icon">
+  <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --g:    #01796f;
+      --gd:   #015f57;
+      --ga:   #00a896;
+      --gl:   #e6f4f3;
+      --gxl:  #f0faf9;
+      --bdr:  #cde3e1;
+      --tx:   #152a27;
+      --mu:   #4a7a77;
+      --white: #ffffff;
+      --r:    14px;
+      --shadow: 0 4px 24px rgba(1,121,111,.10), 0 1px 6px rgba(0,0,0,.05);
+      --shadow-lg: 0 12px 48px rgba(1,121,111,.15), 0 2px 10px rgba(0,0,0,.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--tx);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--g); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bdr);
+    }
+    .nav-inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      height: 58px; gap: 16px;
+    }
+    .nav-logo {
+      display: flex; align-items: center;
+      gap: 9px; text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo-icon {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, var(--g), var(--ga));
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon i { color: #fff; font-size: 13px; }
+    .nav-logo-text { font-size: .95rem; font-weight: 700; color: var(--tx); letter-spacing: -.02em; }
+    .nav-logo-text span { color: var(--g); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      font-size: .82rem; font-weight: 600; color: var(--mu);
+      padding: 5px 11px; border-radius: 7px; border: 1px solid transparent;
+      transition: all .15s; white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--g); background: var(--gxl);
+      border-color: var(--bdr); text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--g) !important; color: #fff !important;
+      border-color: var(--gd) !important; padding: 6px 14px !important;
+    }
+    .nav-cta:hover { background: var(--gd) !important; }
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 4px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 20px; height: 2px;
+      background: var(--tx); border-radius: 2px; transition: all .2s;
+    }
+    .nav-mobile-links {
+      display: none; flex-direction: column; gap: 2px;
+      padding: 10px 24px 14px; border-top: 1px solid var(--bdr); background: var(--white);
+    }
+    .nav-mobile-links.open { display: flex; }
+    .nav-mobile-links a {
+      font-size: .9rem; font-weight: 600; color: var(--tx);
+      padding: 9px 12px; border-radius: 8px; transition: background .12s;
+    }
+    .nav-mobile-links a:hover { background: var(--gxl); text-decoration: none; }
+    .nav-mobile-links .nav-cta {
+      background: var(--g) !important; color: #fff !important;
+      text-align: center; margin-top: 4px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--g) 0%, var(--gd) 100%);
+      padding: 64px 0 56px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,.06) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,.04) 0%, transparent 50%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; font-size: .75rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 50px; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: #fff; line-height: 1.2;
+      margin-bottom: 12px; position: relative;
+    }
+    .hero p {
+      font-size: clamp(.88rem, 2vw, 1rem);
+      color: rgba(255,255,255,.82);
+      max-width: 500px; margin: 0 auto;
+      line-height: 1.7; position: relative;
+    }
+
+    /* ── MAIN ── */
+    main { flex: 1; padding: 64px 0 80px; }
+
+    /* Privacy grid layout */
+    .privacy-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      position: sticky;
+      top: 78px;
+      background: var(--gxl);
+      border: 1.5px solid var(--bdr);
+      border-radius: var(--r);
+      padding: 22px 20px;
+    }
+    .toc-title {
+      font-size: .7rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--mu); margin-bottom: 14px;
+    }
+    .toc a {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .82rem; font-weight: 500; color: var(--mu);
+      padding: 7px 10px; border-radius: 8px;
+      transition: all .12s; margin-bottom: 2px;
+    }
+    .toc a:hover {
+      background: var(--gl); color: var(--g); text-decoration: none;
+    }
+    .toc a i { font-size: 10px; flex-shrink: 0; }
+
+    /* Policy content */
+    .policy-card {
+      background: var(--white);
+      border: 1.5px solid var(--bdr);
+      border-radius: var(--r);
+      padding: 44px 48px;
+      box-shadow: var(--shadow);
+    }
+
+    .policy-meta {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--bdr);
+    }
+    .policy-meta-icon {
+      width: 44px; height: 44px;
+      background: var(--gl); border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--g); font-size: 18px; flex-shrink: 0;
+    }
+    .policy-meta-text { font-size: .82rem; color: var(--mu); }
+    .policy-meta-text strong { display: block; color: var(--tx); font-size: .88rem; }
+
+    /* Privacy highlight box */
+    .privacy-highlight {
+      background: var(--gxl);
+      border: 1.5px solid var(--bdr);
+      border-left: 4px solid var(--g);
+      border-radius: var(--r);
+      padding: 20px 24px;
+      margin-bottom: 36px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .privacy-highlight i { color: var(--g); font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+    .privacy-highlight p { font-size: .9rem; color: var(--mu); line-height: 1.7; margin: 0; }
+    .privacy-highlight strong { color: var(--tx); }
+
+    /* Section headings */
+    .policy-section { margin-bottom: 40px; scroll-margin-top: 90px; }
+    .policy-section:last-child { margin-bottom: 0; }
+
+    .policy-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem; color: var(--tx);
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--bdr);
+    }
+    .policy-section h2 i {
+      width: 32px; height: 32px;
+      background: var(--gl); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--g); font-size: 13px; flex-shrink: 0;
+    }
+
+    .policy-section h3 {
+      font-size: .95rem; font-weight: 700;
+      color: var(--tx); margin: 18px 0 8px;
+    }
+
+    .policy-section p {
+      font-size: .9rem; color: #3a5552;
+      line-height: 1.8; margin-bottom: 12px;
+    }
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-section ul {
+      list-style: none;
+      padding: 0; margin: 0 0 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .policy-section ul li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: .9rem; color: #3a5552; line-height: 1.65;
+    }
+    .policy-section ul li::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--g); flex-shrink: 0; margin-top: 8px;
+    }
+
+    /* Contact inline */
+    .contact-inline {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--gxl); border: 1px solid var(--bdr);
+      border-radius: 8px; padding: 8px 14px;
+      font-size: .88rem; font-weight: 600; color: var(--g);
+      margin-top: 8px; transition: all .15s;
+    }
+    .contact-inline:hover { background: var(--gl); border-color: var(--g); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    .site-footer { background: var(--tx); padding: 48px 0 28px; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 48px; padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand p { font-size: .83rem; color: rgba(255,255,255,.55); line-height: 1.7; margin-top: 12px; max-width: 260px; }
+    .footer-logo { display: flex; align-items: center; gap: 9px; }
+    .footer-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .footer-logo-icon i { color: #fff; font-size: 13px; }
+    .footer-logo-text { font-size: .95rem; font-weight: 700; color: #fff; }
+    .footer-col h4 { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+    .footer-col a { display: block; font-size: .85rem; color: rgba(255,255,255,.65); margin-bottom: 9px; transition: color .12s; }
+    .footer-col a:hover { color: #fff; text-decoration: none; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; gap: 16px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.35); }
+    .footer-security { font-size: .75rem; color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 8px 14px; display: flex; align-items: center; gap: 7px; }
+    .footer-security i { color: var(--ga); font-size: 11px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .privacy-layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .policy-card { padding: 32px 28px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .policy-card { padding: 24px 20px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      main { padding: 44px 0 60px; }
+      .hero { padding: 52px 0 44px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-file-pdf"></i></div>
+        <span class="nav-logo-text">Qwik<span>PDF</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+        <a href="/blog">Blog</a>
+        <a href="./privacy.html" class="active">Privacy</a>
+        <a href="/" class="nav-cta"><i class="fas fa-arrow-left" style="font-size:10px;"></i> Back to Editor</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-links" id="navMobileLinks">
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+    <a href="/blog">Blog</a>
+    <a href="./journey.html">Our Story</a>
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="./terms.html">Terms of Service</a>
+    <a href="/" class="nav-cta">← Back to PDF Editor</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><i class="fas fa-shield-alt" style="font-size:9px;"></i> Your Privacy Matters</div>
+    <h1>Privacy Policy</h1>
+    <p>We built QwikPDF so your files never leave your device. Here's exactly how we handle your data.</p>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="container">
+    <div class="privacy-layout">
+
+      <!-- Sidebar TOC -->
+      <aside class="toc">
+        <div class="toc-title">Contents</div>
+        <a href="#intro"><i class="fas fa-chevron-right"></i> Introduction</a>
+        <a href="#data-collected"><i class="fas fa-chevron-right"></i> What We Collect</a>
+        <a href="#files"><i class="fas fa-chevron-right"></i> Your PDF Files</a>
+        <a href="#usage"><i class="fas fa-chevron-right"></i> How We Use Data</a>
+        <a href="#security"><i class="fas fa-chevron-right"></i> Data Security</a>
+        <a href="#cookies"><i class="fas fa-chevron-right"></i> Cookies</a>
+        <a href="#third-party"><i class="fas fa-chevron-right"></i> Third Parties</a>
+        <a href="#children"><i class="fas fa-chevron-right"></i> Children</a>
+        <a href="#changes"><i class="fas fa-chevron-right"></i> Policy Changes</a>
+        <a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a>
+      </aside>
+
+      <!-- Policy content -->
+      <div class="policy-card">
+
+        <!-- Meta -->
+        <div class="policy-meta">
+          <div class="policy-meta-icon"><i class="fas fa-file-alt"></i></div>
+          <div class="policy-meta-text">
+            <strong>QwikPDF Privacy Policy</strong>
+            Last updated: January 1, 2026 &nbsp;·&nbsp; Effective immediately
+          </div>
+        </div>
+
+        <!-- Key takeaway -->
+        <div class="privacy-highlight">
+          <i class="fas fa-lock"></i>
+          <p><strong>The short version:</strong> Your PDF files are processed entirely inside your browser. They are never uploaded to any server, never stored remotely, and never seen by us. We do not sell your data. We do not share your data. This policy explains the rest.</p>
+        </div>
+
+        <!-- 1. Introduction -->
+        <div class="policy-section" id="intro">
+          <h2><i class="fas fa-info-circle"></i> 1. Introduction</h2>
+          <p>Welcome to QwikPDF ("we," "our," or "us"). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard information when you visit <strong>qwikpdf.com</strong> and use our PDF editing tools.</p>
+          <p>By using QwikPDF, you agree to the practices described in this policy. If you do not agree, please discontinue use of the service.</p>
+        </div>
+
+        <!-- 2. What We Collect -->
+        <div class="policy-section" id="data-collected">
+          <h2><i class="fas fa-database"></i> 2. What We Collect</h2>
+          <h3>Anonymous Usage Statistics</h3>
+          <p>We may collect anonymised, non-identifiable usage data to help us understand how the service is being used and to improve it. This may include:</p>
+          <ul>
+            <li>Browser type and version</li>
+            <li>Operating system</li>
+            <li>General geographic region (country level only, via analytics)</li>
+            <li>Pages visited and features used</li>
+            <li>Error reports — these never contain any file content</li>
+          </ul>
+          <h3>What We Do NOT Collect</h3>
+          <ul>
+            <li>Your name, email address, or any personal identifiers — unless you contact us directly</li>
+            <li>The content of any PDF file you open or process</li>
+            <li>Any payment information — QwikPDF is free and has no payment system</li>
+          </ul>
+        </div>
+
+        <!-- 3. Your PDF Files -->
+        <div class="policy-section" id="files">
+          <h2><i class="fas fa-file-pdf"></i> 3. Your PDF Files</h2>
+          <p>This is the most important section of this policy. When you use QwikPDF to edit, merge, split, compress, sign, or convert a PDF:</p>
+          <ul>
+            <li>Your file is opened and processed <strong>entirely within your browser</strong> using local JavaScript</li>
+            <li>Your file is <strong>never uploaded</strong> to our servers or any third-party server</li>
+            <li>Your file is <strong>never stored</strong> remotely at any point during or after processing</li>
+            <li>Temporary data may be held in your browser's local memory (IndexedDB or memory cache) during the session and is automatically cleared when you close the tab</li>
+            <li>We have <strong>no technical ability</strong> to access, read, or retrieve your documents</li>
+          </ul>
+          <p>This architecture was a deliberate design decision. We chose browser-based processing specifically so that user privacy is guaranteed by design, not just by policy.</p>
+        </div>
+
+        <!-- 4. How We Use Data -->
+        <div class="policy-section" id="usage">
+          <h2><i class="fas fa-chart-bar"></i> 4. How We Use Data</h2>
+          <p>The limited anonymous data we collect is used only to:</p>
+          <ul>
+            <li>Understand how users interact with the tools so we can improve them</li>
+            <li>Identify and fix bugs or performance issues</li>
+            <li>Measure which features are most used to guide development priorities</li>
+            <li>Monitor overall service stability and uptime</li>
+          </ul>
+          <p>We do not use your data for advertising profiling, do not sell it to third parties, and do not use it for any purpose beyond service improvement.</p>
+        </div>
+
+        <!-- 5. Data Security -->
+        <div class="policy-section" id="security">
+          <h2><i class="fas fa-shield-alt"></i> 5. Data Security</h2>
+          <p>Because all file processing occurs locally in your browser and no file data is ever transmitted to us, the risk surface for your documents is minimal by design. For the limited anonymous analytics data we do collect:</p>
+          <ul>
+            <li>Data is transmitted over HTTPS (encrypted in transit)</li>
+            <li>We use reputable analytics providers with their own security standards</li>
+            <li>No personally identifiable information is included in analytics data</li>
+          </ul>
+        </div>
+
+        <!-- 6. Cookies -->
+        <div class="policy-section" id="cookies">
+          <h2><i class="fas fa-cookie-bite"></i> 6. Cookies</h2>
+          <p>QwikPDF may use minimal cookies or browser storage for the following purposes:</p>
+          <ul>
+            <li><strong>Analytics:</strong> Anonymous session data via Google Analytics to understand usage patterns</li>
+            <li><strong>Preferences:</strong> Remembering tool settings you have configured (stored locally in your browser)</li>
+            <li><strong>Performance:</strong> Caching assets so the tool loads faster on return visits</li>
+          </ul>
+          <p>We do not use advertising cookies, tracking cookies, or any cookies that profile your behaviour across other websites.</p>
+        </div>
+
+        <!-- 7. Third Parties -->
+        <div class="policy-section" id="third-party">
+          <h2><i class="fas fa-external-link-alt"></i> 7. Third-Party Services</h2>
+          <p>QwikPDF uses a small number of third-party services to operate:</p>
+          <ul>
+            <li><strong>Google Analytics</strong> — anonymous usage statistics. Subject to Google's Privacy Policy.</li>
+            <li><strong>Google Fonts / Font Awesome</strong> — font and icon delivery via CDN. No personal data is collected by these services through our use.</li>
+            <li><strong>Firebase</strong> — may be used for anonymous crash and error reporting.</li>
+          </ul>
+          <p>None of these services receive any PDF file content. We do not use any advertising networks that track users across the web.</p>
+        </div>
+
+        <!-- 8. Children -->
+        <div class="policy-section" id="children">
+          <h2><i class="fas fa-child"></i> 8. Children's Privacy</h2>
+          <p>QwikPDF is a general-purpose document tool and is not directed at children under the age of 13. We do not knowingly collect any personal information from children. If you believe a child has submitted personal information to us, please contact us and we will remove it promptly.</p>
+        </div>
+
+        <!-- 9. Policy Changes -->
+        <div class="policy-section" id="changes">
+          <h2><i class="fas fa-history"></i> 9. Changes to This Policy</h2>
+          <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page. We encourage you to review this page periodically. Continued use of QwikPDF after any changes constitutes your acceptance of the updated policy.</p>
+          <p>Significant changes that affect how your data is handled will be noted prominently on this page.</p>
+        </div>
+
+        <!-- 10. Contact -->
+        <div class="policy-section" id="contact">
+          <h2><i class="fas fa-envelope"></i> 10. Contact Us</h2>
+          <p>If you have any questions, concerns, or requests regarding this Privacy Policy or how your data is handled, please get in touch:</p>
+          <a href="mailto:info@qwikpdf.com" class="contact-inline">
+            <i class="fas fa-envelope"></i> info@qwikpdf.com
+          </a>
+          <p style="margin-top:14px;">Or visit our <a href="./contact.html">Contact page</a> for more ways to reach us. We respond to all privacy-related enquiries within 48 hours.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fas fa-file-pdf"></i></div>
+          <span class="footer-logo-text">QwikPDF</span>
+        </div>
+        <p>Free browser-based PDF editor with 20+ tools. Your files never leave your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact</a>
+        <a href="./journey.html">Our Story</a>
+        <a href="/blog">Blog</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 qwikpdf.com · All rights reserved.</p>
+      <div class="footer-security">
+        <i class="fas fa-shield-alt"></i>
+        Files never uploaded · 100% browser-based · GDPR friendly
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var hamburger = document.getElementById('navHamburger');
+  var mobileLinks = document.getElementById('navMobileLinks');
+  hamburger.addEventListener('click', function () {
+    mobileLinks.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

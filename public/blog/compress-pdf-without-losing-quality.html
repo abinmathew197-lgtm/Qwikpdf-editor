@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="content-language" content="en">
+  <meta name="robots" content="index, follow">
+  <title>How to Compress a PDF Without Losing Quality — Free Methods for Every Device</title>
+  <meta name="description" content="Need to reduce a PDF file size without losing quality? Here are the fastest free methods for every device — browser, Mac, Windows, and mobile — with no Adobe required.">
+  <meta name="keywords" content="compress pdf without losing quality, reduce pdf file size, how to compress pdf, pdf compressor free, shrink pdf">
+
+  <meta property="og:title" content="How to Compress a PDF Without Losing Quality — Free Methods for Every Device">
+  <meta property="og:description" content="Step-by-step guide to compressing a PDF on any device without sacrificing quality. Free tools, no Adobe needed, including browser-based, Mac, Windows, and mobile options.">
+  <meta property="og:url" content="https://qwikpdf.com/blog/how-to-compress-pdf-without-losing-quality.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://qwikpdf.com/img/preview-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Compress a PDF Without Losing Quality">
+  <meta name="twitter:description" content="The fastest free ways to compress a PDF without losing quality — on any device, no Adobe required.">
+  <meta name="twitter:image" content="https://qwikpdf.com/img/preview-image.png">
+
+  <link rel="canonical" href="https://qwikpdf.com/blog/how-to-compress-pdf-without-losing-quality.html">
+  <link rel="icon" href="/img/favicon.png" type="image/x-icon">
+  <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How to Compress a PDF Without Losing Quality — Free Methods for Every Device",
+    "description": "A step-by-step guide to reducing PDF file size using free tools on any device — browser, Mac, Windows, and mobile — without needing Adobe Acrobat.",
+    "author": { "@type": "Organization", "name": "QwikPDF" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QwikPDF",
+      "logo": { "@type": "ImageObject", "url": "https://qwikpdf.com/img/favicon.png" }
+    },
+    "datePublished": "2026-01-01",
+    "dateModified": "2026-01-01",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://qwikpdf.com/blog/how-to-compress-pdf-without-losing-quality.html"
+    }
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --g:    #01796f;
+      --gd:   #015f57;
+      --ga:   #00a896;
+      --gl:   #e6f4f3;
+      --gxl:  #f0faf9;
+      --bdr:  #cde3e1;
+      --tx:   #152a27;
+      --mu:   #4a7a77;
+      --white: #ffffff;
+      --r:    14px;
+      --shadow: 0 4px 24px rgba(1,121,111,.10), 0 1px 6px rgba(0,0,0,.05);
+      --shadow-lg: 0 12px 48px rgba(1,121,111,.15), 0 2px 10px rgba(0,0,0,.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--tx); background: var(--white);
+      line-height: 1.65; overflow-x: hidden;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+
+    a { color: var(--g); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── NAV ── */
+    .site-nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--bdr); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-icon i { color: #fff; font-size: 13px; }
+    .nav-logo-text { font-size: .95rem; font-weight: 700; color: var(--tx); letter-spacing: -.02em; }
+    .nav-logo-text span { color: var(--g); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a { font-size: .82rem; font-weight: 600; color: var(--mu); padding: 5px 11px; border-radius: 7px; border: 1px solid transparent; transition: all .15s; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--g); background: var(--gxl); border-color: var(--bdr); text-decoration: none; }
+    .nav-cta { background: var(--g) !important; color: #fff !important; border-color: var(--gd) !important; padding: 6px 14px !important; }
+    .nav-cta:hover { background: var(--gd) !important; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { display: block; width: 20px; height: 2px; background: var(--tx); border-radius: 2px; }
+    .nav-mobile-links { display: none; flex-direction: column; gap: 2px; padding: 10px 24px 14px; border-top: 1px solid var(--bdr); background: var(--white); }
+    .nav-mobile-links.open { display: flex; }
+    .nav-mobile-links a { font-size: .9rem; font-weight: 600; color: var(--tx); padding: 9px 12px; border-radius: 8px; transition: background .12s; }
+    .nav-mobile-links a:hover { background: var(--gxl); text-decoration: none; }
+    .nav-mobile-links .nav-cta { background: var(--g) !important; color: #fff !important; text-align: center; margin-top: 4px; }
+
+    /* ── HERO ── */
+    .hero { background: linear-gradient(135deg, var(--g) 0%, var(--gd) 100%); padding: 64px 0 56px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,.06) 0%, transparent 60%), radial-gradient(circle at 80% 20%, rgba(255,255,255,.04) 0%, transparent 50%); }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 5px 14px; border-radius: 50px; margin-bottom: 18px; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(1.6rem, 4vw, 2.7rem); color: #fff; line-height: 1.2; margin-bottom: 14px; position: relative; max-width: 800px; margin-left: auto; margin-right: auto; }
+    .hero-meta { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 18px; position: relative; }
+    .hero-meta span { font-size: .8rem; color: rgba(255,255,255,.75); display: flex; align-items: center; gap: 6px; }
+
+    /* ── LAYOUT ── */
+    main { flex: 1; padding: 60px 0 80px; }
+    .article-layout { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: start; }
+
+    /* TOC */
+    .toc { position: sticky; top: 78px; background: var(--gxl); border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 22px 20px; }
+    .toc-title { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mu); margin-bottom: 14px; }
+    .toc a { display: flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 500; color: var(--mu); padding: 6px 10px; border-radius: 8px; transition: all .12s; margin-bottom: 2px; }
+    .toc a:hover { background: var(--gl); color: var(--g); text-decoration: none; }
+    .toc a i { font-size: 9px; flex-shrink: 0; }
+
+    /* Article */
+    .article-body { min-width: 0; }
+    .summary-box { background: var(--gxl); border: 1.5px solid var(--bdr); border-left: 4px solid var(--g); border-radius: var(--r); padding: 22px 26px; margin-bottom: 44px; display: flex; align-items: flex-start; gap: 14px; }
+    .summary-box i { color: var(--g); font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+    .summary-box p { font-size: .92rem; color: var(--mu); line-height: 1.75; margin: 0; }
+    .summary-box strong { color: var(--tx); }
+
+    .article-section { margin-bottom: 52px; scroll-margin-top: 90px; }
+    .article-section:last-child { margin-bottom: 0; }
+    .section-label-inline { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--g); background: var(--gl); padding: 3px 10px; border-radius: 50px; margin-bottom: 10px; }
+    .article-section h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--tx); margin-bottom: 16px; line-height: 1.25; padding-bottom: 12px; border-bottom: 2px solid var(--bdr); }
+    .article-section h3 { font-size: 1rem; font-weight: 700; color: var(--tx); margin: 22px 0 10px; }
+    .article-section p { font-size: .93rem; color: #3a5552; line-height: 1.85; margin-bottom: 14px; }
+    .article-section p:last-child { margin-bottom: 0; }
+    .article-section ul, .article-section ol { list-style: none; padding: 0; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .article-section ul li, .article-section ol li { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; color: #3a5552; line-height: 1.7; }
+    .article-section ul li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--g); flex-shrink: 0; margin-top: 9px; }
+    .article-section ol { counter-reset: item; }
+    .article-section ol li { counter-increment: item; }
+    .article-section ol li::before { content: counter(item); min-width: 22px; height: 22px; background: var(--g); color: #fff; border-radius: 50%; font-size: .72rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 3px; }
+
+    /* Method cards */
+    .method-card { background: var(--white); border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 28px 26px; margin: 24px 0; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .method-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--g), var(--ga)); }
+    .method-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .method-num { min-width: 36px; height: 36px; background: linear-gradient(135deg, var(--g), var(--ga)); color: #fff; border-radius: 10px; font-size: .85rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .method-card-header h3 { font-size: 1.05rem; font-weight: 700; color: var(--tx); margin: 0; }
+    .method-card p { font-size: .9rem; color: #3a5552; line-height: 1.8; margin-bottom: 12px; }
+    .method-card p:last-child { margin-bottom: 0; }
+    .method-steps { background: var(--gxl); border: 1px solid var(--bdr); border-radius: 10px; padding: 16px 18px; margin-top: 16px; }
+    .method-steps-title { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--g); margin-bottom: 12px; }
+    .method-steps ol { gap: 10px; margin: 0; }
+    .method-steps ol li { font-size: .88rem; color: #3a5552; }
+    .method-steps ol li::before { min-width: 20px; height: 20px; font-size: .68rem; }
+
+    /* Tags */
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { display: inline-flex; align-items: center; gap: 5px; font-size: .74rem; font-weight: 600; padding: 4px 10px; border-radius: 50px; }
+    .tag-green { background: var(--gl); color: var(--g); border: 1px solid var(--bdr); }
+    .tag-red { background: #fff0f0; color: #c53030; border: 1px solid #fcc; }
+    .tag-amber { background: #fff8e6; color: #b45309; border: 1px solid #f0c040; }
+
+    /* Use-case cards */
+    .usecase-list { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+    .usecase-item { display: flex; align-items: flex-start; gap: 14px; background: var(--white); border: 1.5px solid var(--bdr); border-radius: 10px; padding: 16px 18px; }
+    .usecase-icon { min-width: 36px; height: 36px; background: var(--gl); border-radius: 9px; color: var(--g); font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .usecase-item h5 { font-size: .9rem; font-weight: 700; color: var(--tx); margin-bottom: 5px; }
+    .usecase-item p { font-size: .86rem; color: var(--mu); line-height: 1.65; margin: 0; }
+
+    /* Compression visual */
+    .compress-diagram { background: var(--gxl); border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 28px 24px; margin: 24px 0; text-align: center; }
+    .compress-diagram-title { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mu); margin-bottom: 20px; }
+    .compress-row { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .compress-file { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .compress-bar { width: 72px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; font-size: .7rem; font-weight: 800; color: #fff; transition: all .3s; }
+    .compress-bar-before { height: 100px; background: linear-gradient(180deg, #c53030, #e05050); }
+    .compress-bar-after  { height: 44px;  background: linear-gradient(180deg, var(--g), var(--ga)); }
+    .compress-bar-label { font-size: .78rem; font-weight: 700; color: var(--mu); }
+    .compress-arrow { font-size: 1.6rem; color: var(--g); font-weight: 700; }
+    .compress-saving { margin-top: 16px; display: inline-block; background: var(--gl); border: 1px solid var(--bdr); border-radius: 50px; font-size: .8rem; font-weight: 700; color: var(--g); padding: 5px 16px; }
+
+    /* Compression level picker */
+    .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+    .level-card { background: var(--white); border: 1.5px solid var(--bdr); border-radius: 12px; padding: 18px 16px; text-align: center; }
+    .level-card-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .level-card h4 { font-size: .88rem; font-weight: 700; color: var(--tx); margin-bottom: 6px; }
+    .level-card p { font-size: .8rem; color: var(--mu); line-height: 1.6; margin: 0; }
+    .level-card.recommended { border-color: var(--g); background: var(--gxl); }
+    .level-badge { display: inline-block; font-size: .65rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--g); background: var(--gl); border: 1px solid var(--bdr); border-radius: 50px; padding: 2px 8px; margin-bottom: 8px; }
+
+    /* Banners */
+    .banner { border-radius: var(--r); padding: 18px 22px; margin: 20px 0; display: flex; align-items: flex-start; gap: 14px; }
+    .banner-info { background: var(--gxl); border: 1.5px solid var(--bdr); }
+    .banner-warn { background: #fff8e6; border: 1.5px solid #f0c040; }
+    .banner-info i { color: var(--g); font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+    .banner-warn i { color: #c87a00; font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+    .banner p { font-size: .9rem; line-height: 1.75; margin: 0; color: #3a5552; }
+    .banner strong { color: var(--tx); }
+
+    /* Comparison table */
+    .article-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: .87rem; }
+    .article-table th { background: var(--g); color: #fff; padding: 11px 14px; text-align: left; font-weight: 600; font-size: .79rem; }
+    .article-table td { padding: 10px 14px; border-bottom: 1px solid var(--bdr); color: #3a5552; line-height: 1.55; vertical-align: top; }
+    .article-table tr:nth-child(even) td { background: var(--gxl); }
+    .article-table tr:hover td { background: var(--gl); }
+    .check { color: #01796f; font-weight: 700; }
+    .cross { color: #c53030; font-weight: 700; }
+    .partial { color: #b45309; font-weight: 700; }
+
+    /* CTA */
+    .article-cta { background: linear-gradient(135deg, var(--g), var(--gd)); border-radius: var(--r); padding: 44px 40px; text-align: center; margin-top: 52px; position: relative; overflow: hidden; }
+    .article-cta::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.06); }
+    .article-cta h3 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: #fff; margin-bottom: 10px; position: relative; }
+    .article-cta p { font-size: .92rem; color: rgba(255,255,255,.82); margin-bottom: 24px; position: relative; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--g); font-size: .9rem; font-weight: 700; padding: 12px 28px; border-radius: 50px; transition: all .18s; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+    .cta-btn:hover { background: var(--gxl); transform: translateY(-2px); text-decoration: none; }
+
+    /* Footer */
+    .site-footer { background: var(--tx); padding: 48px 0 28px; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-brand p { font-size: .83rem; color: rgba(255,255,255,.55); line-height: 1.7; margin-top: 12px; max-width: 260px; }
+    .footer-logo { display: flex; align-items: center; gap: 9px; }
+    .footer-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .footer-logo-icon i { color: #fff; font-size: 13px; }
+    .footer-logo-text { font-size: .95rem; font-weight: 700; color: #fff; }
+    .footer-col h4 { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+    .footer-col a { display: block; font-size: .85rem; color: rgba(255,255,255,.65); margin-bottom: 9px; transition: color .12s; }
+    .footer-col a:hover { color: #fff; text-decoration: none; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; gap: 16px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.35); }
+    .footer-security { font-size: .75rem; color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 8px 14px; display: flex; align-items: center; gap: 7px; }
+    .footer-security i { color: var(--ga); font-size: 11px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .article-layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .level-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .article-cta { padding: 36px 24px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      main { padding: 44px 0 60px; }
+      .hero { padding: 52px 0 44px; }
+      .compress-row { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-file-pdf"></i></div>
+        <span class="nav-logo-text">Qwik<span>PDF</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/pages/about.html">About</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="https://qwikpdf.com/blog/blog.html" class="active">Blog</a>
+        <a href="/pages/privacy.html">Privacy</a>
+        <a href="/" class="nav-cta"><i class="fas fa-arrow-left" style="font-size:10px;"></i> Back to Editor</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-links" id="navMobileLinks">
+    <a href="/pages/about.html">About</a>
+    <a href="/pages/contact.html">Contact</a>
+    <a href="https://qwikpdf.com/blog/blog.html">Blog</a>
+    <a href="/pages/privacy.html">Privacy Policy</a>
+    <a href="/pages/terms.html">Terms of Service</a>
+    <a href="/" class="nav-cta">← Back to PDF Editor</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><i class="fas fa-compress-alt" style="font-size:9px;"></i> Step-by-Step Guide</div>
+    <h1>How to Compress a PDF Without Losing Quality — Free Methods for Every Device</h1>
+    <div class="hero-meta">
+      <span><i class="fas fa-calendar-alt"></i> January 2026</span>
+      <span><i class="fas fa-clock"></i> 8 min read</span>
+      <span><i class="fas fa-tag"></i> How-To</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="container">
+    <div class="article-layout">
+
+      <!-- TOC -->
+      <aside class="toc">
+        <div class="toc-title">In This Article</div>
+        <a href="#why-compress"><i class="fas fa-chevron-right"></i> Why Compress a PDF?</a>
+        <a href="#how-compression-works"><i class="fas fa-chevron-right"></i> How PDF Compression Works</a>
+        <a href="#method-browser"><i class="fas fa-chevron-right"></i> Method 1: Browser Tool</a>
+        <a href="#method-mac"><i class="fas fa-chevron-right"></i> Method 2: Mac Preview</a>
+        <a href="#method-windows"><i class="fas fa-chevron-right"></i> Method 3: Windows</a>
+        <a href="#method-mobile"><i class="fas fa-chevron-right"></i> Method 4: Mobile</a>
+        <a href="#method-libreoffice"><i class="fas fa-chevron-right"></i> Method 5: LibreOffice</a>
+        <a href="#comparison"><i class="fas fa-chevron-right"></i> Side-by-Side Comparison</a>
+        <a href="#tips"><i class="fas fa-chevron-right"></i> Tips &amp; Edge Cases</a>
+        <a href="#conclusion"><i class="fas fa-chevron-right"></i> Conclusion</a>
+      </aside>
+
+      <!-- Article -->
+      <article class="article-body">
+
+        <div class="summary-box">
+          <i class="fas fa-lightbulb"></i>
+          <p><strong>The short answer:</strong> The fastest way to compress a PDF on any device — without visibly losing quality — is a browser-based tool with smart compression settings. A good compressor strips hidden bloat (metadata, duplicate fonts, redundant color profiles) before touching image quality, so the result looks identical but is dramatically smaller. This guide covers the best free methods for every device.</p>
+        </div>
+
+        <!-- Why compress -->
+        <div class="article-section" id="why-compress">
+          <span class="section-label-inline">The Context</span>
+          <h2>Why You'd Need to Compress a PDF</h2>
+          <p>PDF files can balloon to surprisingly large sizes — a scanned contract might be 15MB, an exported report with embedded images could hit 50MB, and a brochure with high-resolution photos might exceed 100MB. That causes real problems: email attachments get rejected (most providers cap at 10–25MB), upload forms time out, cloud storage fills up, and mobile data usage spikes.</p>
+          <p>Compressing a PDF reduces the file size so it's easier to share, store, and upload — without changing the content or making the document look worse to the reader. Done correctly, the compressed version is indistinguishable from the original at normal reading sizes. Done poorly, images look blurry and text goes fuzzy.</p>
+          <p>The difference between "losing quality" and "not losing quality" comes down to how the compression is applied — and which settings you choose. This guide explains exactly what to do.</p>
+
+          <div class="compress-diagram">
+            <div class="compress-diagram-title">What smart PDF compression looks like</div>
+            <div class="compress-row">
+              <div class="compress-file">
+                <div class="compress-bar compress-bar-before">18 MB</div>
+                <div class="compress-bar-label">Before</div>
+              </div>
+              <div class="compress-arrow">→</div>
+              <div class="compress-file">
+                <div class="compress-bar compress-bar-after">4 MB</div>
+                <div class="compress-bar-label">After</div>
+              </div>
+            </div>
+            <div class="compress-saving">~78% smaller · visually identical · same content</div>
+          </div>
+
+          <div class="banner banner-info">
+            <i class="fas fa-info-circle"></i>
+            <p><strong>What actually takes up space in a PDF?</strong> Embedded images are almost always the biggest culprit — especially in scanned documents. Other contributors include embedded fonts (particularly large custom typefaces), metadata, color profiles, and hidden layers from the original design software. A smart compressor targets these in order, images last.</p>
+          </div>
+        </div>
+
+        <!-- How compression works -->
+        <div class="article-section" id="how-compression-works">
+          <span class="section-label-inline">The Science</span>
+          <h2>How PDF Compression Works (And What "Lossless" Means)</h2>
+          <p>Not all PDF compression is the same. There are two fundamentally different types, and choosing between them determines whether your document keeps its quality.</p>
+
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-icon"><i class="fas fa-check-circle"></i></div>
+              <div>
+                <h5>Lossless compression — no quality reduction</h5>
+                <p>Removes structural bloat: duplicate objects, embedded metadata, unused font subsets, redundant color profiles, and hidden layers from design software. The visual content is completely unchanged. This is always safe and should always be applied first. Typical savings: 10–40%.</p>
+              </div>
+            </div>
+            <div class="usecase-item">
+              <div class="usecase-icon"><i class="fas fa-sliders-h"></i></div>
+              <div>
+                <h5>Lossy compression — trades quality for size</h5>
+                <p>Resamples images to a lower resolution or applies JPEG compression to embedded photos. The file gets much smaller, but images lose detail — most noticeable in photos and high-detail graphics. At a moderate setting (e.g. 150 DPI for a screen document), the difference is invisible on screen and acceptable for most print uses.</p>
+              </div>
+            </div>
+          </div>
+
+          <p>The right strategy for most people is to apply lossless compression first, then apply only light lossy compression to images if the file still needs to be smaller. Many browser tools automate this for you by offering "quality levels" that internally tune both types of compression together.</p>
+
+          <div class="level-grid">
+            <div class="level-card">
+              <div class="level-card-icon">📄</div>
+              <h4>Low Compression</h4>
+              <p>Lossless only. Maximum visual quality. Best for contracts, legal documents, and archiving.</p>
+            </div>
+            <div class="level-card recommended">
+              <div class="level-badge">Recommended</div>
+              <div class="level-card-icon">⚖️</div>
+              <h4>Medium Compression</h4>
+              <p>Lossless + light image resampling. Visually identical for most uses. Best for emailing and sharing.</p>
+            </div>
+            <div class="level-card">
+              <div class="level-card-icon">🗜️</div>
+              <h4>High Compression</h4>
+              <p>Aggressive image reduction. Best for scanned documents sent for quick review, not archiving.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Method 1: Browser -->
+        <div class="article-section" id="method-browser">
+          <span class="section-label-inline">Method 1</span>
+          <h2>Browser-Based PDF Tool (Fastest, Any Device)</h2>
+
+          <div class="method-card">
+            <div class="method-card-header">
+              <div class="method-num">1</div>
+              <h3>Use QwikPDF's Compress Tool</h3>
+            </div>
+            <p>The quickest and most controllable way to compress a PDF — on any device and any operating system — is a browser-based tool. You upload the file, choose a compression level, and download the smaller result in seconds. No installation, no account, no subscription.</p>
+            <p>QwikPDF's compressor processes your file entirely in your browser. Your PDF is never sent to a server, which matters for anyone working with sensitive or confidential documents. The tool applies smart lossless optimisation first, then gives you optional control over image quality so you can decide how much compression is acceptable for your use case.</p>
+            <p>This method works identically on Windows, Mac, Linux, iPhone, iPad, and Android — anything with a modern browser.</p>
+
+            <div class="method-steps">
+              <div class="method-steps-title">How to do it</div>
+              <ol>
+                <li>Go to <strong>qwikpdf.com</strong> and select the <strong>Compress PDF</strong> tool</li>
+                <li>Upload your PDF by dragging it into the window or clicking to browse your device</li>
+                <li>Choose a compression level: <strong>Low</strong> (lossless only), <strong>Medium</strong> (recommended), or <strong>High</strong> (maximum size reduction)</li>
+                <li>Click <strong>Compress PDF</strong> and wait a moment while the file is optimised</li>
+                <li>Review the reported file size reduction, then click <strong>Download</strong> to save the compressed PDF</li>
+              </ol>
+            </div>
+
+            <div class="banner banner-info" style="margin-top:16px;">
+              <i class="fas fa-info-circle"></i>
+              <p><strong>Pro tip:</strong> If your compressed file is still larger than expected, check whether the original PDF is already compressed. PDFs that were previously processed by Adobe Distiller or another compressor may have very little structural bloat left — the only remaining size comes from the images themselves, which require lossy compression to reduce further.</p>
+            </div>
+
+            <div class="tag-row">
+              <span class="tag tag-green"><i class="fas fa-check"></i> Works on any device</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> Compression level control</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> No account required</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> Files stay on your device</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> Free, no watermarks</span>
+              <span class="tag tag-amber"><i class="fas fa-exclamation"></i> Needs internet connection</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Method 2: Mac Preview -->
+        <div class="article-section" id="method-mac">
+          <span class="section-label-inline">Method 2</span>
+          <h2>Mac Preview — Built Into Every Mac</h2>
+
+          <div class="method-card">
+            <div class="method-card-header">
+              <div class="method-num">2</div>
+              <h3>Compress a PDF Using Preview on macOS</h3>
+            </div>
+            <p>Mac users can reduce PDF file size without downloading anything — Preview, the built-in PDF viewer, includes a "Reduce File Size" quartz filter that applies compression when you export. It's fast, offline, and keeps your file on your device.</p>
+            <p>The caveat: Preview's built-in filter is fairly aggressive and can make images look noticeably worse, particularly on documents with high-quality photos. For text-heavy PDFs, it works well. For photo-heavy documents, the browser-based tool gives you better control over the quality trade-off.</p>
+            <p>macOS Ventura and later also allow you to adjust the compression level more precisely by duplicating and modifying the quartz filter — an advanced option covered in the tip below.</p>
+
+            <div class="method-steps">
+              <div class="method-steps-title">How to do it</div>
+              <ol>
+                <li>Open your PDF in <strong>Preview</strong> (double-click the file)</li>
+                <li>Go to <strong>File → Export as PDF</strong> (not "Save As")</li>
+                <li>In the export dialog, click the <strong>Quartz Filter</strong> dropdown</li>
+                <li>Select <strong>Reduce File Size</strong> from the list</li>
+                <li>Choose a save location and click <strong>Save</strong> — the compressed version is created as a new file</li>
+              </ol>
+            </div>
+
+            <div class="banner banner-warn">
+              <i class="fas fa-exclamation-triangle"></i>
+              <p><strong>Quality warning:</strong> Preview's "Reduce File Size" filter can heavily downsample images to 72 DPI, which may make photos look blurry. Always compare the output with the original before sending. If the quality drop is unacceptable, use a browser tool with a gentler medium compression setting instead.</p>
+            </div>
+
+            <div class="tag-row">
+              <span class="tag tag-green"><i class="fas fa-check"></i> Already on every Mac</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> No internet required</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> Creates a new file — original preserved</span>
+              <span class="tag tag-red"><i class="fas fa-times"></i> Mac only</span>
+              <span class="tag tag-red"><i class="fas fa-times"></i> Can over-compress images</span>
+              <span class="tag tag-amber"><i class="fas fa-exclamation"></i> No quality level control</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Method 3: Windows -->
+        <div class="article-section" id="method-windows">
+          <span class="section-label-inline">Method 3</span>
+          <h2>Windows — Microsoft Edge &amp; Print to PDF</h2>
+
+          <div class="method-card">
+            <div class="method-card-header">
+              <div class="method-num">3</div>
+              <h3>Use Microsoft Edge to Re-Export a PDF</h3>
+            </div>
+            <p>Windows doesn't include a built-in PDF compressor, but Microsoft Edge — the default browser on every modern Windows PC — can open and re-export PDF files, which sometimes reduces file size by re-rendering the document without its original bloat. It's not as powerful as a dedicated compressor, but it requires absolutely nothing to install and costs nothing.</p>
+            <p>This approach works best on PDFs that were exported from tools like Microsoft Word or Google Docs, where structural overhead is the main contributor to file size. It's less effective on scanned PDFs dominated by image data.</p>
+
+            <div class="method-steps">
+              <div class="method-steps-title">How to do it</div>
+              <ol>
+                <li>Open your PDF in <strong>Microsoft Edge</strong> (right-click the file → Open With → Microsoft Edge)</li>
+                <li>Press <strong>Ctrl + P</strong> to open the print dialog</li>
+                <li>Under <strong>Printer</strong>, select <strong>Microsoft Print to PDF</strong></li>
+                <li>Set <strong>Pages</strong> to <strong>All</strong> to include the whole document</li>
+                <li>Click <strong>Print</strong>, choose a filename and save location, then click <strong>Save</strong></li>
+                <li>Compare the output file size with the original to see the reduction</li>
+              </ol>
+            </div>
+
+            <div class="banner banner-warn">
+              <i class="fas fa-exclamation-triangle"></i>
+              <p><strong>Limitation:</strong> Printing to PDF re-renders the document, which means text sharpness may drop slightly and interactive elements (hyperlinks, form fields) will be stripped. For documents where these matter, a dedicated browser-based compressor is a better option.</p>
+            </div>
+
+            <div class="tag-row">
+              <span class="tag tag-green"><i class="fas fa-check"></i> Built into Windows</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> No installation needed</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> Works offline</span>
+              <span class="tag tag-amber"><i class="fas fa-exclamation"></i> Results vary — not always smaller</span>
+              <span class="tag tag-red"><i class="fas fa-times"></i> Strips hyperlinks and form fields</span>
+              <span class="tag tag-red"><i class="fas fa-times"></i> No compression level control</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Method 4: Mobile -->
+        <div class="article-section" id="method-mobile">
+          <span class="section-label-inline">Method 4</span>
+          <h2>Mobile — iPhone, iPad &amp; Android</h2>
+
+          <div class="method-card">
+            <div class="method-card-header">
+              <div class="method-num">4</div>
+              <h3>Compress a PDF on a Phone or Tablet</h3>
+            </div>
+            <p>Compressing a PDF on mobile is straightforward with a browser-based tool — the same QwikPDF approach from Method 1 works perfectly in Safari or Chrome on iOS and Android. Open the site in your phone's browser, upload the PDF, choose a compression level, and download the result directly to your device.</p>
+            <p>For iOS users who need a fully offline option, the Shortcuts app can automate basic PDF compression using the built-in "Make PDF" action, though it offers less control than a dedicated tool and results vary by document type.</p>
+
+            <div class="method-steps">
+              <div class="method-steps-title">How to do it on iPhone / iPad (browser method)</div>
+              <ol>
+                <li>Open <strong>Safari</strong> and go to <strong>qwikpdf.com</strong></li>
+                <li>Select the <strong>Compress PDF</strong> tool</li>
+                <li>Tap <strong>Upload PDF</strong> and choose your file from Files, iCloud Drive, or another location</li>
+                <li>Select your preferred compression level and tap <strong>Compress PDF</strong></li>
+                <li>Tap <strong>Download</strong> — the file saves to your Downloads folder or Files app</li>
+              </ol>
+            </div>
+
+            <div class="method-steps" style="margin-top:12px;">
+              <div class="method-steps-title">How to do it on Android (browser method)</div>
+              <ol>
+                <li>Open <strong>Chrome</strong> on your Android device and go to <strong>qwikpdf.com</strong></li>
+                <li>Tap <strong>Compress PDF</strong> and upload your file from local storage or Google Drive</li>
+                <li>Choose a compression level and tap <strong>Compress PDF</strong></li>
+                <li>Tap <strong>Download</strong> to save the result to your device</li>
+              </ol>
+            </div>
+
+            <div class="tag-row">
+              <span class="tag tag-green"><i class="fas fa-check"></i> Works on iOS and Android</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> No app install needed (browser method)</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> Full compression level control</span>
+              <span class="tag tag-amber"><i class="fas fa-exclamation"></i> Requires internet connection</span>
+              <span class="tag tag-amber"><i class="fas fa-exclamation"></i> Large files may be slow on older devices</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Method 5: LibreOffice -->
+        <div class="article-section" id="method-libreoffice">
+          <span class="section-label-inline">Method 5</span>
+          <h2>LibreOffice — Free Desktop Software</h2>
+
+          <div class="method-card">
+            <div class="method-card-header">
+              <div class="method-num">5</div>
+              <h3>Export a Compressed PDF from LibreOffice</h3>
+            </div>
+            <p>LibreOffice — the free, open-source office suite available on Windows, Mac, and Linux — can open certain PDF files and export them with compression settings applied. It gives you fine-grained control over image resolution and JPEG quality when exporting, making it a good choice for power users who work offline and need repeatable results.</p>
+            <p>LibreOffice works best on PDFs that originated from text documents or presentations. For scanned PDFs (which are essentially images in a PDF wrapper), the results are less predictable. It's also a large download (~300MB) if you don't already have it installed.</p>
+
+            <div class="method-steps">
+              <div class="method-steps-title">How to do it</div>
+              <ol>
+                <li>Open <strong>LibreOffice Draw</strong> and go to <strong>File → Open</strong> to load your PDF</li>
+                <li>Once open, go to <strong>File → Export as PDF</strong></li>
+                <li>In the PDF export dialog, click the <strong>Images</strong> tab</li>
+                <li>Reduce the <strong>JPEG compression quality</strong> (try 70–80% for a good quality/size balance) and set image resolution to <strong>150 DPI</strong> for screen use or <strong>200 DPI</strong> for print</li>
+                <li>In the <strong>General</strong> tab, check <strong>Reduce Image Resolution</strong> if available</li>
+                <li>Click <strong>Export</strong> and choose a filename — the compressed PDF is saved as a new file</li>
+              </ol>
+            </div>
+
+            <div class="tag-row">
+              <span class="tag tag-green"><i class="fas fa-check"></i> Completely free</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> Works fully offline</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> Windows, Mac &amp; Linux</span>
+              <span class="tag tag-green"><i class="fas fa-check"></i> Fine-grained image quality control</span>
+              <span class="tag tag-amber"><i class="fas fa-exclamation"></i> Large download (~300MB)</span>
+              <span class="tag tag-amber"><i class="fas fa-exclamation"></i> Not ideal for scanned PDFs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison -->
+        <div class="article-section" id="comparison">
+          <span class="section-label-inline">Side-by-Side</span>
+          <h2>All Five Methods Compared</h2>
+          <p>Here's how each method stacks up across the factors that matter most when choosing how to compress a PDF without losing quality:</p>
+
+          <div style="overflow-x:auto; margin: 20px 0;">
+            <table class="article-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Quality Control</th>
+                  <th>Works Offline</th>
+                  <th>Install Required</th>
+                  <th>Privacy</th>
+                  <th>Scanned PDFs</th>
+                  <th>Best For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>QwikPDF (Browser)</strong></td>
+                  <td class="check">✓ 3 levels</td>
+                  <td class="cross">✗ No</td>
+                  <td class="check">None</td>
+                  <td class="check">Client-side</td>
+                  <td class="check">✓ Yes</td>
+                  <td>Any device, any OS</td>
+                </tr>
+                <tr>
+                  <td><strong>Mac Preview</strong></td>
+                  <td class="cross">✗ Fixed filter</td>
+                  <td class="check">✓ Yes</td>
+                  <td class="check">Built-in</td>
+                  <td class="check">Local</td>
+                  <td class="partial">~ Moderate</td>
+                  <td>Mac, text-heavy PDFs</td>
+                </tr>
+                <tr>
+                  <td><strong>Windows (Edge / Print)</strong></td>
+                  <td class="cross">✗ None</td>
+                  <td class="check">✓ Yes</td>
+                  <td class="check">Built-in</td>
+                  <td class="check">Local</td>
+                  <td class="cross">✗ Poor</td>
+                  <td>Windows, quick jobs</td>
+                </tr>
+                <tr>
+                  <td><strong>Mobile (iOS/Android)</strong></td>
+                  <td class="check">✓ 3 levels</td>
+                  <td class="partial">~ Varies</td>
+                  <td class="check">None (browser)</td>
+                  <td class="check">Client-side</td>
+                  <td class="check">✓ Yes</td>
+                  <td>On-the-go compression</td>
+                </tr>
+                <tr>
+                  <td><strong>LibreOffice</strong></td>
+                  <td class="check">✓ Fine-grained</td>
+                  <td class="check">✓ Yes</td>
+                  <td class="partial">Required</td>
+                  <td class="check">Local</td>
+                  <td class="partial">~ Limited</td>
+                  <td>Offline power users</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="article-section" id="tips">
+          <span class="section-label-inline">Good to Know</span>
+          <h2>Tips and Edge Cases Worth Knowing</h2>
+
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-icon"><i class="fas fa-copy"></i></div>
+              <div>
+                <h5>Always Keep the Original</h5>
+                <p>Before compressing, keep a copy of the unmodified file. Compression is generally a one-way street — once images are downsampled, that detail is gone. Good file hygiene means keeping an archive copy at original quality and using compressed versions only for sharing and emailing.</p>
+              </div>
+            </div>
+            <div class="usecase-item">
+              <div class="usecase-icon"><i class="fas fa-search"></i></div>
+              <div>
+                <h5>Check the Output Before Sending</h5>
+                <p>After compressing, open the output file and zoom in to 100% on any important images, logos, or charts. Compression artifacts are easiest to spot at full zoom. If a company logo looks pixelated or a chart's labels are unreadable, increase the quality setting and re-compress.</p>
+              </div>
+            </div>
+            <div class="usecase-item">
+              <div class="usecase-icon"><i class="fas fa-file-image"></i></div>
+              <div>
+                <h5>Scanned PDFs vs. Digital PDFs</h5>
+                <p>Scanned PDFs are essentially a series of photos inside a PDF wrapper — every page is an image. Compression on these documents directly reduces image quality. For archiving scanned documents, stick to medium compression. For digital PDFs (created from Word, Excel, or InDesign), lossless compression alone can be very effective.</p>
+              </div>
+            </div>
+            <div class="usecase-item">
+              <div class="usecase-icon"><i class="fas fa-lock"></i></div>
+              <div>
+                <h5>Password-Protected PDFs</h5>
+                <p>Most compression tools require you to enter the PDF's password before they can process it. You'll need the owner password — not just the viewing password — to allow modifications. If you've lost the password, that needs to be resolved separately before compression is possible.</p>
+              </div>
+            </div>
+            <div class="usecase-item">
+              <div class="usecase-icon"><i class="fas fa-ruler-combined"></i></div>
+              <div>
+                <h5>What DPI Setting Should You Use?</h5>
+                <p>For a PDF being read on screen only, 96–150 DPI is more than sufficient and dramatically reduces file size. For a document that will also be printed on a standard office printer, 200–250 DPI is a safe floor. Professional print work typically requires 300 DPI or higher — use lossless-only compression for those.</p>
+              </div>
+            </div>
+            <div class="usecase-item">
+              <div class="usecase-icon"><i class="fas fa-layer-group"></i></div>
+              <div>
+                <h5>When Compression Doesn't Help Much</h5>
+                <p>If your PDF is already compressed and mostly contains text with no large images, further compression will yield very little. PDFs under 1MB that still feel "too large" often just contain many pages — in that case, splitting the document or removing unnecessary pages will do more than compression alone.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner banner-info">
+            <i class="fas fa-info-circle"></i>
+            <p><strong>Quick tip for Mac users:</strong> You can batch-compress multiple PDFs at once using Automator. Create a workflow with the "PDF: Apply Quartz Filter to PDF Documents" action and the "Reduce File Size" filter, then drop any number of PDFs on it. It's faster than processing them one at a time in Preview.</p>
+          </div>
+        </div>
+
+        <!-- Conclusion -->
+        <div class="article-section" id="conclusion">
+          <span class="section-label-inline">Bottom Line</span>
+          <h2>The Right Tool for Most People</h2>
+          <p>For the majority of people on any device, a browser-based tool is the fastest and most controlled way to compress a PDF without losing quality. Choosing a medium compression level gives you dramatic file size reduction — typically 50–80% — while keeping images and text looking identical to the original at normal viewing sizes. Nothing to install, no account needed, and your file never leaves your device.</p>
+          <p>If you're on a Mac and need a quick offline option, Preview's "Reduce File Size" filter works well for text-heavy documents, though it can be heavy-handed with images. Windows users have limited built-in options — for anything beyond the simplest documents, a browser tool is easier and produces better results.</p>
+          <p>Whatever method you use, the golden rules remain the same: keep the original file, check the compressed output at 100% zoom before sending it, and match your compression settings to how the document will actually be used — a heavier hand is fine for quick review copies, lighter compression for anything that needs to be printed or archived.</p>
+        </div>
+
+        <!-- CTA -->
+        <div class="article-cta">
+          <h3>Compress Your PDF Right Now</h3>
+          <p>Smart compression with quality control. No account, no watermark, no upload to any server. Free on any device.</p>
+          <a href="/" class="cta-btn"><i class="fas fa-compress-alt"></i> Open QwikPDF — Free</a>
+        </div>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fas fa-file-pdf"></i></div>
+          <span class="footer-logo-text">QwikPDF</span>
+        </div>
+        <p>Free browser-based PDF editor with 20+ tools. Your files never leave your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="/pages/about.html">About Us</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="/pages/journey.html">Our Story</a>
+        <a href="/blog">Blog</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="/pages/privacy.html">Privacy Policy</a>
+        <a href="/pages/terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 qwikpdf.com · All rights reserved.</p>
+      <div class="footer-security">
+        <i class="fas fa-shield-alt"></i>
+        Files never uploaded · 100% browser-based · GDPR friendly
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navHamburger').addEventListener('click', function () {
+    document.getElementById('navMobileLinks').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

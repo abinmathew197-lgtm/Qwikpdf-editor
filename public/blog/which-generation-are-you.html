@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Generation Are You a Part Of? | QwikPDF Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --ink-mid: #4a3f2f;
+    --ink-muted: #8a7a65;
+    --paper: #faf8f4;
+    --paper-warm: #f3efe8;
+    --paper-rule: #e8e2d8;
+    --accent: #c0392b;
+    --accent-2: #7b5e3a;
+    --accent-3: #2c5f8a;
+    --gen-lost: #5a4a3a;
+    --gen-greatest: #3a4f5a;
+    --gen-silent: #4a4a5a;
+    --gen-boomer: #6b4226;
+    --gen-x: #2e5f4a;
+    --gen-millennial: #3a3a6b;
+    --gen-z: #1a5a6b;
+    --gen-alpha: #6b1a4a;
+    --gen-beta: #c0392b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    font-size: 18px;
+    font-weight: 300;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--paper-warm);
+    border-bottom: 1px solid var(--paper-rule);
+    padding: 14px 0;
+    text-align: center;
+  }
+  .site-header .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .site-header .brand span { color: var(--accent); }
+
+  /* ── Hero ── */
+  .hero {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 72px 32px 56px;
+    text-align: center;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: var(--paper-rule);
+    margin: 0 auto 40px;
+  }
+  .kicker {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--ink);
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-meta {
+    font-size: 13px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .sep { color: var(--paper-rule); }
+
+  /* ── Lead ── */
+  .lead-section {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 32px 48px;
+    text-align: center;
+  }
+  .lead-text {
+    font-size: 21px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink-mid);
+    font-style: italic;
+  }
+
+  /* ── Rule ── */
+  .ornament {
+    text-align: center;
+    color: var(--accent);
+    font-size: 22px;
+    letter-spacing: 12px;
+    margin: 16px 0 48px;
+    opacity: 0.5;
+  }
+
+  /* ── Article body ── */
+  .article-body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  p { margin-bottom: 1.5rem; }
+
+  /* ── Section headings ── */
+  .era-divider {
+    border: none;
+    border-top: 1px solid var(--paper-rule);
+    margin: 64px 0 48px;
+    position: relative;
+  }
+  .era-divider::after {
+    content: attr(data-label);
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--paper);
+    padding: 0 16px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* ── Generation cards ── */
+  .gen-card {
+    border-left: 3px solid currentColor;
+    padding: 28px 28px 28px 32px;
+    margin: 36px 0;
+    background: var(--paper-warm);
+    border-radius: 0 6px 6px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .gen-card::before {
+    content: attr(data-years);
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-muted);
+    opacity: 0.7;
+  }
+  .gen-card .gen-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: currentColor;
+  }
+  .gen-card .gen-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .gen-card p { font-size: 16px; color: var(--ink-mid); margin-bottom: 0; line-height: 1.75; }
+
+  .card-lost     { color: var(--gen-lost); }
+  .card-greatest { color: var(--gen-greatest); }
+  .card-silent   { color: var(--gen-silent); }
+  .card-boomer   { color: var(--gen-boomer); }
+  .card-x        { color: var(--gen-x); }
+  .card-millennial { color: var(--gen-millennial); }
+  .card-z        { color: var(--gen-z); }
+  .card-alpha    { color: var(--gen-alpha); }
+  .card-beta     { color: var(--gen-beta); }
+
+  /* ── Pull quote ── */
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 26px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+    border-top: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding: 28px 0;
+    margin: 48px 0;
+    text-align: center;
+  }
+
+  /* ── Timeline bar ── */
+  .timeline-wrap {
+    margin: 56px 0;
+    overflow-x: auto;
+  }
+  .timeline-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+  }
+  .timeline {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    min-width: 600px;
+    height: 56px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .tl-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.92);
+    text-align: center;
+    padding: 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tl-seg span { font-size: 9px; opacity: 0.75; }
+  .tl-lost     { background: #7a6555; flex: 1.2; }
+  .tl-greatest { background: #4a6070; flex: 2; }
+  .tl-silent   { background: #605a6a; flex: 1.3; }
+  .tl-boomer   { background: #8b5a36; flex: 1.4; }
+  .tl-x        { background: #3a7060; flex: 1.2; }
+  .tl-millennial { background: #505090; flex: 1.2; }
+  .tl-z        { background: #2a7080; flex: 1.2; }
+  .tl-alpha    { background: #8b2a60; flex: 1; }
+  .tl-beta     { background: #c0392b; flex: 0.6; }
+
+  /* ── CTA box ── */
+  .cta-box {
+    border: 1px solid var(--paper-rule);
+    border-radius: 8px;
+    padding: 40px 40px 36px;
+    text-align: center;
+    margin: 64px 0 32px;
+    background: var(--paper-warm);
+    position: relative;
+  }
+  .cta-box::before {
+    content: '⟡';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--paper-warm);
+    padding: 0 12px;
+    font-size: 20px;
+    color: var(--accent);
+  }
+  .cta-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .cta-box p { font-size: 15px; color: var(--ink-mid); margin-bottom: 24px; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 13px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    transition: background 0.2s;
+  }
+  .cta-btn:hover { background: #a93226; }
+
+  /* ── Conclusion ── */
+  blockquote.closing {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    padding-left: 24px;
+    color: var(--ink-mid);
+    margin: 32px 0;
+  }
+
+  /* ── Footer ── */
+  .article-footer {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 32px 64px;
+    border-top: 1px solid var(--paper-rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    background: var(--paper-warm);
+    border: 1px solid var(--paper-rule);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+  .back-link { color: var(--accent); text-decoration: none; font-size: 13px; }
+  .back-link:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 20px 40px; }
+    .lead-section { padding: 0 20px 40px; }
+    .article-body { padding: 0 20px 64px; }
+    .gen-card { padding: 20px 20px 20px 22px; }
+    .gen-card::before { position: static; display: block; margin-bottom: 6px; }
+    .cta-box { padding: 32px 24px; }
+    .article-footer { flex-direction: column; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">Qwik<span>PDF</span> &nbsp;·&nbsp; Blog</div>
+</header>
+
+<section class="hero">
+  <p class="kicker">Culture &amp; Society</p>
+  <h1>Which Generation<br>Are <em>You</em> a Part Of?</h1>
+  <div class="hero-meta">
+    <span>June 2025</span>
+    <span class="sep">·</span>
+    <span>12 min read</span>
+    <span class="sep">·</span>
+    <span>QwikPDF Editorial</span>
+  </div>
+</section>
+
+<section class="lead-section">
+  <p class="lead-text">"Every generation imagines itself to be more intelligent than the one that went before it, and wiser than the one that comes after it." — George Orwell</p>
+</section>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<main class="article-body">
+
+  <p>Generational labels are more than just convenient boxes on a demographer's spreadsheet. They are shorthand for shared history — the events that shaped your childhood, the technology that rewired your brain, the crises that forged your values. Whether you remember the crackle of a dial-up modem or have never known a world without a touchscreen in your pocket, you belong somewhere on this vast human timeline.</p>
+
+  <p>But where, exactly? From the battle-scarred veterans of the early 20th century to the AI-native toddlers of today, nine generations have each carried a distinct fingerprint through history. Let's walk through all of them.</p>
+
+  <!-- Timeline bar -->
+  <div class="timeline-wrap">
+    <p class="timeline-title">Generational timeline — 1883 to present</p>
+    <div class="timeline" role="img" aria-label="Visual timeline of all generations from 1883 to present">
+      <div class="tl-seg tl-lost">Lost<span>1883–1900</span></div>
+      <div class="tl-seg tl-greatest">Greatest<span>1901–1927</span></div>
+      <div class="tl-seg tl-silent">Silent<span>1928–1945</span></div>
+      <div class="tl-seg tl-boomer">Boomers<span>1946–1964</span></div>
+      <div class="tl-seg tl-x">Gen X<span>1965–1980</span></div>
+      <div class="tl-seg tl-millennial">Millennials<span>1981–1996</span></div>
+      <div class="tl-seg tl-z">Gen Z<span>1997–2012</span></div>
+      <div class="tl-seg tl-alpha">Alpha<span>2013–2024</span></div>
+      <div class="tl-seg tl-beta">Beta<span>2025+</span></div>
+    </div>
+  </div>
+
+  <hr class="era-divider" data-label="The Historical Foundations">
+
+  <div class="gen-card card-lost" data-years="1883 – 1900">
+    <div class="gen-name">The Lost Generation</div>
+    <span class="gen-tag">Coming of age during World War I</span>
+    <p>Named by the novelist Gertrude Stein and immortalised by Ernest Hemingway in <em>The Sun Also Rises</em>, this generation was "lost" not geographically, but spiritually. The inherited Victorian values of duty, faith, and optimism collapsed in the trenches of the Western Front. Survivors returned to a world that no longer made moral sense. Their literature — raw, disillusioned, achingly beautiful — became the first great cultural document of modern alienation.</p>
+  </div>
+
+  <div class="gen-card card-greatest" data-years="1901 – 1927">
+    <div class="gen-name">The Greatest Generation</div>
+    <span class="gen-tag">Defined by sacrifice and duty</span>
+    <p>Journalist Tom Brokaw gave them this name, and few would argue it was unearned. They came of age in the bone-grinding poverty of the Great Depression, then were called almost immediately to fight the deadliest war in human history. Their defining trait was not heroics but quiet endurance — a willingness to set personal ambition aside for something larger. They built the post-war institutions, the suburbs, and the middle class that later generations would both benefit from and revolt against.</p>
+  </div>
+
+  <div class="gen-card card-silent" data-years="1928 – 1945">
+    <div class="gen-name">The Silent Generation</div>
+    <span class="gen-tag">Hard work, conformity, resilience</span>
+    <p>Born into Depression and war, the Silent Generation grew up under the shadow of older heroes and younger firebrands. They were "silent" because the culture rewarded conformity — McCarthy's America was not a safe place for dissent. Yet this generation quietly produced many of the civil rights movement's most steadfast workers, and its members built careers with a patience and loyalty to institutions that later cohorts would find almost incomprehensible.</p>
+  </div>
+
+  <hr class="era-divider" data-label="The Modern Era">
+
+  <div class="gen-card card-boomer" data-years="1946 – 1964">
+    <div class="gen-name">Baby Boomers</div>
+    <span class="gen-tag">The cultural revolution generation</span>
+    <p>Returning soldiers celebrated the end of war in the most human way possible — and the birth rate surged. This enormous cohort grew up in unprecedented prosperity, came of age during the Civil Rights movement and the Vietnam War, watched men land on the Moon, and then, controversially to many, shifted rightward as they accumulated wealth and property. Love them or critique them, Boomers shaped nearly every cultural and political institution of the late 20th century.</p>
+  </div>
+
+  <div class="pull-quote">
+    "Generation X were the first to grow up knowing that the world their parents promised them might not arrive on schedule."
+  </div>
+
+  <div class="gen-card card-x" data-years="1965 – 1980">
+    <div class="gen-name">Generation X</div>
+    <span class="gen-tag">The latchkey generation</span>
+    <p>Often overlooked in the generational conversation (sandwiched between the massive Boom and the equally vast Millennial wave), Gen X is quietly fascinating. They were the first generation to routinely grow up in households where both parents worked, often letting themselves in after school — hence "latchkey." They witnessed the birth of the personal computer, the fall of the Berlin Wall, and the beginning of the internet age with a sceptical, sardonic eye that became their cultural hallmark. Think <em>Reality Bites</em>, Kurt Cobain, and a lifelong allergy to hype.</p>
+  </div>
+
+  <div class="gen-card card-millennial" data-years="1981 – 1996">
+    <div class="gen-name">Millennials &mdash; Generation Y</div>
+    <span class="gen-tag">The first true digital natives</span>
+    <p>Millennials remember the transition. They know what it felt like to wait three minutes for a JPEG to load over a 56k modem, and they also remember the day that felt absurd. They saw VHS become DVD, landlines become mobile phones, and MySpace become Facebook. They entered the workforce just in time for the 2008 financial crisis to strip away many of the economic promises their parents had made. The result: a generation that is digitally fluent, psychologically resilient to disruption, and deeply sceptical of institutions — including the ones that failed them.</p>
+  </div>
+
+  <hr class="era-divider" data-label="The Current & Future Landscape">
+
+  <div class="gen-card card-z" data-years="1997 – 2012">
+    <div class="gen-name">Generation Z &mdash; Zoomers</div>
+    <span class="gen-tag">Smartphone-native, globally connected</span>
+    <p>If Millennials <em>remember</em> the digital transition, Gen Z never experienced it — they arrived into a world where smartphones, social media, and instant global communication were simply facts of life. Pew Research formally defines this cohort as those born between 1997 and 2012, making the oldest Zoomers approaching 30 today. They are the most racially and ethnically diverse generation in American history, the most educated, and — according to their own testimony — the most anxious. The always-on connectivity that defines their lives is both their greatest strength and their most pressing challenge.</p>
+  </div>
+
+  <div class="gen-card card-alpha" data-years="2013 – 2024">
+    <div class="gen-name">Generation Alpha</div>
+    <span class="gen-tag">The children of Millennials</span>
+    <p>Born entirely in the 21st century, Generation Alpha is the offspring of Millennial parents — which means they are growing up with adults who are unusually tech-literate and intentional about screen time, even as the screens multiply. They have never known a world without streaming, voice assistants, and AI-generated content. Researchers and sociologists are still working out what this early exposure means for their cognitive development, social skills, and relationship to truth — but one thing is clear: they will inherit a world that looks nothing like the one their grandparents built.</p>
+  </div>
+
+  <div class="gen-card card-beta" data-years="2025 – present">
+    <div class="gen-name">Generation Beta</div>
+    <span class="gen-tag">Born into the age of AI</span>
+    <p>We have only just entered this era. Generation Beta — the newborns of 2025 and beyond — will be the first cohort for whom artificial intelligence is not a technology that arrived during their lifetime, but a foundational layer of reality, as unremarkable as electricity. How they form identities, learn, work, and relate to one another in a world of ambient AI is the defining open question of our time. We are writing the first line of their chapter.</p>
+  </div>
+
+  <hr class="era-divider" data-label="Where Do You Fit?">
+
+  <p>Generational markers are, of course, approximations. The borders are porous — someone born in 1996 may feel more Millennial, more Gen Z, or some hybrid of both depending on where they grew up, their family's economic circumstances, and what technology they had access to in childhood. Culture matters as much as birth year.</p>
+
+  <p>Still, these labels are useful because they point at something real: the shared texture of a childhood, the specific anxieties of a coming-of-age moment, the collective memory of a particular crisis or triumph. Knowing which generation you belong to is less about wearing a badge and more about understanding the invisible forces that shaped who you became.</p>
+
+  <blockquote class="closing">
+    History doesn't divide itself into neat decades. But it does leave fingerprints — on our habits, our fears, our instinctive reactions to the world. Generational thinking, at its best, is the art of reading those fingerprints.
+  </blockquote>
+
+  <div class="cta-box">
+    <h3>Find Your Generation Instantly</h3>
+    <p>Want to know exactly which generation you belong to — and explore a deep dive into its defining traits, key events, and cultural legacy? The interactive calculator at <strong>WhatGenerationAmI.net</strong> lets you enter your birth year and discover your generational identity in seconds, drawing on data from Pew Research, Beresford Research, and the US Census Bureau.</p>
+    <a href="https://www.whatgenerationami.net/" target="_blank" rel="noopener" class="cta-btn">Discover Your Generation →</a>
+  </div>
+
+  <p style="font-size:14px; color:#8a7a65; text-align:center; margin-top: 12px;">Data sourced from <a href="https://www.whatgenerationami.net/" target="_blank" rel="noopener" style="color: #c0392b;">whatgenerationami.net</a>, Pew Research Center, Beresford Research &amp; US Census Bureau.</p>
+
+</main>
+
+<footer class="article-footer">
+  <div class="tags">
+    <span class="tag">Generations</span>
+    <span class="tag">Culture</span>
+    <span class="tag">History</span>
+    <span class="tag">Society</span>
+    <span class="tag">Baby Boomers</span>
+    <span class="tag">Gen Z</span>
+    <span class="tag">Millennials</span>
+  </div>
+  <a href="https://qwikpdf.com/blog/blog.html" class="back-link">← Back to Blog</a>
+</footer>
+
+</body>
+</html>

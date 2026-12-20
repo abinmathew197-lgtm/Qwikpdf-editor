@@ -1,0 +1,85 @@
+/* colours */
+:root{
+  --primary: #97a4ab;
+  --secondary: #97a4ab;
+  --title: #06293a;
+  
+}
+.grey-text.text-darken-1 {
+  color: #06293a !important;
+}
+.indigo {
+  background-color: #97a4ab !important;
+  color: #06293a !important;
+}
+.fif {
+  display: inline; /* Or inline-block */
+}
+/* layout styles */
+nav{
+  background: var(--primary);
+  border-bottom: 10px solid var(--secondary);
+}
+nav a{
+  text-transform: uppercase;
+  color: var(--title);
+}
+nav a span{
+  font-weight: bold;
+}
+nav .sidenav-trigger{
+  margin: 0;
+}
+
+/* recipe styles */
+.recipes{
+  margin-top: 20px;
+}
+.card-panel.recipe{
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0px 1px 3px rgba(90,90,90,0.1);
+  display: grid;
+  grid-template-columns: 1fr 4fr 0fr  2fr;
+  grid-template-areas: "image details detail1 delete  ";
+  position: relative;
+}
+.recipe img{
+  margin-top: 6px;
+  margin-right:6px;
+  grid-area: image;
+  max-width: 80px;
+}
+.recipe-details{
+  grid-area: details;
+  margin-top: 6px;
+}
+.recipe-details1{
+  grid-area: detail1;
+  margin-top: 6px;
+}
+.recipe-delete{
+  grid-area: delete;
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+}
+
+
+.recipe-delete i{
+  font-size: 22px;
+}
+
+.recipe-title{
+  font-weight: bold;
+}
+.recipe-ingredients{
+  font-size: 0.8em;
+}
+
+.mdl{
+  width: 85% !important;
+}
+
+/* form-styles */
+

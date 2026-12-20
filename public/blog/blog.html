@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Blog – QwikPDF | PDF Tips, Guides & Industry Insights</title>
+  <meta name="description" content="The QwikPDF blog — practical guides, tool comparisons, and insights on PDF editing, workflows, privacy, and the online document management industry.">
+
+  <link rel="canonical" href="https://qwikpdf.com/blog/blog.html">
+  <link rel="icon" href="/img/favicon.png" type="image/x-icon">
+  <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "QwikPDF Blog",
+    "url": "https://qwikpdf.com/blog/blog.html",
+    "description": "PDF tips, guides, tool comparisons, and industry insights from QwikPDF.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "QwikPDF",
+      "logo": { "@type": "ImageObject", "url": "https://qwikpdf.com/img/favicon.png" }
+    }
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --g:    #01796f;
+      --gd:   #015f57;
+      --ga:   #00a896;
+      --gl:   #e6f4f3;
+      --gxl:  #f0faf9;
+      --bdr:  #cde3e1;
+      --tx:   #152a27;
+      --mu:   #4a7a77;
+      --white: #ffffff;
+      --r:    14px;
+      --shadow: 0 4px 24px rgba(1,121,111,.10), 0 1px 6px rgba(0,0,0,.05);
+      --shadow-lg: 0 12px 48px rgba(1,121,111,.15), 0 2px 10px rgba(0,0,0,.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--tx); background: var(--white);
+      line-height: 1.65; overflow-x: hidden;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+
+    a { color: var(--g); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── NAV ── */
+    .site-nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--bdr); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-icon i { color: #fff; font-size: 13px; }
+    .nav-logo-text { font-size: .95rem; font-weight: 700; color: var(--tx); letter-spacing: -.02em; }
+    .nav-logo-text span { color: var(--g); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a { font-size: .82rem; font-weight: 600; color: var(--mu); padding: 5px 11px; border-radius: 7px; border: 1px solid transparent; transition: all .15s; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--g); background: var(--gxl); border-color: var(--bdr); text-decoration: none; }
+    .nav-cta { background: var(--g) !important; color: #fff !important; border-color: var(--gd) !important; padding: 6px 14px !important; }
+    .nav-cta:hover { background: var(--gd) !important; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { display: block; width: 20px; height: 2px; background: var(--tx); border-radius: 2px; }
+    .nav-mobile-links { display: none; flex-direction: column; gap: 2px; padding: 10px 24px 14px; border-top: 1px solid var(--bdr); background: var(--white); }
+    .nav-mobile-links.open { display: flex; }
+    .nav-mobile-links a { font-size: .9rem; font-weight: 600; color: var(--tx); padding: 9px 12px; border-radius: 8px; transition: background .12s; }
+    .nav-mobile-links a:hover { background: var(--gxl); text-decoration: none; }
+    .nav-mobile-links .nav-cta { background: var(--g) !important; color: #fff !important; text-align: center; margin-top: 4px; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--g) 0%, var(--gd) 100%);
+      padding: 64px 0 56px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,.06) 0%, transparent 60%), radial-gradient(circle at 80% 20%, rgba(255,255,255,.04) 0%, transparent 50%); }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 5px 14px; border-radius: 50px; margin-bottom: 18px; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(1.9rem, 4vw, 2.8rem); color: #fff; line-height: 1.2; margin-bottom: 12px; position: relative; }
+    .hero p { font-size: clamp(.9rem, 2vw, 1.05rem); color: rgba(255,255,255,.82); max-width: 520px; margin: 0 auto; line-height: 1.7; position: relative; }
+
+    /* ── MAIN ── */
+    main { flex: 1; padding: 64px 0 80px; }
+
+    /* Category filter pills */
+    .filter-row {
+      display: flex; align-items: center; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .filter-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+      padding: 5px 14px; border-radius: 50px;
+      border: 1.5px solid var(--bdr); background: var(--white);
+      color: var(--mu); cursor: pointer; transition: all .15s;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      background: var(--g); color: #fff; border-color: var(--gd);
+    }
+    .filter-label { font-size: .78rem; font-weight: 600; color: var(--mu); margin-right: 4px; }
+
+    /* Blog grid */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    /* Blog card */
+    .blog-card {
+      background: var(--white);
+      border: 1.5px solid var(--bdr);
+      border-radius: var(--r);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: all .22s;
+      text-decoration: none; color: var(--tx);
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--g);
+      text-decoration: none; color: var(--tx);
+    }
+
+    /* Card colour bar */
+    .blog-card-bar {
+      height: 4px; flex-shrink: 0;
+      background: linear-gradient(90deg, var(--g), var(--ga));
+    }
+
+    /* Card header */
+    .blog-card-header {
+      padding: 22px 22px 0;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .blog-card-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .blog-card-meta {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .blog-card-category {
+      display: inline-block;
+      font-size: .68rem; font-weight: 800;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--g); background: var(--gl);
+      padding: 2px 9px; border-radius: 50px;
+      align-self: flex-start;
+    }
+    .blog-card-date {
+      font-size: .75rem; color: var(--mu);
+      display: flex; align-items: center; gap: 5px;
+    }
+
+    /* Card body */
+    .blog-card-body { padding: 16px 22px 20px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .blog-card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem; color: var(--tx);
+      line-height: 1.3;
+    }
+    .blog-card:hover .blog-card-title { color: var(--g); }
+    .blog-card-excerpt {
+      font-size: .86rem; color: var(--mu);
+      line-height: 1.7; flex: 1;
+    }
+
+    /* Card footer */
+    .blog-card-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--bdr);
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--gxl);
+    }
+    .blog-card-read {
+      font-size: .78rem; font-weight: 600; color: var(--mu);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .blog-card-arrow {
+      width: 28px; height: 28px;
+      background: var(--gl); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--g); font-size: 11px;
+      transition: all .15s; flex-shrink: 0;
+    }
+    .blog-card:hover .blog-card-arrow {
+      background: var(--g); color: #fff;
+    }
+
+    /* Tags */
+    .blog-card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .tag {
+      font-size: .7rem; font-weight: 600;
+      background: var(--gxl); border: 1px solid var(--bdr);
+      color: var(--mu); padding: 2px 8px; border-radius: 50px;
+    }
+
+    /* Section heading */
+    .section-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem; color: var(--tx);
+      margin-bottom: 8px;
+    }
+    .section-sub { font-size: .9rem; color: var(--mu); margin-bottom: 32px; }
+
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(135deg, var(--g), var(--gd));
+      border-radius: var(--r);
+      padding: 44px 40px;
+      text-align: center;
+      margin-top: 64px;
+      position: relative; overflow: hidden;
+    }
+    .newsletter::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.06); }
+    .newsletter h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: #fff; margin-bottom: 10px; position: relative; }
+    .newsletter p { font-size: .92rem; color: rgba(255,255,255,.82); margin-bottom: 24px; position: relative; }
+    .newsletter-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--g); font-size: .9rem; font-weight: 700; padding: 12px 28px; border-radius: 50px; transition: all .18s; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+    .newsletter-btn:hover { background: var(--gxl); transform: translateY(-2px); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    .site-footer { background: var(--tx); padding: 48px 0 28px; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-brand p { font-size: .83rem; color: rgba(255,255,255,.55); line-height: 1.7; margin-top: 12px; max-width: 260px; }
+    .footer-logo { display: flex; align-items: center; gap: 9px; }
+    .footer-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .footer-logo-icon i { color: #fff; font-size: 13px; }
+    .footer-logo-text { font-size: .95rem; font-weight: 700; color: #fff; }
+    .footer-col h4 { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+    .footer-col a { display: block; font-size: .85rem; color: rgba(255,255,255,.65); margin-bottom: 9px; transition: color .12s; }
+    .footer-col a:hover { color: #fff; text-decoration: none; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; gap: 16px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.35); }
+    .footer-security { font-size: .75rem; color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 8px 14px; display: flex; align-items: center; gap: 7px; }
+    .footer-security i { color: var(--ga); font-size: 11px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .newsletter { padding: 36px 24px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      main { padding: 44px 0 60px; }
+      .hero { padding: 52px 0 44px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-file-pdf"></i></div>
+        <span class="nav-logo-text">Qwik<span>PDF</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/pages/about.html">About</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="https://qwikpdf.com/blog/blog.html" class="active">Blog</a>
+        <a href="/pages/privacy.html">Privacy</a>
+        <a href="/" class="nav-cta"><i class="fas fa-arrow-left" style="font-size:10px;"></i> Back to Editor</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-links" id="navMobileLinks">
+    <a href="/pages/about.html">About</a>
+    <a href="/pages/contact.html">Contact</a>
+    <a href="https://qwikpdf.com/blog/blog.html">Blog</a>
+    <a href="/pages/privacy.html">Privacy Policy</a>
+    <a href="/pages/terms.html">Terms of Service</a>
+    <a href="/" class="nav-cta">← Back to PDF Editor</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><i class="fas fa-pencil-alt" style="font-size:9px;"></i> QwikPDF Blog</div>
+    <h1>PDF Tips, Guides & Industry Insights</h1>
+    <p>Practical articles on PDF editing, workflows, privacy, and the tools that help you work with documents more efficiently.</p>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="container">
+
+    <h2 class="section-heading">All Articles</h2>
+    <p class="section-sub">9 articles · Updated January 2026</p>
+
+    <div class="blog-grid">
+
+      <!-- Article 1 -->
+      <a href="/blog/online-pdf-editor-market-analysis.html" class="blog-card">
+        <div class="blog-card-bar"></div>
+        <div class="blog-card-header">
+          <div class="blog-card-icon" style="background:#e6f4f3; color:#01796f;">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Industry Analysis</span>
+            <span class="blog-card-date"><i class="fas fa-calendar-alt"></i> January 2026 &nbsp;·&nbsp; <i class="fas fa-clock"></i> 9 min read</span>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <h2 class="blog-card-title">Online PDF Editor Market Analysis 2026: Global Growth, User Trends & Security</h2>
+          <p class="blog-card-excerpt">A comprehensive look at the global online PDF editor market — market size projections, the forces driving growth, how users are segmented, and why privacy-first architecture is becoming a competitive differentiator.</p>
+          <div class="blog-card-tags">
+            <span class="tag">Market Size</span>
+            <span class="tag">Growth Trends</span>
+            <span class="tag">Privacy</span>
+            <span class="tag">Security</span>
+          </div>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-read"><i class="fas fa-book-open"></i> Read article</span>
+          <span class="blog-card-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Article 2 -->
+      <a href="/blog/pdf-editor-for-mac.html" class="blog-card">
+        <div class="blog-card-bar"></div>
+        <div class="blog-card-header">
+          <div class="blog-card-icon" style="background:#f0f5ff; color:#3b5bdb;">
+            <i class="fas fa-apple-alt"></i>
+          </div>
+          <div class="blog-card-meta">
+            <span class="blog-card-category">macOS Guide</span>
+            <span class="blog-card-date"><i class="fas fa-calendar-alt"></i> January 2026 &nbsp;·&nbsp; <i class="fas fa-clock"></i> 7 min read</span>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <h2 class="blog-card-title">Best Free PDF Editor for Mac in 2026: A Complete Comparison</h2>
+          <p class="blog-card-excerpt">macOS Preview, browser-based tools, Skim, LibreOffice, and Adobe Acrobat Reader — compared honestly by features, privacy model, and which tasks each one actually handles well.</p>
+          <div class="blog-card-tags">
+            <span class="tag">macOS</span>
+            <span class="tag">Preview App</span>
+            <span class="tag">Free Tools</span>
+            <span class="tag">Comparison</span>
+          </div>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-read"><i class="fas fa-book-open"></i> Read article</span>
+          <span class="blog-card-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Article 3 -->
+      <a href="/blog/top-online-pdf-editors-2026.html" class="blog-card">
+        <div class="blog-card-bar"></div>
+        <div class="blog-card-header">
+          <div class="blog-card-icon" style="background:#fff8e6; color:#c87a00;">
+            <i class="fas fa-list-ul"></i>
+          </div>
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Comparison</span>
+            <span class="blog-card-date"><i class="fas fa-calendar-alt"></i> January 2026 &nbsp;·&nbsp; <i class="fas fa-clock"></i> 10 min read</span>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <h2 class="blog-card-title">Top Online PDF Editors in 2026: A Practical Comparison</h2>
+          <p class="blog-card-excerpt">Adobe Acrobat Online, Smallpdf, ILovePDF, PDF24, and browser-based tools compared side by side — features, pricing, free tier limits, privacy models, and who each one genuinely suits.</p>
+          <div class="blog-card-tags">
+            <span class="tag">Adobe</span>
+            <span class="tag">Smallpdf</span>
+            <span class="tag">PDF24</span>
+            <span class="tag">Pricing</span>
+          </div>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-read"><i class="fas fa-book-open"></i> Read article</span>
+          <span class="blog-card-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Article 4 -->
+      <a href="/blog/why-qwikpdf-beats-competition.html" class="blog-card">
+        <div class="blog-card-bar"></div>
+        <div class="blog-card-header">
+          <div class="blog-card-icon" style="background:#f8f0ff; color:#7c3aed;">
+            <i class="fas fa-code-branch"></i>
+          </div>
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Workflow</span>
+            <span class="blog-card-date"><i class="fas fa-calendar-alt"></i> January 2026 &nbsp;·&nbsp; <i class="fas fa-clock"></i> 8 min read</span>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <h2 class="blog-card-title">All-in-One PDF Tools vs Single-Purpose Sites: Which Approach Saves More Time?</h2>
+          <p class="blog-card-excerpt">A practical look at the real workflow differences between using one comprehensive PDF tool versus juggling multiple specialised sites — with honest analysis of when each approach makes sense.</p>
+          <div class="blog-card-tags">
+            <span class="tag">Workflow</span>
+            <span class="tag">Productivity</span>
+            <span class="tag">Privacy</span>
+            <span class="tag">Tools</span>
+          </div>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-read"><i class="fas fa-book-open"></i> Read article</span>
+          <span class="blog-card-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Article 5 — NEW -->
+      <a href="/blog/sejda-vs-qwikpdf-2026.html" class="blog-card">
+        <div class="blog-card-bar"></div>
+        <div class="blog-card-header">
+          <div class="blog-card-icon" style="background:#fff0f0; color:#c53030;">
+            <i class="fas fa-balance-scale"></i>
+          </div>
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Comparison</span>
+            <span class="blog-card-date"><i class="fas fa-calendar-alt"></i> January 2026 &nbsp;·&nbsp; <i class="fas fa-clock"></i> 7 min read</span>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <h2 class="blog-card-title">Sejda vs QwikPDF 2026: Which Online PDF Editor Should You Use?</h2>
+          <p class="blog-card-excerpt">A head-to-head comparison of Sejda and QwikPDF — features, free tier limits, privacy models, and which tool is the better fit depending on how you actually work with PDFs.</p>
+          <div class="blog-card-tags">
+            <span class="tag">Sejda</span>
+            <span class="tag">Comparison</span>
+            <span class="tag">Free Tier</span>
+            <span class="tag">Privacy</span>
+          </div>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-read"><i class="fas fa-book-open"></i> Read article</span>
+          <span class="blog-card-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Article 6 — NEW -->
+      <a href="/blog/ilovepdf-vs-qwikpdf-2026.html" class="blog-card">
+        <div class="blog-card-bar"></div>
+        <div class="blog-card-header">
+          <div class="blog-card-icon" style="background:#fff0f6; color:#c2255c;">
+            <i class="fas fa-heart"></i>
+          </div>
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Comparison</span>
+            <span class="blog-card-date"><i class="fas fa-calendar-alt"></i> January 2026 &nbsp;·&nbsp; <i class="fas fa-clock"></i> 7 min read</span>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <h2 class="blog-card-title">iLovePDF vs QwikPDF 2026: Features, Limits & Privacy Compared</h2>
+          <p class="blog-card-excerpt">iLovePDF is one of the most-used online PDF tools. Here's an honest look at how it stacks up against QwikPDF on features, free tier restrictions, upload limits, and what happens to your files.</p>
+          <div class="blog-card-tags">
+            <span class="tag">iLovePDF</span>
+            <span class="tag">Comparison</span>
+            <span class="tag">Upload Limits</span>
+            <span class="tag">Privacy</span>
+          </div>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-read"><i class="fas fa-book-open"></i> Read article</span>
+          <span class="blog-card-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Article 7 — NEW -->
+      <a href="/blog/compress-pdf-without-losing-quality.html" class="blog-card">
+        <div class="blog-card-bar"></div>
+        <div class="blog-card-header">
+          <div class="blog-card-icon" style="background:#e6f4f3; color:#01796f;">
+            <i class="fas fa-compress-arrows-alt"></i>
+          </div>
+          <div class="blog-card-meta">
+            <span class="blog-card-category">How-to Guide</span>
+            <span class="blog-card-date"><i class="fas fa-calendar-alt"></i> January 2026 &nbsp;·&nbsp; <i class="fas fa-clock"></i> 6 min read</span>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <h2 class="blog-card-title">How to Compress a PDF Without Losing Quality</h2>
+          <p class="blog-card-excerpt">When file size matters, compression settings matter more. A clear walkthrough of what actually controls PDF output quality and size — and how to get the smallest file without visible degradation.</p>
+          <div class="blog-card-tags">
+            <span class="tag">Compression</span>
+            <span class="tag">File Size</span>
+            <span class="tag">Quality</span>
+            <span class="tag">How-to</span>
+          </div>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-read"><i class="fas fa-book-open"></i> Read article</span>
+          <span class="blog-card-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Article 8 — NEW -->
+      <a href="/blog/how-to-edit-pdf-without-adobe.html" class="blog-card">
+        <div class="blog-card-bar"></div>
+        <div class="blog-card-header">
+          <div class="blog-card-icon" style="background:#fff8e6; color:#c87a00;">
+            <i class="fas fa-edit"></i>
+          </div>
+          <div class="blog-card-meta">
+            <span class="blog-card-category">How-to Guide</span>
+            <span class="blog-card-date"><i class="fas fa-calendar-alt"></i> January 2026 &nbsp;·&nbsp; <i class="fas fa-clock"></i> 6 min read</span>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <h2 class="blog-card-title">How to Edit a PDF Without Adobe Acrobat</h2>
+          <p class="blog-card-excerpt">Adobe Acrobat is expensive and often overkill. This guide covers the genuine free alternatives for editing PDF text, images, and pages — and what each one can and can't actually do.</p>
+          <div class="blog-card-tags">
+            <span class="tag">Edit PDF</span>
+            <span class="tag">No Adobe</span>
+            <span class="tag">Free Tools</span>
+            <span class="tag">How-to</span>
+          </div>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-read"><i class="fas fa-book-open"></i> Read article</span>
+          <span class="blog-card-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Article 9 — NEW -->
+      <a href="/blog/how-to-remove-pages-from-pdf.html" class="blog-card">
+        <div class="blog-card-bar"></div>
+        <div class="blog-card-header">
+          <div class="blog-card-icon" style="background:#f0f5ff; color:#3b5bdb;">
+            <i class="fas fa-file-excel"></i>
+          </div>
+          <div class="blog-card-meta">
+            <span class="blog-card-category">How-to Guide</span>
+            <span class="blog-card-date"><i class="fas fa-calendar-alt"></i> January 2026 &nbsp;·&nbsp; <i class="fas fa-clock"></i> 5 min read</span>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <h2 class="blog-card-title">How to Remove Pages from a PDF — Free, Fast & Without Uploading</h2>
+          <p class="blog-card-excerpt">Step-by-step guide to deleting, extracting, or rearranging pages from any PDF — using browser-based tools that never send your file to a server, on any device.</p>
+          <div class="blog-card-tags">
+            <span class="tag">Remove Pages</span>
+            <span class="tag">Split PDF</span>
+            <span class="tag">Browser-based</span>
+            <span class="tag">How-to</span>
+          </div>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-read"><i class="fas fa-book-open"></i> Read article</span>
+          <span class="blog-card-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="newsletter">
+      <h2>Done reading? Try the editor.</h2>
+      <p>20+ free PDF tools — edit, merge, split, sign, compress and convert. No account, no watermarks, files never leave your device.</p>
+      <a href="/" class="newsletter-btn"><i class="fas fa-file-pdf"></i> Open PDF Editor — It's Free</a>
+    </div>
+
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fas fa-file-pdf"></i></div>
+          <span class="footer-logo-text">QwikPDF</span>
+        </div>
+        <p>Free browser-based PDF editor with 20+ tools. Your files never leave your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="/pages/about.html">About Us</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="/pages/journey.html">Our Story</a>
+        <a href="https://qwikpdf.com/blog/blog.html">Blog</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="/pages/privacy.html">Privacy Policy</a>
+        <a href="/pages/terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 qwikpdf.com · All rights reserved.</p>
+      <div class="footer-security">
+        <i class="fas fa-shield-alt"></i>
+        Files never uploaded · 100% browser-based · GDPR friendly
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navHamburger').addEventListener('click', function () {
+    document.getElementById('navMobileLinks').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

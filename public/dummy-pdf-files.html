@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dummy PDF Files – Any Size, Pages, Color & Images | QwikPDF</title>
+<meta name="description" content="Generate free dummy PDF files instantly in your browser. Mix and match by size (100KB–100MB), page count (1–100), color (B&W or colored) and content (text-only, images-only, or both).">
+<meta name="theme-color" content="#01796f">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --teal:       #01796f;
+  --teal-dark:  #015f57;
+  --teal-mid:   #019d91;
+  --teal-light: #eaf5f4;
+  --teal-xs:    #f3faf9;
+  --bg:         #f7fafa;
+  --white:      #ffffff;
+  --border:     #d6eeec;
+  --text:       #1c2b2a;
+  --muted:      #5f7775;
+  --r:          12px;
+  --sh:         0 2px 14px rgba(1,121,111,.08);
+  --sh2:        0 6px 28px rgba(1,121,111,.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--teal);
+  color: #fff;
+  padding: 36px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0px,rgba(255,255,255,.02) 1px,transparent 1px,transparent 18px);
+  pointer-events: none;
+}
+.h-inner { max-width: 760px; margin: 0 auto; position: relative; }
+header h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -.5px; line-height: 1.18; }
+header h1 span { opacity: .82; font-weight: 500; }
+header p { margin-top: 10px; font-size: .94rem; opacity: .82; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+.badge-new {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,.2); border: 1.5px solid rgba(255,255,255,.35);
+  border-radius: 20px; padding: 4px 14px; font-size: .75rem; font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* ── MAIN ── */
+main { max-width: 1150px; margin: 0 auto; padding: 32px 16px 120px; }
+
+/* ── CUSTOM BUILDER ── */
+.builder {
+  background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r);
+  box-shadow: var(--sh); padding: 22px 22px 20px; margin-bottom: 34px;
+}
+.builder-head { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.builder-head h2 { font-size: 1.05rem; font-weight: 800; }
+.builder-head p { font-size: .78rem; color: var(--muted); }
+.builder-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.builder-field label { display: block; font-size: .74rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .3px; }
+.opt-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt-chip {
+  border: 1.5px solid var(--border); background: var(--teal-xs); border-radius: 8px;
+  padding: 7px 12px; font-size: .78rem; font-weight: 700; cursor: pointer; color: var(--text);
+  transition: all .15s; user-select: none;
+}
+.opt-chip:hover { border-color: var(--teal-mid); }
+.opt-chip.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.builder-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1.5px solid var(--border); flex-wrap: wrap; }
+.builder-summary { font-size: .8rem; color: var(--muted); }
+.builder-summary b { color: var(--teal); }
+.btn-build {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--teal); color: #fff; border: none;
+  border-radius: 8px; padding: 11px 22px; font-size: .85rem; font-weight: 700; cursor: pointer;
+  font-family: inherit; transition: filter .18s, transform .12s;
+}
+.btn-build:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-build:disabled { opacity: .6; cursor: not-allowed; }
+.builder-prog { display: none; align-items: center; gap: 10px; font-size: .78rem; color: var(--muted); font-weight: 600; }
+.builder-prog-track { width: 140px; height: 6px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.builder-prog-fill { height: 100%; width: 0%; background: var(--teal); border-radius: 4px; transition: width .2s; }
+
+/* ── FILTER BAR ── */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.filter-chip {
+  border: 1.5px solid var(--border); background: var(--white); border-radius: 20px;
+  padding: 7px 15px; font-size: .78rem; font-weight: 700; cursor: pointer; color: var(--muted);
+  transition: all .15s; display: inline-flex; align-items: center; gap: 6px;
+}
+.filter-chip:hover { border-color: var(--teal-mid); color: var(--teal); }
+.filter-chip.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.filter-chip .count { font-size: .68rem; opacity: .75; }
+
+.section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.section-head h2 { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+.section-head p { font-size: .82rem; color: var(--muted); }
+.sh-line { flex: 1; height: 1.5px; background: var(--border); }
+
+/* ── GRID ── */
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+.dl-card {
+  background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r);
+  box-shadow: var(--sh); overflow: hidden; transition: box-shadow .22s, transform .18s;
+}
+.dl-card:hover { box-shadow: var(--sh2); transform: translateY(-3px); }
+.dl-card.hidden { display: none; }
+
+.dl-card-top { height: 4px; }
+.dl-card-body { padding: 16px 16px 12px; display: flex; align-items: flex-start; gap: 12px; }
+
+.size-badge {
+  flex-shrink: 0; width: 62px; height: 62px; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.size-badge-num { font-size: 1.25rem; font-weight: 800; line-height: 1; color: #fff; }
+.size-badge-unit { font-size: .58rem; font-weight: 700; color: rgba(255,255,255,.8); letter-spacing: .5px; text-transform: uppercase; margin-top: 2px; }
+
+.dl-card-info { flex: 1; min-width: 0; }
+.dl-card-title { font-size: .95rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+.dl-card-sub { font-size: .73rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+.dl-card-preview {
+  margin: 0 16px 10px; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--border);
+  background: #f0f4f4; height: 70px; display: flex; align-items: center; justify-content: center;
+  gap: 7px; padding: 9px 12px;
+}
+.preview-page { flex: 1; background: white; border-radius: 4px; border: 1px solid var(--border); height: 52px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.preview-page-bar { height: 7px; }
+.preview-page-body { flex: 1; padding: 4px 5px; display: flex; gap: 3px; }
+.preview-text-lines { flex: 1; display: flex; flex-direction: column; gap: 2px; justify-content: center; }
+.preview-line { height: 3px; border-radius: 2px; background: #d0dada; }
+.preview-line.short { width: 60%; }
+.preview-img-thumb { width: 18px; height: 18px; border-radius: 3px; flex-shrink: 0; margin-top: 4px; }
+.preview-count { font-size: .58rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+.dl-card-tags { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 16px 12px; }
+.tag { font-size: .62rem; font-weight: 600; padding: 2px 8px; border-radius: 20px; background: var(--teal-light); color: var(--teal); border: 1px solid var(--border); }
+.tag-img { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.tag-color { background: #fce7f3; color: #9d174d; border-color: #fbcfe8; }
+.tag-bw { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+.tag-pages { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+
+.dl-card-footer { border-top: 1.5px solid var(--border); padding: 11px 14px; display: flex; align-items: center; gap: 10px; background: var(--teal-xs); }
+.dl-prog-track { flex: 1; height: 5px; background: var(--border); border-radius: 4px; overflow: hidden; display: none; }
+.dl-prog-fill { height: 100%; border-radius: 4px; width: 0%; transition: width .3s ease; }
+.dl-status { font-size: .7rem; font-weight: 600; color: var(--muted); white-space: nowrap; display: none; }
+
+.btn-dl {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: 8px; border: none; color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .78rem; font-weight: 700;
+  cursor: pointer; transition: filter .18s, transform .12s; white-space: nowrap; min-width: 120px;
+}
+.btn-dl:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-dl:disabled { opacity: .6; cursor: not-allowed; transform: none; filter: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin-icon { animation: spin .8s linear infinite; transform-origin: 50% 50%; }
+
+/* ── SECTIONS ── */
+.section { margin-top: 52px; }
+.sec-title { font-size: clamp(1.05rem, 2.4vw, 1.3rem); font-weight: 800; color: var(--teal); text-align: center; margin-bottom: 5px; }
+.sec-sub { text-align: center; color: var(--muted); font-size: .83rem; margin-bottom: 24px; }
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.feat { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r); padding: 18px 16px; transition: box-shadow .2s, transform .2s; }
+.feat:hover { box-shadow: var(--sh2); transform: translateY(-2px); }
+.feat-ico { width: 36px; height: 36px; background: var(--teal-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.feat h3 { font-size: .84rem; font-weight: 700; margin-bottom: 3px; }
+.feat p { font-size: .77rem; color: var(--muted); line-height: 1.5; }
+
+.faq-list { display: flex; flex-direction: column; gap: 6px; }
+.faq-item { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r); overflow: hidden; }
+.faq-q { padding: 14px 16px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: .85rem; user-select: none; gap: 12px; transition: background .15s, color .15s; }
+.faq-q:hover { background: var(--teal-xs); }
+.faq-q.open { color: var(--teal); background: var(--teal-xs); }
+.faq-chev { flex-shrink: 0; transition: transform .25s; color: var(--muted); }
+.faq-q.open .faq-chev { transform: rotate(180deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s; font-size: .81rem; color: var(--muted); line-height: 1.65; padding: 0 16px; }
+.faq-a.open { max-height: 300px; padding: 0 16px 14px; }
+
+footer { background: var(--teal); color: rgba(255,255,255,.82); text-align: center; padding: 26px 16px; font-size: .79rem; }
+.f-note { margin-top: 6px; opacity: .62; font-size: .71rem; }
+
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(12px); background: var(--teal); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: .85rem; font-weight: 600; box-shadow: 0 5px 20px rgba(1,121,111,.3); opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; z-index: 1100; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 700px) {
+  .builder-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .dl-grid { grid-template-columns: 1fr; }
+  .builder-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <div class="badge-new">
+      <svg width="12" height="12" fill="none" viewBox="0 0 12 12"><rect x="1" y="1" width="4" height="4" rx="1" fill="white" opacity=".8"/><circle cx="9" cy="3" r="2" fill="white"/><path d="M1 9l3-2.5L7 9l4-3" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Mix & match size, pages, color and images
+    </div>
+    <h1>Dummy PDF Files<br><span>Any Size · Any Pages · Color or B&amp;W · With or Without Images</span></h1>
+    <p>Free dummy/placeholder PDFs generated instantly in your browser. Pick a ready-made combo below, or build your own with the custom generator — choose file size, page count, black &amp; white or colored text, and whether to embed images.</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══════ CUSTOM BUILDER ══════ -->
+  <div class="builder">
+    <div class="builder-head">
+      <div>
+        <h2>Build a Custom Dummy PDF</h2>
+        <p>Set your own combination and generate it on the spot.</p>
+      </div>
+    </div>
+    <div class="builder-grid">
+      <div class="builder-field">
+        <label>Page Count</label>
+        <div class="opt-row" id="opt-pages">
+          <div class="opt-chip" data-val="1">1</div>
+          <div class="opt-chip active" data-val="3">3</div>
+          <div class="opt-chip" data-val="10">10</div>
+          <div class="opt-chip" data-val="25">25</div>
+          <div class="opt-chip" data-val="50">50</div>
+          <div class="opt-chip" data-val="100">100</div>
+        </div>
+      </div>
+      <div class="builder-field">
+        <label>Target File Size</label>
+        <div class="opt-row" id="opt-size">
+          <div class="opt-chip active" data-val="0">Auto</div>
+          <div class="opt-chip" data-val="102400">100 KB</div>
+          <div class="opt-chip" data-val="1048576">1 MB</div>
+          <div class="opt-chip" data-val="5242880">5 MB</div>
+          <div class="opt-chip" data-val="10485760">10 MB</div>
+        </div>
+      </div>
+      <div class="builder-field">
+        <label>Color Style</label>
+        <div class="opt-row" id="opt-color">
+          <div class="opt-chip active" data-val="bw">Black &amp; White</div>
+          <div class="opt-chip" data-val="color">Colored</div>
+        </div>
+      </div>
+      <div class="builder-field">
+        <label>Content Type</label>
+        <div class="opt-row" id="opt-content">
+          <div class="opt-chip active" data-val="text">Text Only</div>
+          <div class="opt-chip" data-val="images">Images Only</div>
+          <div class="opt-chip" data-val="both">Text + Images</div>
+        </div>
+      </div>
+    </div>
+    <div class="builder-footer">
+      <div class="builder-summary" id="builderSummary">Building: <b>3 pages</b> · <b>Auto size</b> · <b>Black &amp; White</b> · <b>Text Only</b></div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="builder-prog" id="builderProg">
+          <div class="builder-prog-track"><div class="builder-prog-fill" id="builderProgFill"></div></div>
+          <span id="builderProgText">Building…</span>
+        </div>
+        <button class="btn-build" id="btnBuild" onclick="buildCustom()">
+          <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M7 1v8M4.5 6.5L7 9l2.5-2.5M1 12h12" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Generate &amp; Download
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ FILTER BAR ══════ -->
+  <div class="section-head">
+    <h2>Ready-Made Dummy PDFs</h2>
+    <div class="sh-line"></div>
+    <p>Filter by what you need</p>
+  </div>
+  <div class="filter-bar" id="filterBar"></div>
+
+  <div class="dl-grid" id="dlGrid"></div>
+
+  <section class="section">
+    <h2 class="sec-title">Why Use Dummy PDF Files?</h2>
+    <p class="sec-sub">Mix size, page count, color and image content to match exactly what you're testing.</p>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="2.5" stroke="#01796f" stroke-width="1.6"/><circle cx="7" cy="7.5" r="2" fill="#01796f" opacity=".4"/><path d="M2 13l5-3.5 4 4 3-2.5 4 3.5" stroke="#01796f" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <h3>Every Combination</h3><p>Size, page count, color, and image content can all be mixed independently.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2.5" stroke="#01796f" stroke-width="1.6"/><path d="M7 10h6M10 7v6" stroke="#01796f" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg></div>
+        <h3>Pagination Testing</h3><p>1 to 100-page files for testing pagination, page counters, and viewer scrolling.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M2 10a8 8 0 1016 0A8 8 0 002 10z" stroke="#01796f" stroke-width="1.6"/><path d="M10 6v4l3 2" stroke="#01796f" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>Exact Byte Sizes</h3><p>Padded precisely to hit upload limits, bandwidth benchmarks or storage quotas.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M4 4h12v12H4z" stroke="#01796f" stroke-width="1.6" stroke-linejoin="round" opacity=".35"/><path d="M7 10l2.5 2.5 4-4" stroke="#01796f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Color vs. Grayscale</h3><p>Test print pipelines, OCR, and color-management with B&amp;W or colored text pages.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6v7c0 5 3.2 9.3 8 10.5C14.8 20.3 18 16 18 11V6L10 2z" fill="#01796f" opacity=".15" stroke="#01796f" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="#01796f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Safe &amp; Private</h3><p>Files are generated entirely in your browser — nothing is uploaded or stored anywhere.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M5 10h10M10 5l5 5-5 5" stroke="#01796f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Instant Custom Builds</h3><p>Don't see the exact combo you need? Build it yourself with the generator above.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">What is a "dummy" PDF file?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="faq-a">A dummy PDF is a placeholder or test file used to verify that an upload form, API, PDF viewer, or document pipeline behaves correctly — without needing a real document. Ours contain genuine, valid PDF structure with real text and/or images, generated to a specific size, page count, and color style.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Can I choose page count and file size at the same time?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="faq-a">Yes. The custom builder above lets you set both independently — for example, a 50-page file padded exactly to 5MB. If your target size is smaller than the natural content, the file is generated at "Auto" size instead.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">What's the difference between "Colored" and "Black & White"?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="faq-a">Black &amp; White files use plain dark-gray text on a white background. Colored files use a mix of accent colors for headings, highlighted text blocks, and colored dividers — useful for testing color rendering, print output, or OCR/color-detection pipelines.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Are these valid, openable PDF files?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="faq-a">Yes. Every file is a fully valid PDF that opens correctly in Adobe Acrobat, Chrome, Firefox, Edge, Preview on macOS, and all standard PDF viewers.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Are these files safe to download?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="faq-a">Yes. Everything is generated entirely in your browser using JavaScript — nothing is sent to a server. The PDFs contain only text, canvas-drawn images, and padding data. No scripts, macros, or executable code.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 QwikPDF · Dummy PDF Files by Size, Pages, Color &amp; Images · <a href="#" style="color:inherit;">Privacy Policy</a> · <a href="#" style="color:inherit;">Terms of Service</a></p>
+  <p class="f-note">🔒 All PDF files are generated locally in your browser. No data is sent to any server.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+/* ══════════════════════════════════════════
+   READY-MADE FILE CATALOG (mixed combos)
+   tags: size100kb..size100mb | pages1..pages100 | color | bw | images | text | mixed
+══════════════════════════════════════════ */
+const FILES = [
+  { id:'f1', title:'1-Page Dummy PDF', sub:'Black & white, text only — quick smoke test', pages:1, targetBytes:0, color:false, content:'text', filename:'dummy-1page-bw-text.pdf', accent:'#0891b2', tags:['pages1','bw','text'] },
+  { id:'f2', title:'3-Page Colored PDF', sub:'Colored text — everyday sample document', pages:3, targetBytes:0, color:true, content:'text', filename:'dummy-3page-color-text.pdf', accent:'#7c3aed', tags:['pages3','color','text'] },
+  { id:'f3', title:'5-Page Text + Images', sub:'Mixed content — colored text with embedded images', pages:5, targetBytes:0, color:true, content:'both', filename:'dummy-5page-color-images.pdf', accent:'#c0392b', tags:['pages5','color','images','mixed'] },
+  { id:'f4', title:'10-Page Dummy PDF', sub:'Black & white, text only — pagination testing', pages:10, targetBytes:0, color:false, content:'text', filename:'dummy-10page-bw-text.pdf', accent:'#059669', tags:['pages10','bw','text'] },
+  { id:'f5', title:'100 KB Dummy PDF', sub:'Exact size, black & white text — quick upload test', pages:2, targetBytes:100*1024, color:false, content:'text', filename:'dummy-100kb.pdf', accent:'#0891b2', tags:['size100kb','bw','text'] },
+  { id:'f6', title:'1 MB Dummy PDF', sub:'Exact size, colored text + images', pages:3, targetBytes:1*1024*1024, color:true, content:'both', filename:'dummy-1mb.pdf', accent:'#01796f', tags:['size1mb','color','images','mixed'] },
+  { id:'f7', title:'5 MB Dummy PDF', sub:'Exact size, images only — bandwidth testing', pages:4, targetBytes:5*1024*1024, color:true, content:'images', filename:'dummy-5mb-images.pdf', accent:'#b45309', tags:['size5mb','color','images'] },
+  { id:'f8', title:'10 MB Dummy PDF', sub:'Exact size, black & white — server load testing', pages:5, targetBytes:10*1024*1024, color:false, content:'text', filename:'dummy-10mb-bw.pdf', accent:'#374151', tags:['size10mb','bw','text'] },
+  { id:'f9', title:'20-Page Colored PDF', sub:'Colored text on every page — long-document viewer test', pages:20, targetBytes:0, color:true, content:'text', filename:'dummy-20page-color-text.pdf', accent:'#0d6fa8', tags:['pages20','color','text'] },
+  { id:'f10', title:'Images-Only Dummy PDF', sub:'3 pages, no text — image-extraction pipeline test', pages:3, targetBytes:0, color:true, content:'images', filename:'dummy-images-only.pdf', accent:'#e0575e', tags:['pages3','color','images'] },
+  { id:'f11', title:'50-Page Dummy PDF', sub:'Black & white, text only — heavy document test', pages:50, targetBytes:0, color:false, content:'text', filename:'dummy-50page-bw-text.pdf', accent:'#7c3aed', tags:['pages50','bw','text'] },
+  { id:'f12', title:'100-Page Dummy PDF', sub:'Black & white, text only — maximum page-count stress test', pages:100, targetBytes:0, color:false, content:'text', filename:'dummy-100page-bw-text.pdf', accent:'#374151', tags:['pages100','bw','text'] },
+  { id:'f13', title:'2-Page Colored + Images', sub:'Small colorful sample with an embedded image', pages:2, targetBytes:0, color:true, content:'both', filename:'dummy-2page-color-images.pdf', accent:'#c0392b', tags:['pages1','color','images','mixed'] },
+  { id:'f14', title:'500 KB Dummy PDF', sub:'Exact size, colored text — web form upload test', pages:2, targetBytes:500*1024, color:true, content:'text', filename:'dummy-500kb-color.pdf', accent:'#019d91', tags:['size100kb','color','text'] },
+  { id:'f15', title:'50 MB Dummy PDF', sub:'Exact size, mixed content — CDN & storage benchmark', pages:6, targetBytes:50*1024*1024, color:true, content:'both', filename:'dummy-50mb-mixed.pdf', accent:'#b45309', tags:['size10mb','color','images','mixed'] },
+  { id:'f16', title:'25-Page Text + Images', sub:'Black & white text with embedded charts', pages:25, targetBytes:0, color:false, content:'both', filename:'dummy-25page-bw-images.pdf', accent:'#0d6fa8', tags:['pages20','bw','images','mixed'] },
+];
+
+const FILTERS = [
+  { key:'all',      label:'All Files' },
+  { key:'text',      label:'Text Only' },
+  { key:'images',    label:'Images Only' },
+  { key:'mixed',     label:'Text + Images' },
+  { key:'color',     label:'Colored' },
+  { key:'bw',        label:'Black & White' },
+  { key:'pages1',    label:'1–3 Pages' },
+  { key:'pages10',   label:'10 Pages' },
+  { key:'pages20',   label:'20–25 Pages' },
+  { key:'pages50',   label:'50+ Pages' },
+  { key:'size100kb', label:'~100–500 KB' },
+  { key:'size1mb',   label:'1 MB' },
+  { key:'size5mb',   label:'5 MB' },
+  { key:'size10mb',  label:'10 MB+' },
+];
+
+let activeFilter = 'all';
+
+const filterBar = document.getElementById('filterBar');
+FILTERS.forEach(f => {
+  const count = f.key === 'all' ? FILES.length : FILES.filter(x => x.tags.includes(f.key)).length;
+  if (count === 0 && f.key !== 'all') return;
+  const chip = document.createElement('div');
+  chip.className = 'filter-chip' + (f.key === 'all' ? ' active' : '');
+  chip.dataset.key = f.key;
+  chip.innerHTML = `${f.label} <span class="count">${count}</span>`;
+  chip.onclick = () => setFilter(f.key);
+  filterBar.appendChild(chip);
+});
+
+function setFilter(key) {
+  activeFilter = key;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('active', c.dataset.key === key));
+  document.querySelectorAll('.dl-card').forEach(card => {
+    const tags = card.dataset.tags.split(',');
+    const show = key === 'all' || tags.includes(key);
+    card.classList.toggle('hidden', !show);
+  });
+}
+
+function formatBytes(b) {
+  if (!b) return 'Auto size';
+  if (b >= 1024*1024) return (b/(1024*1024)).toFixed(b % (1024*1024) === 0 ? 0 : 1) + ' MB';
+  return Math.round(b/1024) + ' KB';
+}
+
+/* ══════════════════════════════════════════
+   RENDER GRID
+══════════════════════════════════════════ */
+const grid = document.getElementById('dlGrid');
+
+FILES.forEach(f => {
+  const card = document.createElement('div');
+  card.className = 'dl-card';
+  card.id = f.id;
+  card.dataset.tags = f.tags.join(',');
+
+  const sizeLabel = f.targetBytes ? formatBytes(f.targetBytes) : (f.pages + 'p');
+  const badgeUnit = f.targetBytes ? '' : 'PAGES';
+  const badgeNum = f.targetBytes ? formatBytes(f.targetBytes).split(' ')[0] : f.pages;
+  const badgeUnitLabel = f.targetBytes ? formatBytes(f.targetBytes).split(' ')[1] : 'PAGES';
+
+  const colorTag = f.color ? '<span class="tag tag-color">🎨 Colored</span>' : '<span class="tag tag-bw">⬛ B&amp;W</span>';
+  const contentTag = f.content === 'images' ? '<span class="tag tag-img">🖼 Images Only</span>'
+                    : f.content === 'both' ? '<span class="tag tag-img">🖼 Text + Images</span>'
+                    : '<span class="tag">📝 Text Only</span>';
+  const pagesTag = `<span class="tag tag-pages">${f.pages} page${f.pages>1?'s':''}</span>`;
+  const sizeTag = f.targetBytes ? `<span class="tag">📦 ${formatBytes(f.targetBytes)}</span>` : '';
+
+  card.innerHTML = `
+    <div class="dl-card-top" style="background:${f.accent};"></div>
+    <div class="dl-card-body">
+      <div class="size-badge" style="background:${f.accent};">
+        <span class="size-badge-num">${badgeNum}</span>
+        <span class="size-badge-unit">${badgeUnitLabel}</span>
+      </div>
+      <div class="dl-card-info">
+        <div class="dl-card-title">${f.title}</div>
+        <div class="dl-card-sub">${f.sub}</div>
+      </div>
+    </div>
+    <div class="dl-card-preview">
+      <div class="preview-page">
+        <div class="preview-page-bar" style="background:${f.accent};"></div>
+        <div class="preview-page-body">
+          ${f.content !== 'images' ? `<div class="preview-text-lines">
+            <div class="preview-line" style="width:80%;background:${f.accent}40;"></div>
+            <div class="preview-line" style="width:100%;"></div>
+            <div class="preview-line short"></div>
+          </div>` : ''}
+          ${f.content !== 'text' ? `<div class="preview-img-thumb" style="background:linear-gradient(135deg,${f.accent}88,${f.accent}33);border:1px solid ${f.accent}44;"></div>` : ''}
+        </div>
+      </div>
+      <span class="preview-count">${f.pages}p<br>${f.color?'color':'B&W'}</span>
+    </div>
+    <div class="dl-card-tags">
+      ${pagesTag}${sizeTag}${colorTag}${contentTag}
+    </div>
+    <div class="dl-card-footer">
+      <button class="btn-dl" id="btn-${f.id}" style="background:${f.accent};" onclick="downloadCatalogPDF('${f.id}')">
+        <svg width="12" height="12" fill="none" viewBox="0 0 13 13"><path d="M6.5 1v8M4 7l2.5 2.5L9 7M1 12h11" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download
+      </button>
+      <div class="dl-prog-track" id="prog-track-${f.id}"><div class="dl-prog-fill" id="prog-fill-${f.id}" style="background:${f.accent};"></div></div>
+      <span class="dl-status" id="dl-status-${f.id}"></span>
+    </div>`;
+  grid.appendChild(card);
+});
+
+/* ══════════════════════════════════════════
+   IMAGE GENERATION via Canvas
+══════════════════════════════════════════ */
+function generateImage(color, label, width, height, colored) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width; canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const c = colored ? color : '#555555';
+
+  const grad = ctx.createLinearGradient(0, 0, width, height);
+  grad.addColorStop(0, c + 'cc');
+  grad.addColorStop(1, c + '44');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.globalAlpha = 0.18;
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath(); ctx.arc(width*0.8, height*0.2, height*0.55, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(width*0.1, height*0.8, height*0.35, 0, Math.PI*2); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < width; x += 20) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,height); ctx.stroke(); }
+  for (let y = 0; y < height; y += 20) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(width,y); ctx.stroke(); }
+
+  // Bar chart
+  const bars = [0.4, 0.7, 0.55, 0.9, 0.65, 0.8];
+  const chartX = width * 0.1, chartY = height * 0.55;
+  const chartW = width * 0.45, chartH = height * 0.35;
+  const barW = chartW / (bars.length * 1.6);
+  ctx.fillStyle = 'rgba(255,255,255,0.15)';
+  ctx.beginPath(); ctx.roundRect(chartX-5, chartY-5, chartW+10, chartH+10, 4); ctx.fill();
+  bars.forEach((v, i) => {
+    const bx = chartX + i * (chartW / bars.length) + barW*0.2;
+    const bh = v * chartH, by = chartY + chartH - bh;
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.beginPath(); ctx.roundRect(bx, by, barW, bh, 2); ctx.fill();
+  });
+
+  ctx.fillStyle = 'rgba(255,255,255,0.95)';
+  ctx.font = `bold ${Math.max(11, height*0.09)}px Arial, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(0,0,0,0.3)';
+  ctx.shadowBlur = 4;
+  ctx.fillText(label, width/2, height*0.85);
+  ctx.shadowBlur = 0;
+  ctx.font = `${Math.max(8, height*0.06)}px Arial, sans-serif`;
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  ctx.fillText('Dummy PDF · QwikPDF', width/2, height*0.95);
+
+  return canvasToPng(canvas);
+}
+
+function canvasToPng(canvas) {
+  const dataURL = canvas.toDataURL('image/png');
+  const base64 = dataURL.split(',')[1];
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+/* ══════════════════════════════════════════
+   CORE PDF GENERATOR
+   Generates a PDF with N pages, colored/bw text, and text/images/both content,
+   then optionally pads to an exact target byte size.
+══════════════════════════════════════════ */
+async function generateDummyPDF(opts, onProgress) {
+  const { pages, targetBytes, color, content, accent, filenameLabel } = opts;
+  const { PDFDocument, StandardFonts, rgb } = PDFLib;
+
+  onProgress(6, 'Preparing content…');
+  await tick();
+
+  const doc  = await PDFDocument.create();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+
+  const accentRgb = hexToRgb(accent || '#01796f');
+  const headingColor = color ? accentRgb : rgb(.15,.15,.15);
+  const bodyColor = color ? rgb(.2,.3,.3) : rgb(.25,.25,.25);
+  const bandColor = color ? hexToRgb(accent || '#01796f', 0.9) : rgb(.2,.2,.2);
+
+  let sharedImg = null;
+  if (content !== 'text') {
+    onProgress(14, 'Generating embedded image…');
+    await tick();
+    const imgBytes = generateImage(accent || '#01796f', filenameLabel, 480, 260, color);
+    sharedImg = await doc.embedPng(imgBytes);
+  }
+
+  const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.';
+
+  for (let p = 1; p <= pages; p++) {
+    const pct = 18 + Math.round((p / pages) * 42);
+    onProgress(pct, `Building page ${p} of ${pages}…`);
+    await tick();
+
+    const page = doc.addPage([595, 842]);
+
+    // Header band
+    page.drawRectangle({ x:0, y:800, width:595, height:42, color: bandColor });
+    page.drawText(p === 1 ? 'DUMMY PDF FILE' : `Page ${p}`, { x:36, y:816, size: p===1?18:13, font:bold, color:rgb(1,1,1) });
+    if (p === 1) {
+      page.drawText(`${pages} page${pages>1?'s':''} · ${color?'Colored':'Black & White'} · ${content==='images'?'Images Only':content==='both'?'Text + Images':'Text Only'}`, { x:36, y:803, size:9, font, color:rgb(1,1,1,.85) });
+    }
+
+    let y = 770;
+
+    if (content === 'images') {
+      // Images-only page: just the embedded image, large
+      const dims = sharedImg.scale(1);
+      const w = 500, h = w * (dims.height/dims.width);
+      page.drawImage(sharedImg, { x: (595-w)/2, y: (842-h)/2 - 20, width:w, height:h });
+      page.drawText(`Figure ${p}`, { x: 595/2, y: (842-h)/2 - 34, size:9, font, color: bodyColor });
+    } else {
+      // Text (and maybe image)
+      page.drawText(`Section ${p}: Sample Content`, { x:36, y, size:12, font:bold, color: headingColor });
+      y -= 20;
+
+      let imgReservedW = 0, imgH = 0;
+      if (content === 'both') {
+        const dims = sharedImg.scale(1);
+        imgReservedW = 220;
+        imgH = imgReservedW * (dims.height/dims.width);
+        page.drawImage(sharedImg, { x: 340, y: y - imgH + 10, width: imgReservedW, height: imgH });
+      }
+
+      const colWidth = content === 'both' ? 46 : 92;
+      const words = lorem.split(' ');
+      let line = '';
+      let linesDrawn = 0;
+      const maxLines = content === 'both' ? Math.floor(imgH / 14) + 4 : 30;
+      for (const w of words) {
+        if ((line + w).length > colWidth) {
+          page.drawText(line.trim(), { x:36, y, size:9.5, font, color: bodyColor });
+          y -= 15; line = w + ' '; linesDrawn++;
+          if (y < 60 || linesDrawn > maxLines) break;
+        } else { line += w + ' '; }
+      }
+      if (line.trim() && y > 60) { page.drawText(line.trim(), { x:36, y, size:9.5, font, color: bodyColor }); y -= 15; }
+
+      // Repeat paragraph to fill space on longer pages
+      let loops = 0;
+      while (y > 90 && loops < 6) {
+        loops++;
+        page.drawText(`Paragraph ${loops+1}`, { x:36, y, size:10, font:bold, color: headingColor });
+        y -= 16;
+        let l2 = '';
+        for (const w of words) {
+          if ((l2 + w).length > 92) {
+            if (y < 70) break;
+            page.drawText(l2.trim(), { x:36, y, size:9, font, color: bodyColor });
+            y -= 14; l2 = w + ' ';
+          } else { l2 += w + ' '; }
+        }
+        if (l2.trim() && y > 70) { page.drawText(l2.trim(), { x:36, y, size:9, font, color: bodyColor }); y -= 14; }
+        y -= 6;
+      }
+    }
+
+    // Footer
+    page.drawRectangle({ x:0, y:0, width:595, height:26, color: hexToRgb(accent || '#01796f', .08) });
+    page.drawText('QwikPDF · Dummy PDF Generator', { x:36, y:9, size:7, font, color:rgb(.3,.45,.44) });
+    page.drawText(`Page ${p} of ${pages}`, { x:520, y:9, size:7, font, color:rgb(.5,.5,.5) });
+  }
+
+  onProgress(64, 'Serializing PDF…');
+  await tick();
+
+  const baseBytes = await doc.save();
+
+  if (!targetBytes || targetBytes <= baseBytes.byteLength) {
+    onProgress(100, 'Done!');
+    return baseBytes;
+  }
+
+  onProgress(72, 'Padding to exact size…');
+  await tick();
+  return await appendPadding(baseBytes, targetBytes, onProgress);
+}
+
+async function appendPadding(baseBytes, targetBytes, onProgress) {
+  const base = baseBytes.byteLength;
+  const overhead = 65;
+  const needed = targetBytes - base - overhead;
+  if (needed <= 0) return baseBytes;
+
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  const chunkSize = 65536;
+  const padData = new Uint8Array(needed);
+  let pos = 0, si = 0;
+  while (pos < needed) {
+    padData[pos] = chars.charCodeAt((pos * 7 + si * 13) % chars.length);
+    pos++;
+    if (pos % chunkSize === 0) {
+      si++;
+      const pct = 72 + Math.round((pos / needed) * 24);
+      onProgress(pct, `Padding ${Math.round(pos/1024)}KB of ${Math.round(needed/1024)}KB…`);
+      await tick();
+    }
+  }
+
+  onProgress(97, 'Assembling final PDF…');
+  await tick();
+
+  const header = `\n9999 0 obj\n<< /Length ${needed} >>\nstream\n`;
+  const footer = `\nendstream\nendobj\n`;
+  const hB = new TextEncoder().encode(header);
+  const fB = new TextEncoder().encode(footer);
+  const result = new Uint8Array(base + hB.length + needed + fB.length);
+  result.set(baseBytes, 0);
+  result.set(hB, base);
+  result.set(padData, base + hB.length);
+  result.set(fB, base + hB.length + needed);
+
+  onProgress(100, 'Done!');
+  return result;
+}
+
+/* ══════════════════════════════════════════
+   CATALOG DOWNLOAD
+══════════════════════════════════════════ */
+const generating = {};
+
+async function downloadCatalogPDF(id) {
+  if (generating[id]) return;
+  const f = FILES.find(x => x.id === id);
+  if (!f) return;
+  generating[id] = true;
+
+  const btn   = document.getElementById('btn-' + id);
+  const track = document.getElementById('prog-track-' + id);
+  const fill  = document.getElementById('prog-fill-' + id);
+  const stat  = document.getElementById('dl-status-' + id);
+
+  btn.disabled = true;
+  btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="rgba(255,255,255,.35)" stroke-width="2"/><path d="M7 2a5 5 0 015 5" stroke="white" stroke-width="2" stroke-linecap="round" class="spin-icon"/></svg> Building…`;
+  track.style.display = 'block';
+  stat.style.display  = 'block';
+  stat.textContent    = 'Starting…';
+  fill.style.width    = '4%';
+
+  try {
+    const bytes = await generateDummyPDF({
+      pages: f.pages, targetBytes: f.targetBytes, color: f.color, content: f.content,
+      accent: f.accent, filenameLabel: f.title
+    }, (pct, msg) => { fill.style.width = pct + '%'; stat.textContent = msg; });
+
+    triggerDownload(bytes, f.filename);
+    showToast(`${f.title} downloaded!`);
+    setTimeout(() => {
+      track.style.display = 'none'; stat.style.display = 'none'; fill.style.width = '0%';
+      btn.disabled = false;
+      btn.innerHTML = `<svg width="12" height="12" fill="none" viewBox="0 0 13 13"><path d="M6.5 1v8M4 7l2.5 2.5L9 7M1 12h11" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Download`;
+    }, 1600);
+  } catch(e) {
+    console.error(e);
+    showToast('Generation failed. Try again.');
+    track.style.display = 'none'; stat.style.display = 'none';
+    btn.disabled = false;
+    btn.innerHTML = `<svg width="12" height="12" fill="none" viewBox="0 0 13 13"><path d="M6.5 1v8M4 7l2.5 2.5L9 7M1 12h11" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Download`;
+  }
+  generating[id] = false;
+}
+
+/* ══════════════════════════════════════════
+   CUSTOM BUILDER
+══════════════════════════════════════════ */
+const builderState = { pages: 3, size: 0, color: 'bw', content: 'text' };
+
+function wireOptRow(rowId, stateKey, isNumber) {
+  document.querySelectorAll(`#${rowId} .opt-chip`).forEach(chip => {
+    chip.onclick = () => {
+      document.querySelectorAll(`#${rowId} .opt-chip`).forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      builderState[stateKey] = isNumber ? Number(chip.dataset.val) : chip.dataset.val;
+      updateBuilderSummary();
+    };
+  });
+}
+wireOptRow('opt-pages', 'pages', true);
+wireOptRow('opt-size', 'size', true);
+wireOptRow('opt-color', 'color', false);
+wireOptRow('opt-content', 'content', false);
+
+function updateBuilderSummary() {
+  const sizeLabel = builderState.size ? formatBytes(builderState.size) : 'Auto size';
+  const colorLabel = builderState.color === 'color' ? 'Colored' : 'Black &amp; White';
+  const contentLabel = builderState.content === 'images' ? 'Images Only' : builderState.content === 'both' ? 'Text + Images' : 'Text Only';
+  document.getElementById('builderSummary').innerHTML =
+    `Building: <b>${builderState.pages} page${builderState.pages>1?'s':''}</b> · <b>${sizeLabel}</b> · <b>${colorLabel}</b> · <b>${contentLabel}</b>`;
+}
+updateBuilderSummary();
+
+async function buildCustom() {
+  const btn = document.getElementById('btnBuild');
+  const prog = document.getElementById('builderProg');
+  const fill = document.getElementById('builderProgFill');
+  const text = document.getElementById('builderProgText');
+
+  btn.disabled = true;
+  prog.style.display = 'flex';
+  fill.style.width = '2%';
+  text.textContent = 'Starting…';
+
+  try {
+    const accent = builderState.color === 'color' ? '#01796f' : '#374151';
+    const bytes = await generateDummyPDF({
+      pages: builderState.pages,
+      targetBytes: builderState.size,
+      color: builderState.color === 'color',
+      content: builderState.content,
+      accent,
+      filenameLabel: 'Custom Dummy PDF'
+    }, (pct, msg) => { fill.style.width = pct + '%'; text.textContent = msg; });
+
+    const sizePart = builderState.size ? `-${Math.round(builderState.size/1024)}kb` : '';
+    const filename = `dummy-custom-${builderState.pages}page-${builderState.color}-${builderState.content}${sizePart}.pdf`;
+    triggerDownload(bytes, filename);
+    showToast('Custom dummy PDF downloaded!');
+  } catch(e) {
+    console.error(e);
+    showToast('Generation failed. Try again.');
+  }
+
+  btn.disabled = false;
+  setTimeout(() => { prog.style.display = 'none'; fill.style.width = '0%'; }, 1200);
+}
+
+/* ══════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════ */
+function tick() { return new Promise(r => setTimeout(r, 0)); }
+
+function hexToRgb(hex, alpha) {
+  const { rgb } = PDFLib;
+  const h = hex.replace('#','');
+  return rgb(parseInt(h.slice(0,2),16)/255, parseInt(h.slice(2,4),16)/255, parseInt(h.slice(4,6),16)/255);
+}
+
+function triggerDownload(bytes, filename) {
+  const blob = new Blob([bytes], { type:'application/pdf' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 15000);
+}
+
+function toggleFAQ(el) {
+  const ans = el.nextElementSibling, isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q.open').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { el.classList.add('open'); ans.classList.add('open'); }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>

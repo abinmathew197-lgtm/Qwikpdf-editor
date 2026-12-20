@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Contact Us – QwikPDF</title>
+  <meta name="description" content="Get in touch with QwikPDF for support, feedback, or feature requests. We read every message and respond within 24–48 hours.">
+
+  <link rel="canonical" href="https://qwikpdf.com/pages/contact.html">
+  <link rel="icon" href="/img/favicon.png" type="image/x-icon">
+  <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --g:    #01796f;
+      --gd:   #015f57;
+      --ga:   #00a896;
+      --gl:   #e6f4f3;
+      --gxl:  #f0faf9;
+      --bdr:  #cde3e1;
+      --tx:   #152a27;
+      --mu:   #4a7a77;
+      --white: #ffffff;
+      --r:    14px;
+      --shadow: 0 4px 24px rgba(1,121,111,.10), 0 1px 6px rgba(0,0,0,.05);
+      --shadow-lg: 0 12px 48px rgba(1,121,111,.15), 0 2px 10px rgba(0,0,0,.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--tx);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--g); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ── */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bdr);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      gap: 16px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, var(--g), var(--ga));
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon i { color: #fff; font-size: 13px; }
+    .nav-logo-text { font-size: .95rem; font-weight: 700; color: var(--tx); letter-spacing: -.02em; }
+    .nav-logo-text span { color: var(--g); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      font-size: .82rem; font-weight: 600; color: var(--mu);
+      padding: 5px 11px; border-radius: 7px; border: 1px solid transparent;
+      transition: all .15s; white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--g); background: var(--gxl); border-color: var(--bdr); text-decoration: none;
+    }
+    .nav-cta { background: var(--g) !important; color: #fff !important; border-color: var(--gd) !important; padding: 6px 14px !important; }
+    .nav-cta:hover { background: var(--gd) !important; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { display: block; width: 20px; height: 2px; background: var(--tx); border-radius: 2px; transition: all .2s; }
+    .nav-mobile-links { display: none; flex-direction: column; gap: 2px; padding: 10px 24px 14px; border-top: 1px solid var(--bdr); background: var(--white); }
+    .nav-mobile-links.open { display: flex; }
+    .nav-mobile-links a { font-size: .9rem; font-weight: 600; color: var(--tx); padding: 9px 12px; border-radius: 8px; transition: background .12s; }
+    .nav-mobile-links a:hover { background: var(--gxl); text-decoration: none; }
+    .nav-mobile-links .nav-cta { background: var(--g) !important; color: #fff !important; text-align: center; margin-top: 4px; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--g) 0%, var(--gd) 100%);
+      padding: 72px 0 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,.06) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,.04) 0%, transparent 50%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .07em;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 50px; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: #fff; line-height: 1.2; margin-bottom: 14px; position: relative;
+    }
+    .hero p {
+      font-size: clamp(.9rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,.85); max-width: 520px; margin: 0 auto;
+      line-height: 1.7; position: relative;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main { flex: 1; padding: 72px 0 80px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    /* contact cards */
+    .contact-card {
+      background: var(--white);
+      border: 1.5px solid var(--bdr);
+      border-radius: var(--r);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--g), var(--ga));
+    }
+    .contact-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .contact-card-icon {
+      width: 52px; height: 52px;
+      background: var(--gl);
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--g); font-size: 20px;
+    }
+    .contact-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--tx); }
+    .contact-card p { font-size: .88rem; color: var(--mu); line-height: 1.7; margin: 0; }
+    .contact-card a {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: .88rem; font-weight: 700; color: var(--g);
+      background: var(--gxl); border: 1px solid var(--bdr);
+      padding: 9px 16px; border-radius: 8px;
+      transition: all .15s; align-self: flex-start; margin-top: 4px;
+    }
+    .contact-card a:hover { background: var(--gl); border-color: var(--g); text-decoration: none; }
+
+    /* notice box */
+    .notice-box {
+      background: var(--gxl);
+      border: 1.5px solid var(--bdr);
+      border-left: 4px solid var(--g);
+      border-radius: var(--r);
+      padding: 28px 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+    .notice-box-icon {
+      width: 44px; height: 44px;
+      background: var(--gl);
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--g); font-size: 18px; flex-shrink: 0;
+    }
+    .notice-box h4 { font-size: .95rem; font-weight: 700; color: var(--tx); margin-bottom: 6px; }
+    .notice-box p { font-size: .87rem; color: var(--mu); line-height: 1.7; margin: 0; }
+
+    /* response time strip */
+    .response-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .response-item {
+      background: var(--white);
+      border: 1.5px solid var(--bdr);
+      border-radius: var(--r);
+      padding: 22px 20px;
+      text-align: center;
+    }
+    .response-item i { font-size: 22px; color: var(--g); margin-bottom: 10px; display: block; }
+    .response-item strong { display: block; font-size: .95rem; font-weight: 700; color: var(--tx); margin-bottom: 4px; }
+    .response-item span { font-size: .8rem; color: var(--mu); }
+
+    /* section label */
+    .section-label {
+      display: inline-block;
+      font-size: .7rem; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--g);
+      background: var(--gl); padding: 4px 12px; border-radius: 50px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--tx); line-height: 1.25; margin-bottom: 32px;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer { background: var(--tx); padding: 48px 0 28px; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand p { font-size: .83rem; color: rgba(255,255,255,.55); line-height: 1.7; margin-top: 12px; max-width: 260px; }
+    .footer-logo { display: flex; align-items: center; gap: 9px; }
+    .footer-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .footer-logo-icon i { color: #fff; font-size: 13px; }
+    .footer-logo-text { font-size: .95rem; font-weight: 700; color: #fff; }
+    .footer-col h4 { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+    .footer-col a { display: block; font-size: .85rem; color: rgba(255,255,255,.65); margin-bottom: 9px; transition: color .12s; }
+    .footer-col a:hover { color: #fff; text-decoration: none; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; gap: 16px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.35); }
+    .footer-security { font-size: .75rem; color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 8px 14px; display: flex; align-items: center; gap: 7px; }
+    .footer-security i { color: var(--ga); font-size: 11px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .response-strip { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .notice-box { flex-direction: column; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      main { padding: 52px 0 60px; }
+      .hero { padding: 56px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-file-pdf"></i></div>
+        <span class="nav-logo-text">Qwik<span>PDF</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="./about.html">About</a>
+        <a href="./contact.html" class="active">Contact</a>
+        <a href="/blog">Blog</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="/" class="nav-cta"><i class="fas fa-arrow-left" style="font-size:10px;"></i> Back to Editor</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-links" id="navMobileLinks">
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+    <a href="/blog">Blog</a>
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="./terms.html">Terms of Service</a>
+    <a href="/" class="nav-cta">← Back to PDF Editor</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><i class="fas fa-envelope" style="font-size:9px;"></i> We read every message</div>
+    <h1>Get in Touch</h1>
+    <p>Have a question, found a bug, or want to suggest a feature? We'd love to hear from you.</p>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="container">
+
+    <!-- No physical location notice -->
+    <div class="notice-box">
+      <div class="notice-box-icon"><i class="fas fa-globe"></i></div>
+      <div>
+        <h4>We're a fully remote, online-only service</h4>
+        <p>QwikPDF does not have a physical office or location. We operate entirely online, which means we can serve users worldwide — and keep our tools completely free. All support is handled via email.</p>
+      </div>
+    </div>
+
+    <!-- Contact cards -->
+    <span class="section-label">Contact</span>
+    <h2 class="section-title">How Can We Help?</h2>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-card-icon"><i class="fas fa-lightbulb"></i></div>
+        <h3>General Enquiries</h3>
+        <p>Have a question about QwikPDF, want to collaborate, or just want to say hello? We're happy to hear from you.</p>
+        <a href="mailto:info@qwikpdf.com"><i class="fas fa-envelope"></i> info@qwikpdf.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon"><i class="fas fa-star"></i></div>
+        <h3>Feature Requests</h3>
+        <p>Want a new PDF tool or an improvement to an existing one? Tell us what you need — your feedback directly shapes what we build next.</p>
+        <a href="mailto:info@qwikpdf.com"><i class="fas fa-envelope"></i> info@qwikpdf.com</a>
+      </div>
+    </div>
+
+    <!-- Response info -->
+    <div class="response-strip">
+      <div class="response-item">
+        <i class="fas fa-clock"></i>
+        <strong>24–48 Hours</strong>
+        <span>Typical response time</span>
+      </div>
+      <div class="response-item">
+        <i class="fas fa-envelope-open-text"></i>
+        <strong>Every Message Read</strong>
+        <span>We personally read all emails</span>
+      </div>
+      <div class="response-item">
+        <i class="fas fa-shield-alt"></i>
+        <strong>Privacy First</strong>
+        <span>Your email is never shared or sold</span>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fas fa-file-pdf"></i></div>
+          <span class="footer-logo-text">QwikPDF</span>
+        </div>
+        <p>Free browser-based PDF editor with 20+ tools. Your files never leave your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact</a>
+        <a href="/blog">Blog</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 qwikpdf.com · All rights reserved.</p>
+      <div class="footer-security">
+        <i class="fas fa-shield-alt"></i>
+        Files never uploaded · 100% browser-based · GDPR friendly
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var hamburger = document.getElementById('navHamburger');
+  var mobileLinks = document.getElementById('navMobileLinks');
+  hamburger.addEventListener('click', function () {
+    mobileLinks.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

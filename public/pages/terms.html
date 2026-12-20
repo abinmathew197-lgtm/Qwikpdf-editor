@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Terms of Service – QwikPDF</title>
+  <meta name="description" content="QwikPDF Terms of Service. Read our terms for using our free browser-based PDF editor. No uploads, no watermarks, no account required.">
+
+  <link rel="canonical" href="https://qwikpdf.com/pages/terms.html">
+  <link rel="icon" href="/img/favicon.png" type="image/x-icon">
+  <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --g:    #01796f;
+      --gd:   #015f57;
+      --ga:   #00a896;
+      --gl:   #e6f4f3;
+      --gxl:  #f0faf9;
+      --bdr:  #cde3e1;
+      --tx:   #152a27;
+      --mu:   #4a7a77;
+      --white: #ffffff;
+      --r:    14px;
+      --shadow: 0 4px 24px rgba(1,121,111,.10), 0 1px 6px rgba(0,0,0,.05);
+      --shadow-lg: 0 12px 48px rgba(1,121,111,.15), 0 2px 10px rgba(0,0,0,.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--tx);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--g); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bdr);
+    }
+    .nav-inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      height: 58px; gap: 16px;
+    }
+    .nav-logo {
+      display: flex; align-items: center;
+      gap: 9px; text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo-icon {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, var(--g), var(--ga));
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon i { color: #fff; font-size: 13px; }
+    .nav-logo-text { font-size: .95rem; font-weight: 700; color: var(--tx); letter-spacing: -.02em; }
+    .nav-logo-text span { color: var(--g); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      font-size: .82rem; font-weight: 600; color: var(--mu);
+      padding: 5px 11px; border-radius: 7px; border: 1px solid transparent;
+      transition: all .15s; white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--g); background: var(--gxl);
+      border-color: var(--bdr); text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--g) !important; color: #fff !important;
+      border-color: var(--gd) !important; padding: 6px 14px !important;
+    }
+    .nav-cta:hover { background: var(--gd) !important; }
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 4px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 20px; height: 2px;
+      background: var(--tx); border-radius: 2px; transition: all .2s;
+    }
+    .nav-mobile-links {
+      display: none; flex-direction: column; gap: 2px;
+      padding: 10px 24px 14px; border-top: 1px solid var(--bdr); background: var(--white);
+    }
+    .nav-mobile-links.open { display: flex; }
+    .nav-mobile-links a {
+      font-size: .9rem; font-weight: 600; color: var(--tx);
+      padding: 9px 12px; border-radius: 8px; transition: background .12s;
+    }
+    .nav-mobile-links a:hover { background: var(--gxl); text-decoration: none; }
+    .nav-mobile-links .nav-cta {
+      background: var(--g) !important; color: #fff !important;
+      text-align: center; margin-top: 4px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--g) 0%, var(--gd) 100%);
+      padding: 64px 0 56px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,.06) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,.04) 0%, transparent 50%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; font-size: .75rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 50px; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: #fff; line-height: 1.2;
+      margin-bottom: 12px; position: relative;
+    }
+    .hero p {
+      font-size: clamp(.88rem, 2vw, 1rem);
+      color: rgba(255,255,255,.82);
+      max-width: 500px; margin: 0 auto;
+      line-height: 1.7; position: relative;
+    }
+
+    /* ── MAIN ── */
+    main { flex: 1; padding: 64px 0 80px; }
+
+    .terms-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      position: sticky; top: 78px;
+      background: var(--gxl);
+      border: 1.5px solid var(--bdr);
+      border-radius: var(--r);
+      padding: 22px 20px;
+    }
+    .toc-title {
+      font-size: .7rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--mu); margin-bottom: 14px;
+    }
+    .toc a {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .82rem; font-weight: 500; color: var(--mu);
+      padding: 7px 10px; border-radius: 8px;
+      transition: all .12s; margin-bottom: 2px;
+    }
+    .toc a:hover { background: var(--gl); color: var(--g); text-decoration: none; }
+    .toc a i { font-size: 10px; flex-shrink: 0; }
+
+    /* Terms card */
+    .terms-card {
+      background: var(--white);
+      border: 1.5px solid var(--bdr);
+      border-radius: var(--r);
+      padding: 44px 48px;
+      box-shadow: var(--shadow);
+    }
+
+    .terms-meta {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 36px; padding-bottom: 24px;
+      border-bottom: 1px solid var(--bdr);
+    }
+    .terms-meta-icon {
+      width: 44px; height: 44px;
+      background: var(--gl); border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--g); font-size: 18px; flex-shrink: 0;
+    }
+    .terms-meta-text { font-size: .82rem; color: var(--mu); }
+    .terms-meta-text strong { display: block; color: var(--tx); font-size: .88rem; }
+
+    /* Summary box */
+    .terms-highlight {
+      background: var(--gxl);
+      border: 1.5px solid var(--bdr);
+      border-left: 4px solid var(--g);
+      border-radius: var(--r);
+      padding: 20px 24px;
+      margin-bottom: 36px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .terms-highlight i { color: var(--g); font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+    .terms-highlight p { font-size: .9rem; color: var(--mu); line-height: 1.7; margin: 0; }
+    .terms-highlight strong { color: var(--tx); }
+
+    /* Sections */
+    .terms-section { margin-bottom: 40px; scroll-margin-top: 90px; }
+    .terms-section:last-child { margin-bottom: 0; }
+
+    .terms-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem; color: var(--tx);
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--bdr);
+    }
+    .terms-section h2 i {
+      width: 32px; height: 32px;
+      background: var(--gl); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--g); font-size: 13px; flex-shrink: 0;
+    }
+    .terms-section h3 {
+      font-size: .95rem; font-weight: 700;
+      color: var(--tx); margin: 18px 0 8px;
+    }
+    .terms-section p {
+      font-size: .9rem; color: #3a5552;
+      line-height: 1.8; margin-bottom: 12px;
+    }
+    .terms-section p:last-child { margin-bottom: 0; }
+    .terms-section ul {
+      list-style: none; padding: 0; margin: 0 0 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .terms-section ul li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: .9rem; color: #3a5552; line-height: 1.65;
+    }
+    .terms-section ul li::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--g); flex-shrink: 0; margin-top: 8px;
+    }
+
+    .contact-inline {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--gxl); border: 1px solid var(--bdr);
+      border-radius: 8px; padding: 8px 14px;
+      font-size: .88rem; font-weight: 600; color: var(--g);
+      margin-top: 8px; transition: all .15s;
+    }
+    .contact-inline:hover { background: var(--gl); border-color: var(--g); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    .site-footer { background: var(--tx); padding: 48px 0 28px; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 48px; padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand p { font-size: .83rem; color: rgba(255,255,255,.55); line-height: 1.7; margin-top: 12px; max-width: 260px; }
+    .footer-logo { display: flex; align-items: center; gap: 9px; }
+    .footer-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .footer-logo-icon i { color: #fff; font-size: 13px; }
+    .footer-logo-text { font-size: .95rem; font-weight: 700; color: #fff; }
+    .footer-col h4 { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+    .footer-col a { display: block; font-size: .85rem; color: rgba(255,255,255,.65); margin-bottom: 9px; transition: color .12s; }
+    .footer-col a:hover { color: #fff; text-decoration: none; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; gap: 16px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.35); }
+    .footer-security { font-size: .75rem; color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 8px 14px; display: flex; align-items: center; gap: 7px; }
+    .footer-security i { color: var(--ga); font-size: 11px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .terms-layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .terms-card { padding: 32px 28px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .terms-card { padding: 24px 20px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      main { padding: 44px 0 60px; }
+      .hero { padding: 52px 0 44px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-file-pdf"></i></div>
+        <span class="nav-logo-text">Qwik<span>PDF</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+        <a href="/blog">Blog</a>
+        <a href="./terms.html" class="active">Terms</a>
+        <a href="/" class="nav-cta"><i class="fas fa-arrow-left" style="font-size:10px;"></i> Back to Editor</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-links" id="navMobileLinks">
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+    <a href="/blog">Blog</a>
+    <a href="./journey.html">Our Story</a>
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="./terms.html">Terms of Service</a>
+    <a href="/" class="nav-cta">← Back to PDF Editor</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── */
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><i class="fas fa-file-contract" style="font-size:9px;"></i> Legal</div>
+    <h1>Terms of Service</h1>
+    <p>Please read these terms carefully before using QwikPDF. They're straightforward — we keep things simple.</p>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="container">
+    <div class="terms-layout">
+
+      <!-- Sidebar TOC -->
+      <aside class="toc">
+        <div class="toc-title">Contents</div>
+        <a href="#acceptance"><i class="fas fa-chevron-right"></i> Acceptance</a>
+        <a href="#service"><i class="fas fa-chevron-right"></i> The Service</a>
+        <a href="#free"><i class="fas fa-chevron-right"></i> Free to Use</a>
+        <a href="#responsibilities"><i class="fas fa-chevron-right"></i> Your Responsibilities</a>
+        <a href="#files"><i class="fas fa-chevron-right"></i> Your Files</a>
+        <a href="#ip"><i class="fas fa-chevron-right"></i> Intellectual Property</a>
+        <a href="#disclaimer"><i class="fas fa-chevron-right"></i> Disclaimer</a>
+        <a href="#liability"><i class="fas fa-chevron-right"></i> Limitation of Liability</a>
+        <a href="#termination"><i class="fas fa-chevron-right"></i> Termination</a>
+        <a href="#governing"><i class="fas fa-chevron-right"></i> Governing Law</a>
+        <a href="#changes"><i class="fas fa-chevron-right"></i> Changes</a>
+        <a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a>
+      </aside>
+
+      <!-- Terms content -->
+      <div class="terms-card">
+
+        <!-- Meta -->
+        <div class="terms-meta">
+          <div class="terms-meta-icon"><i class="fas fa-file-contract"></i></div>
+          <div class="terms-meta-text">
+            <strong>QwikPDF Terms of Service</strong>
+            Last updated: January 1, 2026 &nbsp;·&nbsp; Effective immediately
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="terms-highlight">
+          <i class="fas fa-info-circle"></i>
+          <p><strong>The short version:</strong> QwikPDF is a free tool. Use it lawfully, only on documents you have the right to process. Your files stay in your browser — we never see them. We provide the service as-is with no guarantees. Don't misuse it.</p>
+        </div>
+
+        <!-- 1 -->
+        <div class="terms-section" id="acceptance">
+          <h2><i class="fas fa-handshake"></i> 1. Acceptance of Terms</h2>
+          <p>By accessing or using QwikPDF at <strong>qwikpdf.com</strong> ("Service"), you agree to be bound by these Terms of Service and our <a href="./privacy.html">Privacy Policy</a>. If you do not agree with any part of these terms, please discontinue use of the Service.</p>
+          <p>These terms apply to all visitors and users of the Service.</p>
+        </div>
+
+        <!-- 2 -->
+        <div class="terms-section" id="service">
+          <h2><i class="fas fa-tools"></i> 2. Description of Service</h2>
+          <p>QwikPDF provides a suite of browser-based PDF tools including but not limited to: editing, merging, splitting, compressing, rotating, cropping, watermarking, signing, and converting PDF documents.</p>
+          <p>All processing occurs entirely within your browser. No files are uploaded to our servers at any point. The Service is provided free of charge with no account registration required.</p>
+        </div>
+
+        <!-- 3 -->
+        <div class="terms-section" id="free">
+          <h2><i class="fas fa-gift"></i> 3. Free to Use</h2>
+          <p>QwikPDF is provided at no cost to users. There are no subscription plans, no feature locks, and no watermarks applied to processed documents. We reserve the right to introduce optional premium features in the future, but the core toolset will remain free.</p>
+        </div>
+
+        <!-- 4 -->
+        <div class="terms-section" id="responsibilities">
+          <h2><i class="fas fa-user-check"></i> 4. Your Responsibilities</h2>
+          <h3>Acceptable Use</h3>
+          <p>You agree to use the Service only for lawful purposes and in accordance with these Terms. You agree not to:</p>
+          <ul>
+            <li>Use the Service for any unlawful, fraudulent, or malicious purpose</li>
+            <li>Process documents you do not have legal rights to access or modify</li>
+            <li>Attempt to reverse engineer, disrupt, or interfere with the Service</li>
+            <li>Use the Service to infringe any copyright, trademark, or other intellectual property rights of any third party</li>
+            <li>Transmit any malicious code, viruses, or harmful data through the Service</li>
+          </ul>
+          <h3>Your Account</h3>
+          <p>QwikPDF does not require account creation. No username or password is associated with your use of the Service.</p>
+        </div>
+
+        <!-- 5 -->
+        <div class="terms-section" id="files">
+          <h2><i class="fas fa-file-pdf"></i> 5. Your Files & Data</h2>
+          <p>You retain full ownership of any documents you process using QwikPDF. By using the Service you acknowledge that:</p>
+          <ul>
+            <li>You are solely responsible for the content of documents you process</li>
+            <li>QwikPDF does not access, store, or transmit the content of your files</li>
+            <li>All file processing occurs locally in your browser</li>
+            <li>Temporary data held in browser memory is cleared when you close the tab</li>
+            <li>You have the legal right to process any document you upload to the tool</li>
+          </ul>
+        </div>
+
+        <!-- 6 -->
+        <div class="terms-section" id="ip">
+          <h2><i class="fas fa-copyright"></i> 6. Intellectual Property</h2>
+          <p>The QwikPDF Service — including its interface, design, code, branding, and original content — is owned by QwikPDF and protected by applicable copyright, trademark, and intellectual property laws.</p>
+          <p>You may not copy, reproduce, distribute, or create derivative works from any part of the Service without our express written permission.</p>
+          <p>Your files and documents remain your own property at all times. We claim no rights over any content you process using the Service.</p>
+        </div>
+
+        <!-- 7 -->
+        <div class="terms-section" id="disclaimer">
+          <h2><i class="fas fa-exclamation-triangle"></i> 7. Disclaimer of Warranties</h2>
+          <p>QwikPDF is provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis without warranties of any kind, either express or implied. We do not warrant that:</p>
+          <ul>
+            <li>The Service will be uninterrupted, error-free, or completely secure</li>
+            <li>Results obtained from using the Service will be accurate or reliable</li>
+            <li>The Service will meet your specific requirements in all cases</li>
+          </ul>
+          <p>We strongly recommend keeping backups of any important documents before processing them with any tool, including QwikPDF.</p>
+        </div>
+
+        <!-- 8 -->
+        <div class="terms-section" id="liability">
+          <h2><i class="fas fa-balance-scale"></i> 8. Limitation of Liability</h2>
+          <p>To the maximum extent permitted by applicable law, QwikPDF and its operators shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of — or inability to use — the Service.</p>
+          <p>This includes but is not limited to: loss of data, loss of documents, loss of profits, or any other losses arising from reliance on the Service.</p>
+        </div>
+
+        <!-- 9 -->
+        <div class="terms-section" id="termination">
+          <h2><i class="fas fa-power-off"></i> 9. Termination</h2>
+          <p>We reserve the right to suspend or discontinue the Service at any time, with or without notice. We may also restrict access to the Service for users who violate these Terms.</p>
+          <p>As no account is required to use QwikPDF, termination simply means access to the Service will no longer be available.</p>
+        </div>
+
+        <!-- 10 -->
+        <div class="terms-section" id="governing">
+          <h2><i class="fas fa-gavel"></i> 10. Governing Law</h2>
+          <p>These Terms are governed by and construed in accordance with the laws of the United Arab Emirates (UAE), without regard to conflict of law principles. QwikPDF operates as an online-only service with no physical office location.</p>
+          <p>Any disputes arising from these Terms or your use of the Service shall be subject to the exclusive jurisdiction of the courts of the UAE.</p>
+        </div>
+
+        <!-- 11 -->
+        <div class="terms-section" id="changes">
+          <h2><i class="fas fa-history"></i> 11. Changes to These Terms</h2>
+          <p>We reserve the right to update or modify these Terms at any time. When we do, we will update the "Last updated" date at the top of this page. Continued use of the Service after changes are posted constitutes your acceptance of the revised Terms.</p>
+          <p>We encourage you to review this page periodically to stay informed of any updates.</p>
+        </div>
+
+        <!-- 12 -->
+        <div class="terms-section" id="contact">
+          <h2><i class="fas fa-envelope"></i> 12. Contact</h2>
+          <p>If you have any questions about these Terms of Service, please contact us:</p>
+          <a href="mailto:info@qwikpdf.com" class="contact-inline">
+            <i class="fas fa-envelope"></i> info@qwikpdf.com
+          </a>
+          <p style="margin-top:14px;">Or visit our <a href="./contact.html">Contact page</a> for more ways to reach us.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fas fa-file-pdf"></i></div>
+          <span class="footer-logo-text">QwikPDF</span>
+        </div>
+        <p>Free browser-based PDF editor with 20+ tools. Your files never leave your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact</a>
+        <a href="./journey.html">Our Story</a>
+        <a href="/blog">Blog</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 qwikpdf.com · All rights reserved.</p>
+      <div class="footer-security">
+        <i class="fas fa-shield-alt"></i>
+        Files never uploaded · 100% browser-based · GDPR friendly
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var hamburger = document.getElementById('navHamburger');
+  var mobileLinks = document.getElementById('navMobileLinks');
+  hamburger.addEventListener('click', function () {
+    mobileLinks.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

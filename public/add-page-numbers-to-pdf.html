@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/img/favicon.png" type="image/x-icon">
+<title>Add Page Numbers to PDF Online Free – No Upload, No Sign-Up | QwikPDF</title>
+<meta name="description" content="Add page numbers to a PDF online without uploading it anywhere. Pick position, start number, and format (1, 1 of N, Page 1), preview live, then download instantly. 100% free, no account, runs in your browser.">
+<meta name="keywords" content="add page numbers to pdf, add page numbers to pdf without uploading, free pdf page number tool no sign up, add page numbers to pdf in browser, pdf page numbering tool no account, number pdf pages online free, add page numbers to pdf privately">
+<meta name="robots" content="index, follow">
+<meta name="author" content="QwikPDF">
+<link rel="canonical" href="https://qwikpdf.com/add-page-numbers-to-pdf.html">
+
+<meta property="og:title" content="Add Page Numbers to PDF Online Free – No Upload, No Sign-Up">
+<meta property="og:description" content="Add page numbers to any PDF in your browser. Choose position, format and starting number. Nothing is uploaded — 100% private and free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qwikpdf.com/add-page-numbers-to-pdf.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Add Page Numbers to PDF Online Free">
+<meta name="twitter:description" content="Number every page of a PDF in seconds. Choose position, format and start page. No upload, no sign-up, instant download.">
+<meta name="theme-color" content="#01796f">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8286365916156969"
+    crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "QwikPDF – Add Page Numbers to PDF",
+  "url": "https://qwikpdf.com/add-page-numbers-to-pdf.html",
+  "description": "Add page numbers to a PDF online for free. Choose position, format and starting number, preview live, and download instantly. 100% browser-based — files never leave your device.",
+  "applicationCategory": "DocumentEditor",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Add page numbers to any PDF",
+    "5 number positions: top/bottom, left/center/right",
+    "5 formats: 1, Page 1, 1 of N, Page 1 of N, 1/N",
+    "Custom starting number",
+    "Skip the first page (cover) option",
+    "Adjustable font size and color",
+    "Live preview before download",
+    "No file uploads",
+    "100% browser-based",
+    "Free forever"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Add Page Numbers to a PDF Online for Free",
+  "description": "Add page numbers to any PDF using QwikPDF's free, private, browser-based page numbering tool.",
+  "step": [
+    { "@type": "HowToStep", "name": "Upload your PDF", "text": "Drag and drop a PDF file onto the upload area, or click Select PDF File. The file stays on your device — it is never sent to a server." },
+    { "@type": "HowToStep", "name": "Choose position and format", "text": "Pick where the numbers should appear (top or bottom, left, center or right), the number format, the starting number, and whether to skip the first page." },
+    { "@type": "HowToStep", "name": "Preview and download", "text": "Check the live preview of the first page, then click Download PDF to save your numbered document instantly." }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I add page numbers to a PDF without uploading it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "QwikPDF adds page numbers entirely inside your browser using JavaScript. Your PDF is read locally and never transmitted to a server, so there is no upload step at all — it works even on sensitive or confidential documents." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I start page numbering from a specific page or number?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can set a custom starting number and choose to skip numbering on the first page, which is useful for documents with a cover page, title page, or table of contents." }
+    },
+    {
+      "@type": "Question",
+      "name": "What page number formats are available?",
+      "acceptedAnswer": { "@type": "Answer", "text": "You can choose plain numbers (1, 2, 3), labelled numbers (Page 1), numbers with a total (1 of 12), labelled totals (Page 1 of 12), or a slash format (1/12)." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can page numbers be placed on the PDF?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Page numbers can be placed in the header or footer, aligned left, center, or right, giving six total position combinations to match your document style." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this PDF page numbering tool really free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, completely free with no sign-up, no watermark on your output, and no page or file-size restrictions beyond what your browser's memory can handle." }
+    },
+    {
+      "@type": "Question",
+      "name": "Will this work on large, multi-page PDFs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Numbering is applied to every page in a single pass using pdf-lib, so PDFs with hundreds of pages are numbered in seconds without leaving your browser tab." }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --teal:#01796f;--teal-dark:#015f57;--teal-mid:#019d91;--teal-light:#eaf5f4;--teal-xs:#f3faf9;
+  --amber:#d97706;--warn:#dc4f4f;--warn-light:#fef2f2;
+  --bg:#f7fafa;--white:#fff;--border:#d6eeec;--text:#1c2b2a;--muted:#5f7775;
+  --r:12px;--sh:0 2px 14px rgba(1,121,111,.08);--sh2:0 4px 24px rgba(1,121,111,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--teal);color:#fff;padding:10px 16px;border-radius:0 0 8px 0;z-index:999}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid var(--teal-mid);outline-offset:2px}
+
+header{background:var(--teal);color:#fff;padding:32px 20px 36px;text-align:center}
+.h-inner{max-width:680px;margin:0 auto}
+header h1{font-size:clamp(1.4rem,3.6vw,2rem);font-weight:700;letter-spacing:-.3px;line-height:1.25}
+header p{margin-top:8px;font-size:.94rem;opacity:.85}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:16px;list-style:none}
+.badges li{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 11px;font-size:.74rem;font-weight:500}
+
+main{max-width:1100px;margin:0 auto;padding:28px 16px 90px}
+
+#dropZone{background:var(--white);border:2px dashed var(--teal);border-radius:var(--r);padding:48px 24px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;box-shadow:var(--sh)}
+#dropZone:hover,#dropZone:focus-visible{background:var(--teal-xs)}
+#dropZone.drag-over{background:var(--teal-light);border-color:var(--teal-mid);transform:scale(1.005)}
+.dz-icon{width:60px;height:60px;background:var(--teal-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+#dropZone h2{font-size:1.1rem;font-weight:700;color:var(--teal)}
+#dropZone p{color:var(--muted);font-size:.85rem;margin-top:4px}
+.browse-btn{display:inline-flex;align-items:center;gap:7px;margin-top:18px;background:var(--teal);color:#fff;border:none;padding:12px 28px;border-radius:8px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .17s,transform .12s}
+.browse-btn:hover{background:var(--teal-dark);transform:translateY(-1px)}
+#pdfInput{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+#workspace{display:none;gap:24px;margin-top:24px;align-items:flex-start}
+@media(max-width:880px){#workspace{flex-direction:column}}
+
+#panel{background:var(--white);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);padding:22px;width:340px;flex-shrink:0}
+@media(max-width:880px){#panel{width:100%}}
+#panel h2{font-size:1rem;font-weight:700;color:var(--teal);margin-bottom:14px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:6px}
+.field select,.field input[type="number"],.field input[type="text"]{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.88rem;background:var(--white);color:var(--text)}
+.field select:focus,.field input:focus{border-color:var(--teal-mid)}
+.field-row{display:flex;gap:10px}
+.field-row .field{flex:1}
+.pos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pos-btn{border:1.5px solid var(--border);background:var(--white);border-radius:8px;padding:10px 4px;font-size:.7rem;font-weight:600;color:var(--muted);cursor:pointer;text-align:center}
+.pos-btn[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-light);color:var(--teal)}
+.checkbox-field{display:flex;align-items:center;gap:8px}
+.checkbox-field input{width:16px;height:16px;accent-color:var(--teal)}
+.checkbox-field label{margin:0;font-weight:600;font-size:.82rem}
+input[type="color"]{width:44px;height:36px;border:1.5px solid var(--border);border-radius:8px;padding:2px;cursor:pointer;background:var(--white)}
+.color-row{display:flex;align-items:center;gap:10px}
+.dl-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--teal);color:#fff;border:none;padding:13px;border-radius:9px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;margin-top:6px;transition:background .17s,transform .12s}
+.dl-btn:hover{background:var(--teal-dark);transform:translateY(-1px)}
+.dl-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.change-btn{width:100%;margin-top:10px;background:none;border:1.5px solid var(--border);color:var(--muted);padding:9px;border-radius:9px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.change-btn:hover{border-color:var(--teal);color:var(--teal)}
+
+#previewWrap{flex:1;background:var(--white);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);padding:20px;min-width:0;text-align:center}
+#previewWrap h2{font-size:1rem;font-weight:700;color:var(--teal);margin-bottom:14px;text-align:left}
+#previewCanvasBox{display:inline-block;position:relative;max-width:100%}
+#previewCanvas{max-width:100%;height:auto;border:1px solid var(--border);box-shadow:0 1px 8px rgba(1,121,111,.1)}
+.preview-note{margin-top:10px;font-size:.78rem;color:var(--muted)}
+
+.file-pill{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal-xs);border:1px solid var(--teal-light);border-radius:9px;padding:9px 12px;font-size:.82rem;font-weight:600;color:var(--teal);margin-bottom:16px}
+
+section.info{max-width:780px;margin:64px auto 0;padding:0 4px}
+section.info h2{font-size:1.3rem;font-weight:700;margin-bottom:14px;color:var(--text)}
+section.info p{color:var(--muted);margin-bottom:14px}
+section.info ul{margin:0 0 14px 20px;color:var(--muted)}
+section.info li{margin-bottom:6px}
+
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:16px 4px;font:inherit;font-size:.95rem;font-weight:700;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.faq-q .chev{transition:transform .2s;flex-shrink:0}
+.faq-q.open .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;color:var(--muted);font-size:.88rem}
+.faq-a.open{max-height:300px;padding-bottom:16px}
+
+footer{text-align:center;padding:30px 16px;color:var(--muted);font-size:.8rem}
+footer nav{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:10px}
+footer nav a{text-decoration:none;font-weight:600}
+
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:11px 20px;border-radius:9px;font-size:.85rem;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:300}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#panel">Skip to page number settings</a>
+
+<header>
+  <div class="h-inner">
+    <h1>Add Page Numbers to a PDF <br>— Free, Private, No Upload</h1>
+    <p>Number every page of your PDF right in your browser. Choose position, format, and starting number, then download instantly.</p>
+    <ul class="badges">
+      <li>No file upload</li>
+      <li>No sign-up</li>
+      <li>Works offline once loaded</li>
+      <li>100% free</li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div id="dropZone" tabindex="0" role="button" aria-label="Upload a PDF file to add page numbers">
+    <div class="dz-icon" aria-hidden="true">
+      <svg width="26" height="26" fill="none" viewBox="0 0 26 26"><path d="M13 4v13M7 11l6-6 6 6M5 20h16" stroke="#01796f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>Drag &amp; drop your PDF here</h2>
+    <p>or click below to choose a file from your device</p>
+    <button type="button" class="browse-btn" id="browseBtn">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v9M3.5 7L7 10.5 10.5 7M1 12.5h12" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Select PDF File
+    </button>
+    <input type="file" id="pdfInput" accept="application/pdf" aria-label="Choose a PDF file">
+    <p class="preview-note">Your file is processed locally and never leaves your device.</p>
+  </div>
+
+  <div id="workspace">
+    <form id="panel" aria-label="Page number settings">
+      <div class="file-pill">
+        <span id="fileName">document.pdf</span>
+        <span id="pageCount">0 pages</span>
+      </div>
+
+      <h2>Position</h2>
+      <div class="pos-grid" id="posGrid" role="group" aria-label="Page number position">
+        <button type="button" class="pos-btn" data-pos="top-left">Top Left</button>
+        <button type="button" class="pos-btn" data-pos="top-center">Top Center</button>
+        <button type="button" class="pos-btn" data-pos="top-right">Top Right</button>
+        <button type="button" class="pos-btn" data-pos="bottom-left">Bottom Left</button>
+        <button type="button" class="pos-btn" data-pos="bottom-center" aria-pressed="true">Bottom Center</button>
+        <button type="button" class="pos-btn" data-pos="bottom-right">Bottom Right</button>
+      </div>
+
+      <h2 style="margin-top:18px">Format &amp; numbering</h2>
+      <div class="field">
+        <label for="formatSel">Number format</label>
+        <select id="formatSel">
+          <option value="n">1, 2, 3…</option>
+          <option value="page-n" selected>Page 1, Page 2…</option>
+          <option value="n-of-total">1 of 12, 2 of 12…</option>
+          <option value="page-n-of-total">Page 1 of 12…</option>
+          <option value="slash">1/12, 2/12…</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="startNum">Start at</label>
+          <input type="number" id="startNum" value="1" min="0" max="9999">
+        </div>
+        <div class="field">
+          <label for="fontSize">Font size</label>
+          <input type="number" id="fontSize" value="11" min="6" max="40">
+        </div>
+      </div>
+      <div class="field checkbox-field">
+        <input type="checkbox" id="skipFirst">
+        <label for="skipFirst">Skip numbering on first page (cover)</label>
+      </div>
+      <div class="field">
+        <label for="colorPick">Color</label>
+        <div class="color-row">
+          <input type="color" id="colorPick" value="#1c2b2a">
+          <span class="preview-note" id="colorHex">#1c2b2a</span>
+        </div>
+      </div>
+
+      <button type="button" class="dl-btn" id="dlBtn" disabled>
+        <svg width="13" height="13" fill="none" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 1v8M4 6.5l2.5 2.5L9 6.5M1 11h11" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download Numbered PDF
+      </button>
+      <button type="button" class="change-btn" id="changeBtn">Choose a different PDF</button>
+    </form>
+
+    <div id="previewWrap">
+      <h2>Live preview — page 1</h2>
+      <div id="previewCanvasBox">
+        <canvas id="previewCanvas" aria-label="Preview of page 1 with page number applied"></canvas>
+      </div>
+      <p class="preview-note">Preview shows page 1 with your current settings. All pages are numbered when you download.</p>
+    </div>
+  </div>
+
+  <section class="info" aria-labelledby="about-h">
+    <h2 id="about-h">About this PDF page numbering tool</h2>
+    <p>Most online page-numbering tools require you to upload your document to a remote server before you ever see a result. QwikPDF works differently: your PDF is opened, numbered, and rebuilt entirely inside your browser using JavaScript libraries running on your own device. The file is never transmitted anywhere, which makes this tool a practical option for contracts, manuscripts, medical records, or any document you would rather not put through a third-party upload queue.</p>
+    <p>You control exactly how numbering looks: pick one of six positions across the header or footer, choose a numeral format that matches your document style, set a custom starting number for documents that continue a previous file, and optionally skip the first page so a cover or title page stays clean. A live preview shows page 1 with your exact settings before you commit, so there's no guesswork.</p>
+    <h2>When you might need this</h2>
+    <ul>
+      <li>Academic papers, theses, and dissertations that require continuous pagination</li>
+      <li>Legal documents and contracts where consistent page references matter</li>
+      <li>Reports and proposals you want to look more finished and easier to navigate</li>
+      <li>Multi-file projects where you want numbering to continue across separate documents</li>
+    </ul>
+  </section>
+
+  <section class="info" aria-labelledby="faq-h">
+    <h2 id="faq-h">Frequently asked questions</h2>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">How do I add page numbers to a PDF without uploading it?<span class="chev" aria-hidden="true">▾</span></button>
+      <div class="faq-a">QwikPDF adds page numbers entirely inside your browser using JavaScript. Your PDF is read locally and never transmitted to a server, so there's no upload step at all — it works even on sensitive or confidential documents.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">Can I start numbering from a specific page or number?<span class="chev" aria-hidden="true">▾</span></button>
+      <div class="faq-a">Yes. Set a custom starting number and optionally skip numbering on the first page — useful for documents with a cover page, title page, or table of contents.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">What page number formats are available?<span class="chev" aria-hidden="true">▾</span></button>
+      <div class="faq-a">Plain numbers (1, 2, 3), labelled numbers (Page 1), numbers with a total (1 of 12), labelled totals (Page 1 of 12), or a slash format (1/12).</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">Where can page numbers be placed?<span class="chev" aria-hidden="true">▾</span></button>
+      <div class="faq-a">In the header or footer, aligned left, center, or right — six total position combinations to match your document style.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">Is this tool really free?<span class="chev" aria-hidden="true">▾</span></button>
+      <div class="faq-a">Yes — no sign-up, no watermark on your output, and no artificial page or file-size limits beyond your browser's available memory.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">Will this work on large, multi-page PDFs?<span class="chev" aria-hidden="true">▾</span></button>
+      <div class="faq-a">Yes. Numbering is applied to every page in a single pass using pdf-lib, so PDFs with hundreds of pages are numbered in seconds without leaving your browser tab.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="Other PDF tools">
+    <a href="/add-watermark-to-pdf.html">Add Watermark to PDF</a>
+    <a href="/add-image-to-pdf.html">Add Image to PDF</a>
+    <a href="/add-shapes-to-pdf.html">Add Shapes &amp; Icons to PDF</a>
+  </nav>
+  <p>QwikPDF — free, private, browser-based PDF tools. No uploads, ever.</p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script type="module">
+  import * as pdfjsLib from "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.mjs";
+  window.pdfjsLib = pdfjsLib;
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.worker.min.mjs";
+</script>
+<script>
+
+let pdfBytes = null, pdfDoc = null, totalPages = 0, fileBase = 'document';
+let settings = { pos: 'bottom-center', format: 'page-n', start: 1, fontSize: 11, skipFirst: false, color: '#1c2b2a' };
+
+const dropZone = document.getElementById('dropZone');
+const pdfInput = document.getElementById('pdfInput');
+const browseBtn = document.getElementById('browseBtn');
+
+browseBtn.addEventListener('click', e => { e.stopPropagation(); pdfInput.click(); });
+dropZone.addEventListener('click', () => pdfInput.click());
+dropZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pdfInput.click(); } });
+['dragenter','dragover'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('drag-over'); }));
+['dragleave','drop'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('drag-over'); }));
+dropZone.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
+pdfInput.addEventListener('change', e => { const f = e.target.files[0]; if (f) loadFile(f); });
+
+async function loadFile(file) {
+  if (file.type !== 'application/pdf') { showToast('Please select a PDF file.'); return; }
+  fileBase = file.name.replace(/\.pdf$/i, '') || 'document';
+  pdfBytes = new Uint8Array(await file.arrayBuffer());
+  try {
+    pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes.slice(0) }).promise;
+    totalPages = pdfDoc.numPages;
+  } catch (e) { console.error(e); showToast('Could not read this PDF. Please try another file.'); return; }
+
+  document.getElementById('dropZone').style.display = 'none';
+  document.getElementById('workspace').style.display = 'flex';
+  document.getElementById('fileName').textContent = file.name;
+  document.getElementById('pageCount').textContent = totalPages + (totalPages === 1 ? ' page' : ' pages');
+  document.getElementById('dlBtn').disabled = false;
+  await renderPreview();
+}
+
+document.getElementById('changeBtn').addEventListener('click', () => {
+  pdfBytes = null; pdfDoc = null; totalPages = 0;
+  document.getElementById('dropZone').style.display = 'block';
+  document.getElementById('workspace').style.display = 'none';
+  pdfInput.value = '';
+});
+
+document.querySelectorAll('.pos-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pos-btn').forEach(b => b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    settings.pos = btn.dataset.pos;
+    renderPreview();
+  });
+});
+document.getElementById('formatSel').addEventListener('change', e => { settings.format = e.target.value; renderPreview(); });
+document.getElementById('startNum').addEventListener('input', e => { settings.start = parseInt(e.target.value) || 0; renderPreview(); });
+document.getElementById('fontSize').addEventListener('input', e => { settings.fontSize = parseInt(e.target.value) || 11; renderPreview(); });
+document.getElementById('skipFirst').addEventListener('change', e => { settings.skipFirst = e.target.checked; renderPreview(); });
+document.getElementById('colorPick').addEventListener('input', e => { settings.color = e.target.value; document.getElementById('colorHex').textContent = e.target.value; renderPreview(); });
+
+function formatLabel(n, total) {
+  switch (settings.format) {
+    case 'n': return String(n);
+    case 'page-n': return 'Page ' + n;
+    case 'n-of-total': return n + ' of ' + total;
+    case 'page-n-of-total': return 'Page ' + n + ' of ' + total;
+    case 'slash': return n + '/' + total;
+    default: return String(n);
+  }
+}
+
+async function renderPreview() {
+  if (!pdfDoc) return;
+  const page = await pdfDoc.getPage(1);
+  const viewport = page.getViewport({ scale: 1.4 });
+  const canvas = document.getElementById('previewCanvas');
+  canvas.width = viewport.width; canvas.height = viewport.height;
+  const ctx = canvas.getContext('2d');
+  await page.render({ canvasContext: ctx, viewport }).promise;
+
+  const skip = settings.skipFirst;
+  const pageNum = settings.start;
+  if (!skip) {
+    const label = formatLabel(pageNum, totalPages - (skip ? 1 : 0) + settings.start - 1 + 1);
+    const total = totalPages + settings.start - 1;
+    const text = formatLabel(pageNum, total);
+    const fs = settings.fontSize * 1.4;
+    ctx.font = `600 ${fs}px Plus Jakarta Sans, sans-serif`;
+    ctx.fillStyle = settings.color;
+    const m = ctx.measureText(text);
+    const margin = 28;
+    let x, y;
+    if (settings.pos.includes('left')) x = margin;
+    else if (settings.pos.includes('right')) x = canvas.width - margin - m.width;
+    else x = (canvas.width - m.width) / 2;
+    if (settings.pos.includes('top')) y = margin + fs * 0.8;
+    else y = canvas.height - margin;
+    ctx.fillText(text, x, y);
+  }
+}
+
+document.getElementById('dlBtn').addEventListener('click', downloadPDF);
+
+async function downloadPDF() {
+  if (!pdfBytes) return;
+  const btn = document.getElementById('dlBtn');
+  btn.disabled = true; btn.textContent = 'Numbering…';
+  try {
+    const { PDFDocument, StandardFonts, rgb } = PDFLib;
+    const doc = await PDFDocument.load(pdfBytes.slice(0));
+    const font = await doc.embedFont(StandardFonts.HelveticaBold);
+    const pages = doc.getPages();
+    const total = pages.length + settings.start - 1;
+    const col = settings.color.replace('#','');
+    const r = parseInt(col.substr(0,2),16)/255, g = parseInt(col.substr(2,2),16)/255, b = parseInt(col.substr(4,2),16)/255;
+
+    pages.forEach((pg, i) => {
+      if (settings.skipFirst && i === 0) return;
+      const n = settings.start + i;
+      const text = formatLabel(n, total);
+      const { width, height } = pg.getSize();
+      const fs = settings.fontSize;
+      const tw = font.widthOfTextAtSize(text, fs);
+      const margin = 26;
+      let x, y;
+      if (settings.pos.includes('left')) x = margin;
+      else if (settings.pos.includes('right')) x = width - margin - tw;
+      else x = (width - tw) / 2;
+      y = settings.pos.includes('top') ? height - margin : margin - fs * 0.3;
+      pg.drawText(text, { x, y, size: fs, font, color: rgb(r,g,b) });
+    });
+
+    const out = await doc.save();
+    const blob = new Blob([out], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = fileBase + '-numbered.pdf';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 8000);
+    showToast('Numbered PDF downloaded!');
+  } catch (e) {
+    console.error(e); showToast('Something went wrong. Please try again.');
+  }
+  btn.disabled = false;
+  btn.innerHTML = `<svg width="13" height="13" fill="none" viewBox="0 0 13 13"><path d="M6.5 1v8M4 6.5l2.5 2.5L9 6.5M1 11h11" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Download Numbered PDF`;
+}
+
+function toggleFAQ(el) {
+  const ans = el.nextElementSibling, isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q.open').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('open'); q.setAttribute('aria-expanded','false'); });
+  if (!isOpen) { el.classList.add('open'); ans.classList.add('open'); el.setAttribute('aria-expanded','true'); }
+}
+function showToast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KLXS3T20P8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-KLXS3T20P8');
+</script>
+<script src="/js/firebase-app.js"></script>
+<script src="/js/firebase-firestore.js"></script>
+<script src="/js/firebase-analytics.js"></script>
+<script>
+// Firebase config - replace with your values
+      // Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCmAs2r7zpy2GGYNAKopJd7w-Mqwm8T8ro",
+  authDomain: "qwikpdf.firebaseapp.com",
+  projectId: "qwikpdf",
+  storageBucket: "qwikpdf.firebasestorage.app",
+  messagingSenderId: "792810056628",
+  appId: "1:792810056628:web:9d9e14ba43084a1bf420e1",
+  measurementId: "G-KLXS3T20P8"
+};
+
+
+// Initialize Firebase and make db global
+window.firebaseApp = firebase.initializeApp(firebaseConfig);
+window.db = firebase.firestore();
+window.analytics = firebase.analytics();
+</script>
+</body>
+</html>
