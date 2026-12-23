@@ -9,7 +9,6 @@ const SKIP_NAMES = ["test.js", "package.json", "package-lock.json"];
 const MAX_FILES = 40;
 const MAX_CHARS = 40000;
 
-// Collect website files under public/, skipping minified libraries
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP_DIRS.includes(e.name)) continue;
@@ -48,7 +47,7 @@ const client = new Anthropic(); // reads ANTHROPIC_API_KEY
 
 const msg = await client.messages.create({
   model: "claude-haiku-5-5",
-  max_tokens: 8000,
+  max_tokens: 4000,
   messages: [{
     role: "user",
     content: `You maintain qwikpdf.com, a free browser-based PDF editor hosted on Firebase.
@@ -62,32 +61,45 @@ ${code}
 
 Find and fix ONLY clear problems: JavaScript bugs, security issues, broken
 links, missing page titles or meta descriptions, missing image alt text,
-and missing or incorrect canonical links. Do NOT change the design, wording
-of headlines, or features.
+and missing or incorrect canonical links. Do NOT change the design, the
+wording of headlines, or features.
 
-Reply with ONLY valid JSON, no other text:
-[{"file": "exact path from above", "content": "full new file content"}]
+Reply with ONLY a JSON array, no other text. Each item is one small edit:
+[{"file": "exact path from above", "find": "exact text currently in that file", "replace": "new text"}]
+
+"find" must be copied exactly from the file, must appear only once in it,
+and should be short (one line or a few lines).
 Return [] if nothing needs changing.`
   }],
 });
 
-let changes = [];
+console.log(`Stop reason: ${msg.stop_reason}`);
+const raw = msg.content.map(b => b.text || "").join("");
+
+let edits = [];
 try {
-  const text = msg.content[0].text.replace(/```json|```/g, "").trim();
-  changes = JSON.parse(text);
+  const start = raw.indexOf("[");
+  const end = raw.lastIndexOf("]");
+  edits = JSON.parse(raw.slice(start, end + 1));
 } catch {
-  console.log("Could not read Claude's reply. No changes made.");
+  console.log("Could not read Claude's reply. Start of reply:");
+  console.log(raw.slice(0, 300));
   process.exit(0);
 }
 
 let applied = 0;
-for (const c of changes) {
-  // Only edit files the agent was shown, and only if the content looks valid
-  if (!files.includes(c.file) || typeof c.content !== "string" || c.content.length < 10) {
-    console.log(`Skipped: ${c.file}`);
+for (const e of edits) {
+  if (!files.includes(e.file) || typeof e.find !== "string" || typeof e.replace !== "string") {
+    console.log(`Skipped (bad entry): ${e.file}`);
     continue;
   }
-  fs.writeFileSync(c.file, c.content);
+  const text = fs.readFileSync(e.file, "utf8");
+  const count = text.split(e.find).length - 1;
+  if (count !== 1) {
+    console.log(`Skipped (text found ${count} times): ${e.file}`);
+    continue;
+  }
+  fs.writeFileSync(e.file, text.replace(e.find, () => e.replace));
   applied++;
 }
 console.log(`Applied ${applied} change(s).`);
