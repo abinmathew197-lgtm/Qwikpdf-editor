@@ -47,7 +47,7 @@ const client = new Anthropic(); // reads ANTHROPIC_API_KEY
 
 const msg = await client.messages.create({
   model: "claude-haiku-5-5",
-  max_tokens: 4000,
+  max_tokens: 8000,
   messages: [{
     role: "user",
     content: `You maintain qwikpdf.com, a free browser-based PDF editor hosted on Firebase.
