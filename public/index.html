@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="content-language" content="en">
   <meta name="robots" content="index, follow">
-  <title>Edit PDFs in Your Browser Free — No Upload, No Account | QwikPDF</title>
+  <title>Free PDF Editor Online – Edit PDF Text, No Upload | QwikPDF</title>
   <meta name="description"
-    content="Edit, annotate, and fill PDFs entirely in your browser — nothing is ever uploaded. No account, no watermark, no daily limit. Free, forever.">
+    content="Edit the text already in your PDF, edit scanned pages with OCR, sign and fill forms. Runs in your browser, so files aren't uploaded. Free, no sign-up, no watermark.">
   <meta name="keywords"
     content="free pdf editor online, edit pdf online free, merge pdf free, compress pdf, sign pdf online, pdf editor no upload, split pdf free, pdf annotator online, pdf editor no watermark">
-  <meta property="og:title" content="Free PDF Editor — No Upload, No Watermark | QwikPDF">
+  <meta property="og:title" content="Free PDF Editor Online – Edit PDF Text, No Upload | QwikPDF">
   <meta property="og:description"
-    content="20+ free PDF tools that run 100% in your browser. Your files are never uploaded to any server. No watermark, no account, no limits.">
+    content="Edit the text already in your PDF, edit scanned pages with OCR, sign and fill forms. Runs in your browser, so files aren't uploaded. Free, no sign-up, no watermark.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://qwikpdf.com/">
   <meta property="og:image" content="https://qwikpdf.com/img/preview-image.png">
@@ -21,9 +21,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title"
-    content="Free PDF Editor Online – Edit, Sign, Merge & Convert PDFs | No Watermark | QwikPDF">
+    content="Free PDF Editor Online – Edit PDF Text, No Upload | QwikPDF">
   <meta name="twitter:description"
-    content="Use QwikPDF – a 100% free online PDF editor without watermark. Instantly edit, merge, convert, and eSign PDF files in your browser. No installs, no limits.">
+    content="Edit the text already in your PDF, edit scanned pages with OCR, sign and fill forms. Runs in your browser, so files aren't uploaded. Free, no sign-up, no watermark.">
   <meta name="twitter:image" content="https://qwikpdf.com/img/preview-image.png">
   <link rel="canonical" href="https://qwikpdf.com/">
   <link rel="manifest" href="/manifest.json">
@@ -64,8 +64,8 @@
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript. Works in any modern browser including Chrome, Firefox, Safari and Edge.",
       "offers": {"@type": "Offer","price": "0","priceCurrency": "USD"},
-      "featureList": ["Edit PDF online","Merge PDF files","Split PDF","Compress PDF","Sign PDF","Annotate PDF","Convert PDF to JPG","PDF to PNG converter","Rotate PDF pages","Add watermark to PDF","Remove pages from PDF"],
-      "screenshot": "https://qwikpdf.com/img/og-preview.png",
+      "featureList": ["Edit existing PDF text","Edit scanned PDFs with OCR","Fill PDF forms","Edit PDF online","Merge PDF files","Split PDF","Compress PDF","Sign PDF","Annotate PDF","Convert PDF to JPG","PDF to PNG converter","Rotate PDF pages","Add watermark to PDF","Remove pages from PDF"],
+      "screenshot": "https://qwikpdf.com/img/preview-image.png",
       "creator": {"@type": "Organization","name": "QwikPDF","url": "https://qwikpdf.com/"}
     }</script>
   <style>
@@ -2341,6 +2341,27 @@
         display: none
       }
     }
+  
+    /* Mobile: give the page title its own line in the header instead of squeezing it beside the logo */
+    @media (max-width:767px) {
+      .header-inner {
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 56px;
+        row-gap: 0;
+        padding: 6px 0
+      }
+
+      .header-center-desktop {
+        order: 3;
+        flex: 1 1 100% !important;
+        padding-bottom: 2px
+      }
+
+      .header-center-desktop p {
+        display: none
+      }
+    }
   </style>
 </head>
 
@@ -2363,8 +2384,8 @@
       </div>
       <div style="flex:1;text-align:center" class="header-center-desktop">
         <h1 style="font-size:.88rem;font-weight:800;color:var(--text-dark);margin:0;letter-spacing:-.02em">Free PDF
-          Editor Online — No Upload, No Watermark</h1>
-        <p style="font-size:.7rem;color:var(--text-muted);margin:2px 0 0">Your files never leave your browser</p>
+          Editor Online — Edit PDF Text in Your Browser</h1>
+        <p style="font-size:.7rem;color:var(--text-muted);margin:2px 0 0">Change existing text, edit scans, sign and fill forms. No upload.</p>
       </div>
       <div style="display:flex;align-items:center;gap:10px"><span class="header-privacy-pill"><i
             class="fas fa-lock"></i> 100% Private</span>
@@ -2805,10 +2826,15 @@
   </div>
   <section class="qwik-section features-section" aria-labelledby="features-heading">
     <div class="container">
-      <h2 class="text-center hclass" id="features-heading" style="color:#01796f;margin-bottom:10px">Edit, sign, merge, and compress PDF files — all in one browser tool</h2>
-      <p class="text-center section-subtitle">20+ browser-based PDF tools. No file upload, no watermark, no account, no
-        daily limits — works on Windows, Mac, iPhone, Android, iPad and Linux. Faster and cheaper than Adobe Acrobat
-        Pro.</p>
+      <h2 class="text-center hclass" id="features-heading" style="color:#01796f;margin-bottom:10px">How to edit a PDF online for free</h2>
+      <p class="text-center section-subtitle">QwikPDF is a free online PDF editor that works in Chrome, Safari, Edge
+        and Firefox on Windows, Mac, Linux, Android, iPhone and iPad. Your PDF opens in the browser and is not
+        uploaded, and there's no sign-up and no watermark.</p>
+      <ol class="edit-steps" style="list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:960px;margin:0 auto 26px;padding:0">
+        <li style="background:#fff;border:1.5px solid #d6ebe8;border-radius:12px;padding:16px 18px;font-size:.86rem;color:#3d5553;line-height:1.6"><strong style="display:block;color:#01796f;font-size:.95rem;margin-bottom:4px">1. Open your PDF</strong>Drop the file on the box at the top of this page, or click it to choose a PDF from your device.</li>
+        <li style="background:#fff;border:1.5px solid #d6ebe8;border-radius:12px;padding:16px 18px;font-size:.86rem;color:#3d5553;line-height:1.6"><strong style="display:block;color:#01796f;font-size:.95rem;margin-bottom:4px">2. Edit it</strong>Click <strong>Edit Text</strong> to change words already in the PDF, or <strong>Edit Scanned</strong> for a scanned page. Add text, images, a signature or highlights from the toolbar.</li>
+        <li style="background:#fff;border:1.5px solid #d6ebe8;border-radius:12px;padding:16px 18px;font-size:.86rem;color:#3d5553;line-height:1.6"><strong style="display:block;color:#01796f;font-size:.95rem;margin-bottom:4px">3. Download</strong>Click <strong>Download PDF</strong>. Your edited file saves to your device with no watermark.</li>
+      </ol>
       <div class="stats-bar" role="list" aria-label="QwikPDF statistics">
         <div class="stat-item" role="listitem">
           <div class="stat-number">20+</div>
@@ -2828,6 +2854,23 @@
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+        <article class="feat-card"><span class="feat-icon" aria-hidden="true"><i class="fas fa-edit"
+              style="color:#fff;font-size:17px"></i></span>
+          <div>
+            <h3 class="feat-title">Edit PDF text online — change the words already in your PDF</h3>
+            <p class="feat-body">Click <strong>Edit Text</strong>, then click the text you want to change and type, as
+              you would in a Word document. Add new text boxes anywhere with the font, size and colour you choose. For a
+              scanned PDF, <strong>Edit Scanned</strong> reads the page with OCR so you can edit its text too. No Adobe
+              Acrobat, no desktop software and no sign-in.</p>
+            <ul style="margin:10px 0 0;padding-left:18px;font-size:.78rem;color:#5f7775;line-height:1.8">
+              <li>Edit existing text in text-based PDFs</li>
+              <li>Edit scanned PDFs with built-in OCR (English text)</li>
+              <li>Add new text boxes anywhere on a page</li>
+              <li>Change font, weight, size &amp; colour</li>
+              <li>Insert images, logos, stamps or QR codes</li>
+            </ul>
+          </div>
+        </article>
         <article class="feat-card"><span class="feat-icon" aria-hidden="true"><i class="fas fa-sync-alt"
               style="color:#fff;font-size:17px"></i></span>
           <div>
@@ -2842,23 +2885,6 @@
               <li>Delete blank, duplicate, or unwanted pages</li>
               <li>Preview every page as a thumbnail before saving</li>
               <li>Works on Windows, Mac, iPhone, Android — no install</li>
-            </ul>
-          </div>
-        </article>
-        <article class="feat-card"><span class="feat-icon" aria-hidden="true"><i class="fas fa-edit"
-              style="color:#fff;font-size:17px"></i></span>
-          <div>
-            <h3 class="feat-title">Edit PDF text online free — no Adobe Acrobat, no watermark</h3>
-            <p class="feat-body">Click any word and type directly — change fonts, sizes, and colors just like a Word
-              document. Use the Whiteout tool to cover and replace existing text anywhere on the page. No Adobe Acrobat
-              subscription, no desktop software, no sign-in required. Works identically on Windows, Mac, Linux, iPhone,
-              iPad, and Android — the best free PDF text editor online in 2026.</p>
-            <ul style="margin:10px 0 0;padding-left:18px;font-size:.78rem;color:#5f7775;line-height:1.8">
-              <li>Add new text boxes anywhere on a PDF page</li>
-              <li>Change font family, weight, size &amp; color</li>
-              <li>Cover old text with Whiteout before retyping</li>
-              <li>Insert images, logos, stamps, or QR codes</li>
-              <li>Edit scanned PDFs using built-in OCR tool</li>
             </ul>
           </div>
         </article>
@@ -2887,8 +2913,7 @@
                 style="color:#01796f;font-weight:600;text-decoration:none">Combine up to 20 PDFs</a> into one file in
               any order, or <a href="https://qwikpdf.com/pdf-splitter.html"
                 style="color:#01796f;font-weight:600;text-decoration:none">split by exact page range</a> in seconds.
-              Unlike iLovePDF and Smallpdf free tiers, QwikPDF never stamps your output with a watermark — ever. No
-              daily task limits, no file size caps, no account required. The best free PDF merger and splitter online.
+              QwikPDF never adds a watermark to your files, and there's no daily limit and no account.
             </p>
             <ul style="margin:10px 0 0;padding-left:18px;font-size:.78rem;color:#5f7775;line-height:1.8">
               <li>Merge up to 20 PDFs into one file — no watermark</li>
@@ -2901,18 +2926,18 @@
         <article class="feat-card"><span class="feat-icon" aria-hidden="true"><i class="fas fa-compress-alt"
               style="color:#fff;font-size:17px"></i></span>
           <div>
-            <h3 class="feat-title">Compress PDF without losing quality — reduce PDF size by up to 90%</h3>
+            <h3 class="feat-title">Make a PDF smaller, or compress it to an exact size</h3>
             <p class="feat-body">Reduce PDF file size by up to 90% with no visible quality loss — free, with no
               watermark and no upload. Choose Low (crisp quality), Medium (best balance for email and WhatsApp), or High
               (maximum shrink for large scanned PDFs). Text and vector graphics stay pixel-sharp — only embedded image
-              resolution is adjusted. Faster than Smallpdf or iLovePDF compressor.</p>
+              resolution is adjusted. </p>
             <ul style="margin:10px 0 0;padding-left:18px;font-size:.78rem;color:#5f7775;line-height:1.8">
               <li>3 compression levels: Low, Medium, High Quality</li>
               <li>Shrink scanned PDFs by up to 90% file size</li>
               <li>Compress PDF for email, WhatsApp, portals &amp; uploads</li>
               <li>Compress to an exact size: <a href="https://qwikpdf.com/compress-pdf-to-50kb.html" style="color:#01796f;font-weight:600;text-decoration:none">50 KB</a>, <a href="https://qwikpdf.com/compress-pdf-to-100kb.html" style="color:#01796f;font-weight:600;text-decoration:none">100 KB</a>, <a href="https://qwikpdf.com/compress-pdf-to-200kb.html" style="color:#01796f;font-weight:600;text-decoration:none">200 KB</a>, <a href="https://qwikpdf.com/compress-pdf-to-500kb.html" style="color:#01796f;font-weight:600;text-decoration:none">500 KB</a>, <a href="https://qwikpdf.com/compress-pdf-to-1mb.html" style="color:#01796f;font-weight:600;text-decoration:none">1 MB</a></li>
               <li>Text &amp; vectors remain crisp — only images are optimised</li>
-              <li>Free PDF compressor — no Smallpdf subscription needed</li>
+              <li>Free, no watermark and no upload</li>
             </ul>
           </div>
         </article>
@@ -2941,16 +2966,15 @@
         <article class="feat-card"><span class="feat-icon" aria-hidden="true"><i class="fas fa-highlighter"
               style="color:#fff;font-size:17px"></i></span>
           <div>
-            <h3 class="feat-title">Highlight, annotate &amp; redact PDF online — never uploaded to any server</h3>
+            <h3 class="feat-title">Highlight, annotate &amp; draw on a PDF — never uploaded to any server</h3>
             <p class="feat-body">Highlight text in any color, underline or strikethrough passages, draw freehand shapes,
-              add sticky notes, and use the Whiteout tool to permanently redact sensitive content — ID numbers, bank
-              details, addresses, or any confidential information. All annotation runs locally in your browser — files
+              add sticky notes, and use Whiteout to cover parts of a page. All annotation runs locally in your browser — files
               are never uploaded or stored on any server.</p>
             <ul style="margin:10px 0 0;padding-left:18px;font-size:.78rem;color:#5f7775;line-height:1.8">
               <li>Highlight, underline &amp; strikethrough PDF text</li>
               <li>Draw rectangles, circles &amp; freehand lines on PDFs</li>
               <li>Sticky notes with custom color labels</li>
-              <li>Permanent whiteout redaction — no metadata leak</li>
+              <li>Cover text or areas with Whiteout</li>
               <li>Free PDF annotator online — no account, no upload</li>
             </ul>
           </div>
@@ -2975,9 +2999,9 @@
       </div>
       <div style="margin-top:56px">
         <h2 class="text-center hclass" style="color:#01796f;margin-bottom:10px">How QwikPDF keeps your files private — no server upload, ever</h2>
-        <p class="text-center section-subtitle">Smallpdf, iLovePDF, Sejda, and PDF2Go all upload your file to their
-          servers to process it. QwikPDF runs entirely inside your browser — contracts, medical records, tax returns,
-          and legal documents never leave your device. No GDPR risk. No data collection.</p>
+        <p class="text-center section-subtitle">Many online PDF tools upload your file to their servers to process it. QwikPDF
+          does the work inside your browser, so contracts, medical records, tax returns and legal documents stay on
+          your device.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
           <div class="trust-pillar">
             <div class="trust-pillar-icon" aria-hidden="true"><i class="fas fa-shield-alt"
@@ -2985,8 +3009,8 @@
             <h3 style="font-size:.95rem;font-weight:800;color:#0d1f1e;margin:0 0 8px;letter-spacing:-.01em">100%
               in-browser processing — no file upload ever</h3>
             <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">Every PDF tool runs on your device using
-              client-side JavaScript and WebAssembly. Not even a thumbnail is sent to our servers. GDPR-compliant and
-              safe for confidential contracts, medical records, tax documents, legal files, and sensitive personal data.
+              client-side JavaScript and WebAssembly. Your PDF is not sent to our servers, which suits contracts, medical
+              records, tax documents and other private files.
             </p>
           </div>
           <div class="trust-pillar">
@@ -2994,9 +3018,8 @@
                 style="color:#fff;font-size:17px"></i></div>
             <h3 style="font-size:.95rem;font-weight:800;color:#0d1f1e;margin:0 0 8px;letter-spacing:-.01em">No watermark
               · No daily limits · No subscription — forever free</h3>
-            <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">Smallpdf and iLovePDF add watermarks on
-              free plans. Sejda limits you to 3 tasks per day. Adobe Acrobat costs $19.99/month. QwikPDF has zero caps —
-              merge, compress, sign, edit, and convert as many PDFs as you need, completely free, forever.</p>
+            <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">QwikPDF has no daily task limit and no paid plan.
+              Merge, compress, sign, edit and convert as many PDFs as you need, and nothing is stamped on your file.</p>
           </div>
           <div class="trust-pillar">
             <div class="trust-pillar-icon" aria-hidden="true"><i class="fas fa-laptop"
@@ -3010,9 +3033,9 @@
         </div>
         <div class="text-center"
           style="margin-top:28px;padding:22px 26px;background:linear-gradient(135deg,#f0faf9,#e6f5f4);border-radius:var(--radius-lg);border:1.5px solid #a8d8d3">
-          <p style="color:#0d1f1e;font-size:.92rem;margin:0;line-height:1.8">The only free online PDF editor with
+          <p style="color:#0d1f1e;font-size:.92rem;margin:0;line-height:1.8">A free online PDF editor with
             <strong>no server upload</strong>, <strong>no watermark</strong>, <strong>no daily limits</strong>, and
-            <strong>no account required</strong>. Edit, sign, convert, compress, merge, annotate, and redact PDFs
+            <strong>no account required</strong>. Edit, sign, convert, compress, merge and annotate PDFs
             instantly — on any device. <strong style="color:#01796f">Your files never leave your browser.</strong></p>
         </div>
       </div>
@@ -3058,9 +3081,9 @@
             title="Draw and Annotate PDF Online Free"><span class="tool-link-icon"><i class="fas fa-pencil-alt"
                 aria-hidden="true"></i></span><span><span class="tool-link-label">Draw on PDF Free</span>Freehand
               drawing &amp; annotations on any PDF</span></a> <a href="https://qwikpdf.com/white-out-pdf-text.html"
-            class="tool-link" title="White Out and Redact PDF Online Free"><span class="tool-link-icon"><i
+            class="tool-link" title="White Out PDF Text Online Free"><span class="tool-link-icon"><i
                 class="fas fa-eraser" aria-hidden="true"></i></span><span><span class="tool-link-label">White Out PDF
-                Free</span>Cover, redact &amp; delete text areas in a PDF</span></a> <a
+                Free</span>Cover text or areas in a PDF</span></a> <a
             href="https://qwikpdf.com/pdf-to-jpg-converter.html" class="tool-link"
             title="Convert PDF to JPG Online Free — High Resolution"><span class="tool-link-icon"><i
                 class="fas fa-file-image" aria-hidden="true"></i></span><span><span class="tool-link-label">PDF to JPG
@@ -3081,30 +3104,28 @@
   <section class="qwik-section features-section" aria-labelledby="usecases-heading">
     <div class="container">
       <h2 class="text-center hclass" id="usecases-heading" style="color:#01796f;margin-bottom:10px">Built for students, lawyers, and Chromebook users</h2>
-      <p class="text-center section-subtitle">QwikPDF is the only free online PDF editor with no upload, no watermark,
-        and no account — built for anyone who needs to edit, sign, redact, or fill PDFs without Adobe Acrobat and
-        without sending confidential files to a server.</p>
+      <p class="text-center section-subtitle">QwikPDF is a free online PDF editor with no upload, no watermark and no
+        account, for anyone who needs to edit, sign or fill PDFs without Adobe Acrobat and without sending private
+        files to a server.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
         <div class="trust-pillar">
           <div class="trust-pillar-icon" aria-hidden="true"><i class="fas fa-lock"
               style="color:#fff;font-size:17px"></i></div>
           <h3 style="font-size:.95rem;font-weight:800;color:#0d1f1e;margin:0 0 8px;letter-spacing:-.01em">PDF editor
-            with no upload — GDPR-compliant for teams &amp; businesses</h3>
-          <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">Need a <strong>GDPR-compliant PDF
-              editor</strong>? QwikPDF processes every file locally in your browser — not even a thumbnail reaches our
-            servers. Safe for confidential contracts, medical records, HR documents, and any sensitive personal data.
-            The only truly private option when you need to <strong>edit a PDF without uploading</strong> it to a
-            third-party server.</p>
+            with no upload — for teams handling private files</h3>
+          <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">QwikPDF processes every file locally in your browser, so your documents are
+            not sent to our servers. That suits contracts, medical records, HR documents and other private files, when
+            you need to <strong>edit a PDF without uploading</strong> it to a third-party server.</p>
         </div>
         <div class="trust-pillar">
           <div class="trust-pillar-icon" aria-hidden="true"><i class="fas fa-user-tie"
               style="color:#fff;font-size:17px"></i></div>
           <h3 style="font-size:.95rem;font-weight:800;color:#0d1f1e;margin:0 0 8px;letter-spacing:-.01em">Free PDF
-            editor for lawyers — redact, flatten &amp; sign confidential documents</h3>
-          <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">The best <strong>free PDF editor for
-              lawyers</strong> and legal professionals. Redact sensitive information — names, account numbers, addresses
-            — using the Whiteout tool. <strong>Flatten PDF</strong> files to permanently lock annotations and
-            signatures. <strong>Edit confidential PDFs online</strong> without uploading to any cloud service. No Adobe
+            editor for lawyers — fill, sign &amp; flatten documents</h3>
+          <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">A <strong>free PDF editor for
+              lawyers</strong> and legal professionals. Fill and sign documents, add page numbers and stamps, and
+            download a <strong>flattened PDF</strong> where your added text, signatures and annotations are part of the
+            page. <strong>Edit confidential PDFs online</strong> without uploading to any cloud service. No Adobe
             Acrobat subscription required.</p>
         </div>
         <div class="trust-pillar">
@@ -3112,18 +3133,18 @@
               style="color:#fff;font-size:17px"></i></div>
           <h3 style="font-size:.95rem;font-weight:800;color:#0d1f1e;margin:0 0 8px;letter-spacing:-.01em">Free PDF
             editor for students — annotate, merge &amp; compress with no daily limits</h3>
-          <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">The best <strong>free PDF editor for
-              students</strong> in 2026 — highlight and annotate lecture notes, merge research papers, compress
+          <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">A <strong>free PDF editor for
+              students</strong>: highlight and annotate lecture notes, merge research papers, compress
             dissertation files for submission portals, and fill assignment forms. No account, no watermark, no daily
             limits. Works on every laptop, tablet, and phone — including Chromebooks.</p>
         </div>
         <div class="trust-pillar">
           <div class="trust-pillar-icon" aria-hidden="true"><i class="fas fa-laptop"
               style="color:#fff;font-size:17px"></i></div>
-          <h3 style="font-size:.95rem;font-weight:800;color:#0d1f1e;margin:0 0 8px;letter-spacing:-.01em">Best free PDF
+          <h3 style="font-size:.95rem;font-weight:800;color:#0d1f1e;margin:0 0 8px;letter-spacing:-.01em">Free PDF
             editor for Chromebook — no install, no extensions needed</h3>
           <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">Can't install desktop software? QwikPDF is
-            the best <strong>free PDF editor for Chromebook</strong> — runs entirely in Chrome with zero extensions, no
+            a <strong>free PDF editor for Chromebook</strong> that runs entirely in Chrome with zero extensions, no
             Android app, and no Linux setup required. Full PDF editing, signing, compressing, and merging on any
             ChromeOS device. Just open the browser and start — nothing to install, ever.</p>
         </div>
@@ -3138,23 +3159,20 @@
             Download the completed form instantly, free, with no watermark and no account required.</p>
         </div>
         <div class="trust-pillar">
-          <div class="trust-pillar-icon" aria-hidden="true"><i class="fas fa-eye-slash"
+          <div class="trust-pillar-icon" aria-hidden="true"><i class="fas fa-file-image"
               style="color:#fff;font-size:17px"></i></div>
-          <h3 style="font-size:.95rem;font-weight:800;color:#0d1f1e;margin:0 0 8px;letter-spacing:-.01em">Redact PDF
-            online free — permanently remove sensitive text without uploading</h3>
-          <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">Need to <strong>redact a PDF online
-              free</strong>? QwikPDF's Whiteout tool permanently covers and removes sensitive content — ID numbers, bank
-            details, medical information, and private addresses — without uploading your file to any server. Zero
-            metadata leak risk. Also use it to <strong>edit confidential PDFs online</strong> and flatten all changes
-            before sharing.</p>
+          <h3 style="font-size:.95rem;font-weight:800;color:#0d1f1e;margin:0 0 8px;letter-spacing:-.01em">Edit a scanned
+            PDF online — built-in OCR, no upload</h3>
+          <p style="font-size:.82rem;color:#5f7775;margin:0;line-height:1.65">Need to change a <strong>scanned PDF</strong>? Click <strong>Edit Scanned</strong>
+            and QwikPDF reads the page with OCR (Optical Character Recognition) in your browser, so you can click the
+            recognised text and edit it. OCR currently reads English text. Your scan is never uploaded.</p>
         </div>
       </div>
       <div class="text-center"
         style="margin-top:28px;padding:22px 26px;background:linear-gradient(135deg,#f0faf9,#e6f5f4);border-radius:var(--radius-lg);border:1.5px solid #a8d8d3">
-        <p style="color:#0d1f1e;font-size:.92rem;margin:0;line-height:1.8">The <strong>best free PDF editor in
-            2026</strong> — for students, lawyers, remote teams, and Chromebook users alike. <strong>No upload</strong>,
+        <p style="color:#0d1f1e;font-size:.92rem;margin:0;line-height:1.8">A <strong>free PDF editor</strong> for students, lawyers, remote teams, and Chromebook users alike. <strong>No upload</strong>,
           <strong>no watermark</strong>, <strong>no daily limits</strong>, <strong>no account</strong>, and <strong>no
-            Adobe Acrobat</strong> needed. Edit, sign, redact, flatten, fill forms, compress, merge, and convert PDFs
+            Adobe Acrobat</strong> needed. Edit, sign, flatten, fill forms, compress, merge and convert PDFs
           instantly — on any device. <strong style="color:#01796f">Your files never leave your browser.</strong></p>
       </div>
     </div>
@@ -3179,10 +3197,10 @@
             <div class="faq-ans-inner"><strong>You don't need Adobe Acrobat to edit PDFs.</strong> QwikPDF is a
               completely free Adobe Acrobat alternative that runs entirely in your browser — no download, no
               subscription, no watermark, no account:<br><br>1. Go to qwikpdf.com — open in Chrome, Safari, Firefox, or
-              Edge<br>2. Upload your PDF (drag and drop or click to browse)<br>3. Click "Add Text" to type new content,
-              or "Whiteout" to cover existing text<br>4. Annotate, sign, add shapes, images, or page numbers<br>5.
+              Edge<br>2. Upload your PDF (drag and drop or click to browse)<br>3. Click "Edit Text" to change words already in the PDF,
+              or "Add Text" to type new content<br>4. Annotate, sign, add shapes, images, or page numbers<br>5.
               Download your edited PDF — free, no watermark, no sign-up<br><br>Works on Windows 10/11, macOS, Linux,
-              iPad, iPhone, and Android. The best free PDF editor without Adobe Acrobat in 2026.</div>
+              iPad, iPhone, and Android.</div>
           </div>
         </div>
         <div class="faq-item" role="listitem">
@@ -3190,11 +3208,11 @@
             onclick='this.parentElement.querySelector(".faq-ans").classList.toggle("faq-open"),this.querySelector(".faq-chev").classList.toggle("faq-rot")'
             role="button" tabindex="0" aria-expanded="false"><span class="faq-icon-wrap" aria-hidden="true"><i
                 class="fab fa-apple"></i></span>
-            <h3 class="faq-question">What is the best free PDF editor for Mac in 2026?</h3><i
+            <h3 class="faq-question">Can I edit a PDF on a Mac for free?</h3><i
               class="fas fa-chevron-down faq-chev" aria-hidden="true"></i>
           </div>
           <div class="faq-ans" role="region">
-            <div class="faq-ans-inner"><strong>QwikPDF is the best free PDF editor for Mac in 2026</strong> — it works
+            <div class="faq-ans-inner"><strong>Yes. QwikPDF edits PDFs on a Mac for free</strong> — it works
               entirely in Safari or Chrome with no download and no macOS version restrictions. Full PDF editing,
               signing, merging, splitting, and compressing on M1, M2, M3, and M4 chips. Compatible with macOS Ventura,
               Sonoma, and Sequoia. No Acrobat subscription needed. All files are processed locally — never uploaded. A
@@ -3214,7 +3232,7 @@
               "Medium" compression in QwikPDF's free compressor — these remove redundant objects and optimise embedded
               images while preserving visual clarity. Text-heavy PDFs shrink dramatically at any setting. Only use
               "High" or "Extreme" compression for draft versions or very large scanned documents. 100% browser-based —
-              free, no watermark, no file upload. Faster and more private than Smallpdf or iLovePDF compressor.</div>
+              free, no watermark, no file upload. </div>
           </div>
         </div>
         <div class="faq-item" role="listitem">
@@ -3222,16 +3240,15 @@
             onclick='this.parentElement.querySelector(".faq-ans").classList.toggle("faq-open"),this.querySelector(".faq-chev").classList.toggle("faq-rot")'
             role="button" tabindex="0" aria-expanded="false"><span class="faq-icon-wrap" aria-hidden="true"><i
                 class="fas fa-trophy"></i></span>
-            <h3 class="faq-question">What is the best free PDF editor online in 2026?</h3><i
+            <h3 class="faq-question">Is there a free online PDF editor with no watermark?</h3><i
               class="fas fa-chevron-down faq-chev" aria-hidden="true"></i>
           </div>
           <div class="faq-ans" role="region">
-            <div class="faq-ans-inner"><strong>The best free PDF editor online in 2026 is QwikPDF</strong> — completely
+            <div class="faq-ans-inner"><strong>Yes. QwikPDF is a free online PDF editor that never adds a watermark</strong> — completely
               free with no hidden fees, no watermarks, and no daily limits. Requires no file upload (all processing runs
               locally in your browser), and covers every core task: edit PDF text, annotate, highlight, sign PDFs,
               merge, split, compress, convert to JPG/PNG, add watermarks, and add page numbers. Works across all
-              platforms: Windows, Mac, Linux, iPad, iPhone, and Android. Unlike Adobe Acrobat Pro ($19.99/month),
-              Smallpdf, and iLovePDF — QwikPDF is free forever with no restrictions.</div>
+              platforms: Windows, Mac, Linux, iPad, iPhone, and Android. There's no paid plan and no sign-up.</div>
           </div>
         </div>
         <div class="faq-item" role="listitem">
@@ -3271,11 +3288,11 @@
             onclick='this.parentElement.querySelector(".faq-ans").classList.toggle("faq-open"),this.querySelector(".faq-chev").classList.toggle("faq-rot")'
             role="button" tabindex="0" aria-expanded="false"><span class="faq-icon-wrap" aria-hidden="true"><i
                 class="fas fa-tablet-alt"></i></span>
-            <h3 class="faq-question">What is the best free PDF editor for iPad?</h3><i
+            <h3 class="faq-question">Can I edit a PDF on iPad for free?</h3><i
               class="fas fa-chevron-down faq-chev" aria-hidden="true"></i>
           </div>
           <div class="faq-ans" role="region">
-            <div class="faq-ans-inner"><strong>QwikPDF is the best free PDF editor for iPad</strong> — works directly in
+            <div class="faq-ans-inner"><strong>Yes. QwikPDF works on iPad</strong> directly directly in
               Safari with no App Store download. Touch-optimised interface supports both finger and Apple Pencil input
               for precise annotation and signing. Edit text, sign PDFs, annotate, merge, split, and compress on all iPad
               models (iPad Air, iPad Pro, iPad Mini, and standard iPad). Open files directly from iCloud Drive or email
@@ -3310,10 +3327,8 @@
           <div class="faq-ans" role="region">
             <div class="faq-ans-inner"><strong>Completely safe and private.</strong> QwikPDF processes all files 100%
               locally inside your browser using client-side JavaScript — your PDFs are never uploaded to any server,
-              never stored in the cloud, and no file ever leaves your device. This makes QwikPDF one of the most private
-              and GDPR-compliant free PDF editors available online. Safe for confidential contracts, legal documents,
-              medical records, tax returns, payslips, and any sensitive personal data. Unlike Smallpdf, iLovePDF, and
-              Sejda, there is zero server-side processing.</div>
+              never stored in the cloud, and no file ever leaves your device. That makes it a good fit for confidential contracts, legal documents,
+              medical records, tax returns, payslips, and any sensitive personal data. QwikPDF does no server-side processing of your files.</div>
           </div>
         </div>
         <div class="faq-item" role="listitem">
@@ -3326,8 +3341,7 @@
           </div>
           <div class="faq-ans" role="region">
             <div class="faq-ans-inner"><strong>Yes — QwikPDF is completely free with zero watermarks added to any
-                document, ever.</strong> No registration, no account, no hidden fees, no daily task limits, no file size
-              caps, and no premium upgrade required. All 20+ PDF tools — editing, merging, splitting, compressing,
+                document, ever.</strong> No registration, no account, no hidden fees, no daily task limits and no premium upgrade required. All 20+ PDF tools — editing, merging, splitting, compressing,
               signing, annotating, converting — are available at zero cost, directly in your browser, on any device.
               Every download is clean, watermark-free, and ready to send, share, or print.</div>
           </div>
@@ -3375,66 +3389,82 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does QwikPDF upload my files to a server?",
+      "name": "How do I edit a PDF without Adobe Acrobat — free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. QwikPDF processes all files 100% locally in your browser. Your PDFs are never uploaded to any server and no file ever leaves your device."
+        "text": "You don't need Adobe Acrobat to edit PDFs. QwikPDF is a completely free Adobe Acrobat alternative that runs entirely in your browser — no download, no subscription, no watermark, no account: 1. Go to qwikpdf.com — open in Chrome, Safari, Firefox, or Edge 2. Upload your PDF (drag and drop or click to browse) 3. Click \"Edit Text\" to change words already in the PDF, or \"Add Text\" to type new content 4. Annotate, sign, add shapes, images, or page numbers 5. Download your edited PDF — free, no watermark, no sign-up Works on Windows 10/11, macOS, Linux, iPad, iPhone, and Android."
       }
     },
     {
       "@type": "Question",
-      "name": "Is QwikPDF really free with no watermark?",
+      "name": "Can I edit a PDF on a Mac for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. QwikPDF is completely free with no watermarks added to any document. There is no registration, no account, and no hidden fees. All PDF editing, merging, splitting, compressing, signing, and converting tools are available at zero cost forever."
+        "text": "Yes. QwikPDF edits PDFs on a Mac for free — it works entirely in Safari or Chrome with no download and no macOS version restrictions. Full PDF editing, signing, merging, splitting, and compressing on M1, M2, M3, and M4 chips. Compatible with macOS Ventura, Sonoma, and Sequoia. No Acrobat subscription needed. All files are processed locally — never uploaded. A genuinely free alternative to Adobe Acrobat Pro for Mac users."
       }
     },
     {
       "@type": "Question",
-      "name": "Is QwikPDF safe for confidential documents?",
+      "name": "How do I compress a PDF to make it smaller without losing quality?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Because your files never leave your device, QwikPDF is safe for legal documents, medical records, contracts, and any confidential files."
+        "text": "To reduce PDF file size without losing quality, choose \"Low\" or \"Medium\" compression in QwikPDF's free compressor — these remove redundant objects and optimise embedded images while preserving visual clarity. Text-heavy PDFs shrink dramatically at any setting. Only use \"High\" or \"Extreme\" compression for draft versions or very large scanned documents. 100% browser-based — free, no watermark, no file upload."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I edit a PDF without Adobe Acrobat?",
+      "name": "Is there a free online PDF editor with no watermark?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You don't need Adobe Acrobat to edit PDFs. QwikPDF is a completely free alternative that runs in your browser — no download, no subscription. Go to qwikpdf.com, upload your PDF, click Add Text to type new content or Whiteout to cover existing text, add annotations or signatures, then download free with no watermark. Works on Windows, Mac, Linux, iPad, iPhone, and Android."
+        "text": "Yes. QwikPDF is a free online PDF editor that never adds a watermark — completely free with no hidden fees, no watermarks, and no daily limits. Requires no file upload (all processing runs locally in your browser), and covers every core task: edit PDF text, annotate, highlight, sign PDFs, merge, split, compress, convert to JPG/PNG, add watermarks, and add page numbers. Works across all platforms: Windows, Mac, Linux, iPad, iPhone, and Android. There's no paid plan and no sign-up."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the best free PDF editor for Mac in 2026?",
+      "name": "How do I edit a PDF on iPhone for free — without an app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "QwikPDF is the best free PDF editor for Mac in 2026 — it works entirely in Safari or Chrome with no download and no macOS version restrictions. Supports M1, M2, M3, and M4 chips and macOS Ventura, Sonoma, and Sequoia. No Acrobat subscription needed. Files are processed locally, never uploaded."
+        "text": "To edit a PDF on iPhone without downloading an app: open Safari, go to qwikpdf.com, tap \"Upload PDF\", select your file from Files, iCloud Drive, or email attachments, and use the touch toolbar to edit, sign, annotate, highlight, or compress. Tap Download to save the finished PDF back to your iPhone Files app. No App Store download required. Works on iPhone 12 and newer running iOS 15 or later — all PDF processing happens on your iPhone, files are never uploaded."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I compress a PDF without losing quality?",
+      "name": "How do I edit a PDF on Android for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "To compress a PDF without losing quality, choose Low or Medium compression in QwikPDF's compressor — these remove redundant data while preserving visual clarity. Text-heavy PDFs compress dramatically at any setting. Only use High for draft versions or large scanned documents. Free, no watermark, no upload."
+        "text": "To edit a PDF on Android for free without installing any app: open Chrome, visit qwikpdf.com, tap \"Upload PDF\", select your file from storage, Downloads, or Google Drive, then edit using the on-screen toolbar — add text, sign, annotate, highlight, merge, or compress. Tap Download to save the finished PDF back to your Android device. Works on Android 9 and above — no Play Store download required, no account, all processing runs locally on your device."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the best free PDF editor online in 2026?",
+      "name": "Can I edit a PDF on iPad for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The best free PDF editor online in 2026 is QwikPDF — completely free with no hidden fees, no watermarks, no file upload, and no daily limits. Covers every core task: edit text, annotate, sign, merge, split, compress, convert, watermark, and add page numbers. Works on Windows, Mac, Linux, iPad, iPhone, and Android. Free forever."
+        "text": "Yes. QwikPDF works on iPad directly directly in Safari with no App Store download. Touch-optimised interface supports both finger and Apple Pencil input for precise annotation and signing. Edit text, sign PDFs, annotate, merge, split, and compress on all iPad models (iPad Air, iPad Pro, iPad Mini, and standard iPad). Open files directly from iCloud Drive or email attachments. Files never leave your iPad."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I flatten a PDF to lock annotations and form fields?",
+      "name": "How do I flatten a PDF to lock form fields and annotations?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "To flatten a PDF, upload it to QwikPDF, fill all form fields and apply your signature, then click Download. QwikPDF bakes all annotations into the page on export — the file is fully flattened with fields locked and signatures permanently embedded. Ideal for archiving finalised contracts and legal documents."
+        "text": "To flatten a PDF and lock all form fields, annotations, and signatures: upload your PDF to QwikPDF, fill in all form fields and apply your signature, apply any annotations or text overlays, then click Download. QwikPDF permanently bakes all layers into the page on export — the resulting file is fully flattened, with fields locked, signatures embedded, and annotations permanent. No Acrobat Pro needed. Ideal for archiving finalised contracts, legal documents, medical forms, and tax returns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my PDF files safe and private with QwikPDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Completely safe and private. QwikPDF processes all files 100% locally inside your browser using client-side JavaScript — your PDFs are never uploaded to any server, never stored in the cloud, and no file ever leaves your device. That makes it a good fit for confidential contracts, legal documents, medical records, tax returns, payslips, and any sensitive personal data. QwikPDF does no server-side processing of your files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is QwikPDF really 100% free with no watermark — forever?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — QwikPDF is completely free with zero watermarks added to any document, ever. No registration, no account, no hidden fees, no daily task limits and no premium upgrade required. All 20+ PDF tools — editing, merging, splitting, compressing, signing, annotating, converting — are available at zero cost, directly in your browser, on any device. Every download is clean, watermark-free, and ready to send, share, or print."
       }
     },
     {
@@ -3442,7 +3472,7 @@
       "name": "How do I edit a scanned PDF online for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "To edit a scanned PDF for free, use QwikPDF's built-in OCR tool. Upload your scanned PDF, click Edit Scanned in the toolbar — OCR runs in your browser to detect text. Click any recognised word to edit it. Use Whiteout to cover areas OCR missed, then place a new text box on top. All processing is local, files never uploaded."
+        "text": "To edit a scanned PDF for free, use QwikPDF's built-in OCR tool: upload your scanned PDF, click \"Edit Scanned\" in the toolbar — QwikPDF runs OCR (Optical Character Recognition) directly in your browser to detect text in the scan. Click any recognised word to edit it, change its font, size, or color. For areas the OCR doesn't pick up, use the Whiteout tool to cover the original text, then place a new text box on top. No Acrobat Pro, no ABBYY FineReader subscription needed — all OCR runs locally, files never uploaded."
       }
     },
     {
@@ -3450,15 +3480,7 @@
       "name": "How do I sign a PDF online free without DocuSign?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "To sign a PDF free without DocuSign: upload your PDF to QwikPDF, click Signature in the toolbar, then draw with your mouse or finger, type your name in cursive, or upload a PNG of your signature. Drag to position and resize, then download. No DocuSign, Adobe Sign, or HelloSign account needed."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is QwikPDF easy to use for all ages?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Whether you are a Baby Boomer, Gen X, Millennial, or Gen Z, QwikPDF works the same for everyone. No technical knowledge required — just open your browser, drag in your PDF, and start editing. No installs, no account, no learning curve."
+        "text": "To sign a PDF online for free without DocuSign or Adobe Sign: upload your PDF to QwikPDF, click the \"Signature\" button in the toolbar, then either draw your signature with your mouse or finger, type your name in a handwriting font, or upload a photo of your existing signature as a PNG. Drag and resize the signature to the correct position, then click Download. No DocuSign account, no Adobe Sign subscription, no HelloSign plan needed — just open your browser and sign for free."
       }
     }
   ]
@@ -3697,8 +3719,7 @@
                   your merged PDF — watermark-free, no daily limits, no account needed</span></div>
             </div>
             <div class="guide-tip"><i class="fas fa-lightbulb" aria-hidden="true"></i>
-              <div><strong>Pro Tip:</strong> You can merge up to 20 PDF files simultaneously with no daily limits — much
-                faster than iLovePDF or Smallpdf free tiers, with no watermark added.</div>
+              <div><strong>Pro Tip:</strong> You can merge up to 20 PDF files simultaneously with no daily limits and no watermark added.</div>
             </div>
           </div>
           <div class="guide-summary"><i class="fas fa-clock" aria-hidden="true"></i><span>5 steps · 3 minutes · Merge up
