@@ -2332,6 +2332,12 @@
         padding: 4px 6px
       }
 
+      /* Fixed width so the action row holds the same number of buttons in
+         any font (it is only a few pixels short of wrapping on 412px phones). */
+      #imageFormat {
+        width: 64px
+      }
+
       .footer-links-grid {
         grid-template-columns: repeat(2, 1fr)
       }
@@ -2360,6 +2366,19 @@
       .header-center-desktop p {
         display: none
       }
+
+      /* Always two lines on phones. Whether the full title fit on one line
+         depended on the font, so the header grew by a line when the web font
+         arrived and pushed the whole page down. */
+      .header-center-desktop .h1-part {
+        display: block
+      }
+    }
+
+    /* general.css makes every h1 a flex box; plain block text keeps the space
+       between the two halves of the title and wraps the same way in any font. */
+    .header-center-desktop h1 {
+      display: block
     }
   </style>
 </head>
@@ -2382,8 +2401,8 @@
         </div>
       </div>
       <div style="flex:1;text-align:center" class="header-center-desktop">
-        <h1 style="font-size:.88rem;font-weight:800;color:var(--text-dark);margin:0;letter-spacing:-.02em">Free PDF
-          Editor Online — Edit PDF Text in Your Browser</h1>
+        <h1 style="font-size:.88rem;font-weight:800;color:var(--text-dark);margin:0;letter-spacing:-.02em"><span class="h1-part">Free PDF
+          Editor Online —</span> <span class="h1-part">Edit PDF Text in Your Browser</span></h1>
         <p style="font-size:.7rem;color:var(--text-muted);margin:2px 0 0">Change existing text, edit scans, sign and fill forms. No upload.</p>
       </div>
       <div style="display:flex;align-items:center;gap:10px"><span class="header-privacy-pill"><i
