@@ -673,7 +673,7 @@ async function generateDummyPDF(opts, onProgress) {
   onProgress(64, 'Serializing PDF…');
   await tick();
 
-  const baseBytes = await doc.save();
+  const baseBytes = await doc.save({ useObjectStreams: false });
 
   if (!targetBytes || targetBytes <= baseBytes.byteLength) {
     onProgress(100, 'Done!');
@@ -682,44 +682,72 @@ async function generateDummyPDF(opts, onProgress) {
 
   onProgress(72, 'Padding to exact size…');
   await tick();
-  return await appendPadding(baseBytes, targetBytes, onProgress);
+  return await appendPadding(baseBytes, targetBytes, onProgress, doc);
 }
 
-async function appendPadding(baseBytes, targetBytes, onProgress) {
+async function appendPadding(baseBytes, targetBytes, onProgress, doc, p0 = 72, p1 = 96) {
+  /* The padding goes in as a proper incremental update: a new stream object,
+     its own xref section and a trailer that points back to the original one.
+     Every PDF reader (including strict ones such as poppler/pdftotext) then
+     finds a valid xref at the end of the file, and the size comes out exact. */
+  const enc = s => new TextEncoder().encode(s);
   const base = baseBytes.byteLength;
-  const overhead = 65;
-  const needed = targetBytes - base - overhead;
-  if (needed <= 0) return baseBytes;
+  const tail = new TextDecoder().decode(baseBytes.subarray(Math.max(0, base - 64)));
+  const prevMatch = tail.match(/startxref\s+(\d+)/);
+  if (!prevMatch) return baseBytes;
+  const prev = prevMatch[1];
+  const ti = doc.context.trailerInfo;
+  const objNum = doc.context.largestObjectNumber + 1;
+  const info = ti.Info ? ' /Info ' + ti.Info.toString() : '';
+  const endObj = '\nendstream\nendobj\n';
+
+  function layout(n, spaces) {
+    const head = `\n${objNum} 0 obj\n<< /Length ${n} >>\nstream\n`;
+    const objStart = base + 1;
+    const xrefStart = base + head.length + n + endObj.length;
+    const trailer = `xref\n${objNum} 1\n${String(objStart).padStart(10, '0')} 00000 n \n` +
+      `trailer\n<< /Size ${objNum + 1} /Root ${ti.Root.toString()}${info} /Prev ${prev}${' '.repeat(spaces)} >>\n` +
+      `startxref\n${xrefStart}\n%%EOF\n`;
+    return { head, trailer, total: xrefStart + trailer.length };
+  }
+
+  let n = targetBytes - base - 120, L = layout(Math.max(n, 0), 0);
+  for (let i = 0; i < 8 && L.total !== targetBytes; i++) {
+    n += targetBytes - L.total;
+    if (n < 0) return baseBytes;
+    L = layout(n, 0);
+  }
+  // A digit-count change can leave the total a few bytes short or over:
+  // step the stream down until it fits, then top up with trailer spaces.
+  while (L.total > targetBytes && n > 0) { n--; L = layout(n, 0); }
+  if (L.total > targetBytes) return baseBytes;
+  if (L.total < targetBytes) L = layout(n, targetBytes - L.total);
 
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
   const chunkSize = 65536;
-  const padData = new Uint8Array(needed);
+  const hB = enc(L.head), fB = enc(endObj), tB = enc(L.trailer);
+  const result = new Uint8Array(base + hB.length + n + fB.length + tB.length);
+  result.set(baseBytes, 0);
+  result.set(hB, base);
+  const off = base + hB.length;
   let pos = 0, si = 0;
-  while (pos < needed) {
-    padData[pos] = chars.charCodeAt((pos * 7 + si * 13) % chars.length);
+  while (pos < n) {
+    result[off + pos] = chars.charCodeAt((pos*7+si*13) % chars.length);
     pos++;
     if (pos % chunkSize === 0) {
       si++;
-      const pct = 72 + Math.round((pos / needed) * 24);
-      onProgress(pct, `Padding ${Math.round(pos/1024)}KB of ${Math.round(needed/1024)}KB…`);
+      onProgress(p0 + Math.round((pos/n)*(p1-p0)), `Padding ${Math.round(pos/1024)}KB of ${Math.round(n/1024)}KB…`);
       await tick();
     }
   }
 
-  onProgress(97, 'Assembling final PDF…');
+  onProgress(p1 + 2, 'Assembling final PDF…');
   await tick();
+  result.set(fB, off + n);
+  result.set(tB, off + n + fB.length);
 
-  const header = `\n9999 0 obj\n<< /Length ${needed} >>\nstream\n`;
-  const footer = `\nendstream\nendobj\n`;
-  const hB = new TextEncoder().encode(header);
-  const fB = new TextEncoder().encode(footer);
-  const result = new Uint8Array(base + hB.length + needed + fB.length);
-  result.set(baseBytes, 0);
-  result.set(hB, base);
-  result.set(padData, base + hB.length);
-  result.set(fB, base + hB.length + needed);
-
-  onProgress(100, 'Done!');
+  onProgress(98, 'Finalizing…');
+  await tick();
   return result;
 }
 
