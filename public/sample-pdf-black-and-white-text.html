@@ -3,10 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sample PDF Files – Black & White Text | 100KB to 100MB | QwikPDF</title>
-<meta name="description" content="Download free sample PDF files of any size with black and white text content. 100KB, 500KB, 1MB, 2MB, 5MB, 10MB, 50MB and 100MB.">
+<title>Black and White Sample PDF Files – Searchable Text, 100 KB to 100 MB | QwikPDF</title>
+<meta name="description" content="Free black and white sample PDFs with real, searchable text and no images. Exact sizes from 100 KB to 100 MB for testing uploads, PDF viewers and text extraction.">
 <link rel="canonical" href="https://qwikpdf.com/sample-pdf-black-and-white-text.html">
 <meta name="theme-color" content="#01796f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What content is inside each PDF?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each PDF contains 2 pages of pure black and white text. Page 1 is a structured cover page with a title, file information table, and a description section. Page 2 is a content page with multiple titled sections and Lorem Ipsum paragraph text. There are no images, no colour fills — just clean text on a white background."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are the PDF files generated at an exact size?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each PDF is built in your browser with the pdf-lib JavaScript library. The bytes still needed to reach the target size go into one unused data stream, added at the end of the file as a standard PDF update with its own cross-reference table. Viewers skip it, so it doesn't change how the pages look."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are these valid, openable PDF files?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Every file is a valid PDF 1.7 document. We test them with pdf.js (the viewer built into Firefox), poppler (used by many Linux viewers and pdftotext), qpdf and pypdf, and they open in any standard PDF viewer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the 50MB or 100MB file take longer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Large files require generating significant padding data in your browser's JavaScript engine. A progress bar shows real-time generation status. Smaller files (under 10MB) generate instantly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are these files safe to download?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Everything is generated in your browser — nothing is downloaded from an external server and no data leaves your device. The PDFs contain only text and padding data. No scripts, no macros, no executable code."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I search, select and copy the text?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The text is real PDF text, not a picture, so you can search it, select it and copy it. Page 2 has fixed headings you can search for, such as “Section 3: Detailed Analysis”, which makes the files handy for testing search and text extraction."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is 1 MB here 1,000,000 bytes or 1,048,576 bytes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "These files use 1 KB = 1,024 bytes, so the 1 MB file is exactly 1,048,576 bytes and the 100 KB file is 102,400 bytes. If your app sets its limit in decimal units (1 MB = 1,000,000 bytes), the 1 MB file will be just over that limit, which is a useful edge case to test."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the file get tiny when I compress or zip it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The extra size is a repeating filler pattern that no page uses. A PDF optimiser that rewrites the file drops it, leaving only a few KB, and zip squeezes the 10 MB file to under 40 KB. For realistic compression tests, use the images-only or text and images sample PDFs instead."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you have black and white PDFs with more pages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "These files always have 2 pages and get their size from filler data. If you need a set number of pages, from 1 to 1,000, use the sample PDF files by page count page."
+   }
+  }
+ ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,8 +264,8 @@ footer a:hover{text-decoration:underline}
 
 <header>
   <div class="h-inner">
-    <h1>Sample PDF Files<br><span>Black &amp; White Text — Any Size</span></h1>
-    <p>Free test PDFs with clean black and white text content. No images, no colour — pure text. Perfect for testing uploads, download speeds, and PDF rendering.</p>
+    <h1>Black and White Sample PDF Files<br><span>Searchable Text Only — 100 KB to 100 MB</span></h1>
+    <p>Free test PDFs with real, selectable black text on white pages. No images and no colour, at an exact file size. Good for testing uploads, PDF viewers, search and text extraction.</p>
     <div class="size-pills">
       <a class="size-pill" href="#size-100kb">100 KB</a>
       <a class="size-pill" href="#size-500kb">500 KB</a>
@@ -265,6 +345,47 @@ footer a:hover{text-decoration:underline}
   </section>
 
   <section class="section">
+    <h2 class="sec-title">What&#8217;s Inside Each Black and White PDF</h2>
+    <p class="sec-sub">Every size has the same two pages, so your tests stay predictable.</p>
+    <div class="compare-table-wrap">
+      <table>
+        <tbody>
+          <tr><td>Pages</td><td>2 A4 pages (595 × 842 points): a cover page with a file information table, and a content page with four headed sections of Lorem Ipsum text</td></tr>
+          <tr><td>Text</td><td>Real, selectable text in Helvetica, Helvetica Bold and Courier, the standard PDF fonts every viewer already has</td></tr>
+          <tr><td>Colours</td><td>Black, white and grey only: black and dark grey text, a black title bar, light grey bars and lines. No images and no colour</td></tr>
+          <tr><td>Exact size</td><td>1 KB = 1,024 bytes, so 1 MB = 1,048,576 bytes. The size printed on each card is the size you get</td></tr>
+          <tr><td>Filler</td><td>Unused data added at the end of the file to reach the size. It doesn't show on any page</td></tr>
+          <tr><td>Format</td><td>PDF 1.7, made in your browser with pdf-lib. No scripts, forms, links or attachments</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title">Testing Tips</h2>
+    <p class="sec-sub">How to get useful results from these files.</p>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#01796f" stroke-width="1.6"/><path d="M6 7h8M6 10h8M6 13h5" stroke="#01796f" stroke-width="1.4" stroke-linecap="round"/></svg></div><h3>Search and text extraction</h3><p>Search for a heading such as &#8220;Section 3: Detailed Analysis&#8221; or run the file through your text extractor. The words come out exactly as printed.</p></div>
+      <div class="feat"><div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" stroke="#01796f" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="6" r="1.6" fill="#fff" stroke="#01796f" stroke-width="1.4"/><circle cx="13" cy="10" r="1.6" fill="#fff" stroke="#01796f" stroke-width="1.4"/><circle cx="7" cy="14" r="1.6" fill="#fff" stroke="#01796f" stroke-width="1.4"/></svg></div><h3>Size limits at the edge</h3><p>Pick the size just over and just under your limit. If your limit is decimal (1 MB = 1,000,000 bytes), the 1 MB file is slightly over it.</p></div>
+      <div class="feat"><div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" stroke="#01796f" stroke-width="1.6"/><circle cx="7" cy="8" r="1.5" fill="#01796f"/><path d="M2 14l5-4 4 3 3-2 4 3" stroke="#01796f" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Don&#8217;t use them for compression</h3><p>Compressing or zipping removes the filler, so the result is tiny. Test <a href="/compress-pdf.html" style="color:var(--teal);font-weight:700">PDF compression</a> with an image sample instead.</p></div>
+      <div class="feat"><div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="2" width="11" height="14" rx="1.5" stroke="#01796f" stroke-width="1.5"/><rect x="3" y="4" width="11" height="14" rx="1.5" fill="#fff" stroke="#01796f" stroke-width="1.5"/></svg></div><h3>Black and white printing</h3><p>Print a page to check your printer or print driver handles plain text, thin lines and grey bars cleanly.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title">Which Sample PDF Do You Need?</h2>
+    <p class="sec-sub">Black and white text is one of several test files on QwikPDF.</p>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="#01796f" stroke-width="1.6"/><path d="M10 3v14M3 10h14" stroke="#01796f" stroke-width="1.2" opacity=".5"/></svg></div><h3><a href="/sample-pdf-colorful-text.html" style="color:var(--teal);font-weight:700">Colour text</a></h3><p>The same idea in colour, for checking how viewers and printers handle coloured text.</p></div>
+      <div class="feat"><div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" stroke="#01796f" stroke-width="1.6"/><circle cx="7" cy="8" r="1.5" fill="#01796f"/><path d="M2 14l5-4 4 3 3-2 4 3" stroke="#01796f" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3><a href="/sample-pdf-images-only.html" style="color:var(--teal);font-weight:700">Images only</a></h3><p>Pages full of pictures, for image rendering and realistic compression tests.</p></div>
+      <div class="feat"><div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#01796f" stroke-width="1.6"/><path d="M6 7h8M6 10h8M6 13h5" stroke="#01796f" stroke-width="1.4" stroke-linecap="round"/></svg></div><h3><a href="/sample-pdf-with-text-and-images.html" style="color:var(--teal);font-weight:700">Text and images</a></h3><p>Mixed pages that look like a real document, at the same sizes.</p></div>
+      <div class="feat"><div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="2" width="11" height="14" rx="1.5" stroke="#01796f" stroke-width="1.5"/><rect x="3" y="4" width="11" height="14" rx="1.5" fill="#fff" stroke="#01796f" stroke-width="1.5"/></svg></div><h3><a href="/sample-pdf-by-page-count.html" style="color:var(--teal);font-weight:700">By page count</a></h3><p>PDFs from 1 to 1,000 pages, when the number of pages matters more than the size.</p></div>
+      <div class="feat"><div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2" width="12" height="16" rx="2" stroke="#01796f" stroke-width="1.6"/></svg></div><h3><a href="/blank-pdf-pages.html" style="color:var(--teal);font-weight:700">Blank pages</a></h3><p>Empty PDF pages to print, fill in by hand or use as a starting point.</p></div>
+      <div class="feat"><div class="feat-ico"><svg width="20" height="20" fill="none" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" stroke="#01796f" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="6" r="1.6" fill="#fff" stroke="#01796f" stroke-width="1.4"/><circle cx="13" cy="10" r="1.6" fill="#fff" stroke="#01796f" stroke-width="1.4"/><circle cx="7" cy="14" r="1.6" fill="#fff" stroke="#01796f" stroke-width="1.4"/></svg></div><h3><a href="/dummy-pdf-files.html" style="color:var(--teal);font-weight:700">Custom dummy PDF</a></h3><p>Choose the size, page count, colour and images yourself.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
     <h2 class="sec-title">Frequently Asked Questions</h2>
     <p class="sec-sub">Everything about these black &amp; white text sample PDF files.</p>
     <div class="faq-list">
@@ -274,11 +395,11 @@ footer a:hover{text-decoration:underline}
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFAQ(this)">How are the PDF files generated at an exact size?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="faq-a">Each PDF is generated in your browser using the pdf-lib JavaScript library. After building the text content, the remaining bytes needed to reach the exact target size are appended as a raw data stream — a standard, valid PDF technique that does not affect how the file opens or renders.</div>
+        <div class="faq-a">Each PDF is built in your browser with the pdf-lib JavaScript library. The bytes still needed to reach the target size go into one unused data stream, added at the end of the file as a standard PDF update with its own cross-reference table. Viewers skip it, so it doesn't change how the pages look.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFAQ(this)">Are these valid, openable PDF files?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="faq-a">Yes. Every file is a fully valid PDF that opens correctly in Adobe Acrobat, Chrome, Firefox, Edge, Preview on macOS, and all other standard PDF viewers. The files contain real readable text and conform to the PDF specification.</div>
+        <div class="faq-a">Yes. Every file is a valid PDF 1.7 document. We test them with pdf.js (the viewer built into Firefox), poppler (used by many Linux viewers and pdftotext), qpdf and pypdf, and they open in any standard PDF viewer.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFAQ(this)">Why does the 50MB or 100MB file take longer?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -287,6 +408,22 @@ footer a:hover{text-decoration:underline}
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFAQ(this)">Are these files safe to download?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="faq-a">Yes. Everything is generated in your browser — nothing is downloaded from an external server and no data leaves your device. The PDFs contain only text and padding data. No scripts, no macros, no executable code.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Can I search, select and copy the text?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="faq-a">Yes. The text is real PDF text, not a picture, so you can search it, select it and copy it. Page 2 has fixed headings you can search for, such as “Section 3: Detailed Analysis”, which makes the files handy for testing search and text extraction.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Is 1 MB here 1,000,000 bytes or 1,048,576 bytes?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="faq-a">These files use 1 KB = 1,024 bytes, so the 1 MB file is exactly 1,048,576 bytes and the 100 KB file is 102,400 bytes. If your app sets its limit in decimal units (1 MB = 1,000,000 bytes), the 1 MB file will be just over that limit, which is a useful edge case to test.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Why does the file get tiny when I compress or zip it?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="faq-a">The extra size is a repeating filler pattern that no page uses. A PDF optimiser that rewrites the file drops it, leaving only a few KB, and zip squeezes the 10 MB file to under 40 KB. For realistic compression tests, use the images-only or text and images sample PDFs instead.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Do you have black and white PDFs with more pages?<svg class="faq-chev" width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="faq-a">These files always have 2 pages and get their size from filler data. If you need a set number of pages, from 1 to 1,000, use the sample PDF files by page count page.</div>
       </div>
     </div>
   </section>
@@ -785,45 +922,75 @@ async function generatePDF(f, onProgress) {
   onProgress(38, 'Serializing PDF…');
   await tick();
 
-  const baseBytes = await doc.save();
+  const baseBytes = await doc.save({ useObjectStreams: false });
   onProgress(55, 'Calculating padding…');
   await tick();
 
   if (baseBytes.byteLength >= f.bytes) return baseBytes;
 
-  return await appendPadding(baseBytes, f.bytes, onProgress);
+  return await appendPadding(baseBytes, f.bytes, onProgress, doc);
 }
 
-async function appendPadding(baseBytes, targetBytes, onProgress) {
+async function appendPadding(baseBytes, targetBytes, onProgress, doc) {
+  /* The padding goes in as a proper incremental update: a new stream object,
+     its own xref section and a trailer that points back to the original one.
+     Every PDF reader (including strict ones such as poppler/pdftotext) then
+     finds a valid xref at the end of the file, and the size comes out exact. */
+  const enc = s => new TextEncoder().encode(s);
   const base = baseBytes.byteLength;
-  const overhead = 65;
-  const needed = targetBytes - base - overhead;
-  if (needed <= 0) return baseBytes;
+  const tail = new TextDecoder().decode(baseBytes.subarray(Math.max(0, base - 64)));
+  const prevMatch = tail.match(/startxref\s+(\d+)/);
+  if (!prevMatch) return baseBytes;
+  const prev = prevMatch[1];
+  const ti = doc.context.trailerInfo;
+  const objNum = doc.context.largestObjectNumber + 1;
+  const info = ti.Info ? ' /Info ' + ti.Info.toString() : '';
+  const endObj = '\nendstream\nendobj\n';
+
+  function layout(n, spaces) {
+    const head = `\n${objNum} 0 obj\n<< /Length ${n} >>\nstream\n`;
+    const objStart = base + 1;
+    const xrefStart = base + head.length + n + endObj.length;
+    const trailer = `xref\n${objNum} 1\n${String(objStart).padStart(10, '0')} 00000 n \n` +
+      `trailer\n<< /Size ${objNum + 1} /Root ${ti.Root.toString()}${info} /Prev ${prev}${' '.repeat(spaces)} >>\n` +
+      `startxref\n${xrefStart}\n%%EOF\n`;
+    return { head, trailer, total: xrefStart + trailer.length };
+  }
+
+  let n = targetBytes - base - 120, L = layout(Math.max(n, 0), 0);
+  for (let i = 0; i < 8 && L.total !== targetBytes; i++) {
+    n += targetBytes - L.total;
+    if (n < 0) return baseBytes;
+    L = layout(n, 0);
+  }
+  // A digit-count change can leave the total a few bytes short or over:
+  // step the stream down until it fits, then top up with trailer spaces.
+  while (L.total > targetBytes && n > 0) { n--; L = layout(n, 0); }
+  if (L.total > targetBytes) return baseBytes;
+  if (L.total < targetBytes) L = layout(n, targetBytes - L.total);
 
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
   const chunkSize = 65536;
-  const padData = new Uint8Array(needed);
+  const hB = enc(L.head), fB = enc(endObj), tB = enc(L.trailer);
+  const result = new Uint8Array(base + hB.length + n + fB.length + tB.length);
+  result.set(baseBytes, 0);
+  result.set(hB, base);
+  const off = base + hB.length;
   let pos = 0, si = 0;
-  while (pos < needed) {
-    padData[pos] = chars.charCodeAt((pos*7+si*13) % chars.length);
+  while (pos < n) {
+    result[off + pos] = chars.charCodeAt((pos*7+si*13) % chars.length);
     pos++;
     if (pos % chunkSize === 0) {
       si++;
-      onProgress(55 + Math.round((pos/needed)*35), `Padding ${Math.round(pos/1024)}KB of ${Math.round(needed/1024)}KB…`);
+      onProgress(55 + Math.round((pos/n)*35), `Padding ${Math.round(pos/1024)}KB of ${Math.round(n/1024)}KB…`);
       await tick();
     }
   }
 
   onProgress(93, 'Assembling final PDF…');
   await tick();
-
-  const hB = new TextEncoder().encode(`\n9999 0 obj\n<< /Length ${needed} >>\nstream\n`);
-  const fB = new TextEncoder().encode(`\nendstream\nendobj\n`);
-  const result = new Uint8Array(base + hB.length + needed + fB.length);
-  result.set(baseBytes, 0);
-  result.set(hB, base);
-  result.set(padData, base + hB.length);
-  result.set(fB, base + hB.length + needed);
+  result.set(fB, off + n);
+  result.set(tB, off + n + fB.length);
 
   onProgress(98, 'Finalizing…');
   await tick();
