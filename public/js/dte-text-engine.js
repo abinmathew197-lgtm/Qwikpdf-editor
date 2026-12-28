@@ -11,6 +11,12 @@
  * matching font (standard 14 font, Carlito for Calibri, Caladea for Cambria,
  * Noto Sans / Noto Serif, Noto Sans <Indic script> for Indian scripts).
  *
+ * When an edit makes a line longer than its paragraph, the words flow on through the
+ * following lines of the paragraph (kept glyphs stay exactly as drawn), and if the
+ * paragraph needs extra lines, the text below it in the column moves down to make room,
+ * until a gap that is big enough. Drawings and images are never moved: when they are in
+ * the way, the end of the edit runs past the edge and the result says `overflow`.
+ *
  * Works in the browser (window.QwikTextEngine) and in Node (module.exports)
  * so it can be tested without a browser.
  */
@@ -772,6 +778,7 @@
     this.fontCache = new Map();
     this.streams = [];
     this.glyphs = [];
+    this.shapes = []; // painted paths and images, as user-space boxes (used to find free space)
     this.formsSeen = new Set();
   }
   Interp.prototype.fontFor = function (resources, resName) {
@@ -807,6 +814,13 @@
     const mcStack = []; // marked content: {actual: string|null, first: bool}
     const raw = (op) => latin1(info.bytes, op.s, op.e);
     const n = (op, i) => (op.args[i] && op.args[i].t === "num" ? op.args[i].v : 0);
+    let path = null;
+    const addPt = (x, y) => {
+      const [ux, uy] = applyPt(gs.ctm, x, y);
+      if (!path) path = [ux, uy, ux, uy];
+      else { path[0] = Math.min(path[0], ux); path[1] = Math.min(path[1], uy); path[2] = Math.max(path[2], ux); path[3] = Math.max(path[3], uy); }
+    };
+    const paint = () => { if (path) self.shapes.push({ sid: info.id, box: path }); path = null; };
 
     function td(tx, ty) {
       Tlm = mul([1, 0, 0, 1, tx, ty], Tlm);
@@ -906,6 +920,12 @@
           gs.Tw = n(op, 0); gs.Tc = n(op, 1);
           op.tlmBefore = Tlm.slice(); op.ctm = gs.ctm.slice(); op.TL = gs.TL; op.bt = curBT;
           td(0, -gs.TL); show(op, i, op.args.slice(-1)); break;
+        case "m": case "l": addPt(n(op, 0), n(op, 1)); break;
+        case "c": addPt(n(op, 0), n(op, 1)); addPt(n(op, 2), n(op, 3)); addPt(n(op, 4), n(op, 5)); break;
+        case "v": case "y": addPt(n(op, 0), n(op, 1)); addPt(n(op, 2), n(op, 3)); break;
+        case "re": addPt(n(op, 0), n(op, 1)); addPt(n(op, 0) + n(op, 2), n(op, 1) + n(op, 3)); break;
+        case "S": case "s": case "f": case "F": case "f*": case "B": case "B*": case "b": case "b*": paint(); break;
+        case "n": path = null; break;
         case "BMC": mcStack.push({ actual: null }); break;
         case "BDC": {
           const d = op.args[1] && op.args[1].t === "dict" ? op.args[1].v : null;
@@ -924,6 +944,10 @@
           const rawRef = xd.get(pdf.N(nm));
           const xo = pdf.lk(rawRef);
           const d = pdf.dictOf(xo);
+          if (d && pdf.name(pdf.get(d, "Subtype")) === "Image") {
+            path = null; addPt(0, 0); addPt(1, 0); addPt(0, 1); addPt(1, 1); paint();
+            break;
+          }
           if (!d || pdf.name(pdf.get(d, "Subtype")) !== "Form") break;
           const key = rawRef instanceof pdf.P.PDFRef ? rawRef.toString() : null;
           if (key && this.formsSeen.has(key)) break;
@@ -1283,15 +1307,35 @@
     }
 
     const claimed = new Set();
-    const results = [];
-    for (const edit of opts.edits) {
+    const results = new Array(opts.edits.length).fill(null);
+    // the glyphs of each edited line, matched in the same order as before
+    {
+      const seen = new Set();
+      for (const edit of opts.edits) {
+        try {
+          const G = lineGeom(edit);
+          edit._own = matchLine(it.glyphs, edit.members, seen, G.d0, G.h0);
+          edit._own.forEach((g) => seen.add(g.id));
+        } catch (e) {
+          edit._own = null;
+        }
+      }
+    }
+    // long edits first flow on inside their paragraphs; the rest are rewritten in place
+    try {
+      await planAllWraps(opts.edits, results);
+    } catch (e) {
+      if (typeof console !== "undefined") console.warn("[QwikTextEngine] wrap skipped", e);
+    }
+    for (let i = 0; i < opts.edits.length; i++) {
+      if (results[i]) continue;
       let r;
       try {
-        r = await planEdit(edit);
+        r = await planEdit(opts.edits[i]);
       } catch (e) {
         r = { status: "skipped", message: e && e.message ? e.message : String(e) };
       }
-      results.push(r);
+      results[i] = r;
     }
 
     // keep the rest of each touched text object in place (or flowing after an edited line)
@@ -1333,7 +1377,7 @@
     return { bytes: out, results };
 
     // ───────── per-edit planning ─────────
-    async function planEdit(edit) {
+    async function planEdit(edit, dry) {
       const m0 = edit.members[0];
       const t0 = m0.transform;
       const dl = Math.hypot(t0[0], t0[1]) || 1;
@@ -1346,8 +1390,8 @@
       const newText = String(edit.newText == null ? "" : edit.newText);
 
       // 1. find the glyphs of this line
-      let own = matchLine(it.glyphs, edit.members, claimed, d0, h0);
-      own.forEach((g) => claimed.add(g.id));
+      let own = edit._own ? edit._own.slice() : matchLine(it.glyphs, edit.members, claimed, d0, h0);
+      if (!dry) own.forEach((g) => claimed.add(g.id));
       own.sort((a, b) => alongOf(a) - alongOf(b) || a.id - b.id);
       // learn unicode values the font does not declare from the text pdf.js extracted
       if (own.some((g) => g.uni == null)) {
@@ -1369,6 +1413,7 @@
       const fontChange = st.bold != null || st.italic != null || !!st.family;
 
       if (!own.length || !sameStream || invisible || !fontOk) {
+        if (dry) return { status: "nowrap" };
         // ── fallback: remove what we can, then draw the new text on top ──
         const canRemove = own.length && fontOk && own.every((g) => g.bt >= 0);
         if (canRemove) removeGlyphs(own);
@@ -1395,73 +1440,15 @@
       if (!textChanged && ratio === 1 && !fontChange && !st.color && !st.spacingEm && !st.rise && !st.underline && !st.strike && !st.bg) {
         return { status: "unchanged" };
       }
-      let kp = 0, ip = 0, prefixGap = false;
-      let ks = gl.length, js = newText.length;
       const full = fontChange || (hasComplex && textChanged);
-      if (!full && !textChanged) { kp = ks = gl.length; ip = js = newText.length; }
-      else if (!full) {
-        let usedGap = -1;
-        while (kp < gl.length && ip < newText.length) {
-          const g = gl[kp];
-          if (newText[ip] === " " && g.uni !== " " && kp > 0 && gapBefore[kp] > softGap && usedGap !== kp) { ip++; usedGap = kp; prefixGap = true; continue; }
-          const u = g.uni;
-          if (u === "") { kp++; continue; }
-          if (u && newText.startsWith(u, ip)) { ip += u.length; kp++; prefixGap = false; continue; }
-          break;
-        }
-        let usedGap2 = -1;
-        while (ks > kp && js > ip) {
-          const g = gl[ks - 1];
-          const u = g.uni;
-          if (u === "") { ks--; continue; }
-          if (u && js - u.length >= ip && newText.endsWith(u, js)) { js -= u.length; ks--; continue; }
-          // a space typed where the PDF only had a gap
-          if (newText[js - 1] === " " && ks < gl.length && gapBefore[ks] > softGap && usedGap2 !== ks && !(prefixGap && ks === kp)) { js--; usedGap2 = ks; continue; }
-          break;
-        }
-        // never let a suffix space consume the gap the prefix already used
-      }
+      const { kp, ks, ip, js, prefixGap } = diffLine(gl, newText, full, textChanged, gapBefore, softGap);
       const prefix = full ? [] : gl.slice(0, kp);
       const suffix = full ? [] : gl.slice(ks);
       const removed = full ? gl.slice() : gl.slice(kp, ks);
       const midText = full ? newText : newText.slice(ip, js);
 
       // 3. segment the new text into font runs
-      const runs = [];
-      if (midText.length) {
-        let siblings = null;
-        for (const cl of graphemes(midText)) {
-          const isSpace = /^\s+$/.test(cl);
-          const cps = Array.from(cl);
-          const complex = cps.some((c) => COMPLEX.has(scriptOf(c.codePointAt(0))));
-          let choice = null;
-          if (isSpace && runs.length) {
-            const last = runs[runs.length - 1];
-            if (last.kind === "orig" && last.font.encodeChar(" ")) choice = last;
-            else if (last.kind === "fb" && last.entry.has(32)) choice = last;
-            if (choice) { choice.text += " "; continue; }
-          }
-          if (!fontChange && !complex) {
-            const codes = cps.map((c) => origFont.encodeChar(c));
-            if (codes.every(Boolean)) choice = { kind: "orig", font: origFont, res: A.res };
-          }
-          if (!choice && fontChange && (st.bold != null || st.italic != null) && !st.family && !complex) {
-            if (!siblings) siblings = pageFonts(info).filter((x) => x.f !== origFont && x.f.family === origFont.family);
-            const sib = siblings.find((x) => x.f.bold === want.bold && x.f.italic === want.italic && cps.every((c) => x.f.encodeChar(c)));
-            if (sib) choice = { kind: "orig", font: sib.f, res: sib.res };
-          }
-          if (!choice && isSpace) choice = { kind: "gap" };
-          if (!choice) {
-            const entry = await pool.pick(cl, want);
-            if (!entry) throw new Error("This font has no way to show: " + cl);
-            choice = { kind: "fb", entry, complex };
-          }
-          const last = runs[runs.length - 1];
-          const same = last && last.kind === choice.kind && (choice.kind === "gap" || (choice.kind === "orig" ? last.font === choice.font : last.entry === choice.entry));
-          if (same) last.text += cl;
-          else runs.push(Object.assign({}, choice, { text: cl }));
-        }
-      }
+      const runs = await buildRuns(midText, { origFont, A, info, fontChange, st, want });
 
       // 4. build the replacement block, written where the line starts
       const a0 = alongOf(A);
@@ -1493,33 +1480,7 @@
       else startOld = a0;
       const startTarget = (startOld - a0) * ratio;
       if (runs.length || removed.length) em.moveTo(Math.max(startTarget, prefix.length ? em.cursor : startTarget));
-      let fbUsed = "";
-      for (const run of runs) {
-        if (run.kind === "orig") {
-          em.setFont(run.res, sizeA);
-          for (const ch of run.text) {
-            const c = run.font.encodeChar(ch);
-            if (c) em.glyph(run.font.codeBytes(c.code, c.len), run.font.width(c.code, c.len), c.len === 1 && c.code === 32);
-            else em.num(-250);
-          }
-        } else if (run.kind === "gap") {
-          em.num(-(origFont.mono ? 600 : origFont.serif ? 250 : 278) * run.text.length);
-        } else {
-          fbUsed += run.text;
-          const res = resNameFor(info, run.entry.pdfFont);
-          const baseTs = em.cur.Ts, baseTc = em.cur.Tc;
-          em.setFont(res, sizeA * t3);
-          if (run.complex) em.setTc(0);
-          const enc = encodeFallback(run.entry, run.text);
-          for (const p of enc.pieces) {
-            if (p.rise !== undefined) em.setTs(baseTs + (p.rise / 1000) * em.cur.size);
-            else if (p.num !== undefined) em.num(p.num);
-            else em.glyph(p.bytes, p.w, !!p.space);
-          }
-          em.setTs(baseTs);
-          em.setTc(baseTc);
-        }
-      }
+      const fbUsed = emitRuns(em, runs, { sizeA, origFont, info, t3, dry });
       if (suffix.length) {
         const s0 = suffix[0];
         let gapOld;
@@ -1540,6 +1501,7 @@
       const oldEnd = end(gl[gl.length - 1]);
       const newEnd = a0 + em.cursor;
       const D = newEnd - oldEnd;
+      if (dry) return { status: "dry", dryEnd: newEnd };
 
       // 5. record the changes
       removeGlyphs(gl);
@@ -1596,6 +1558,858 @@
         fallbackFonts: Array.from(new Set(runs.filter((r) => r.kind === "fb").map((r) => r.entry.label))),
         font: origFont.baseFont.replace(/^[A-Z]{6}\+/, ""),
       };
+    }
+
+
+    // Which glyphs at the start and end of a line the new text leaves as they are.
+    function diffLine(gl, newText, full, textChanged, gapBefore, softGap) {
+      let kp = 0, ip = 0, prefixGap = false;
+      let ks = gl.length, js = newText.length;
+      if (!full && !textChanged) { kp = ks = gl.length; ip = js = newText.length; }
+      else if (!full) {
+        let usedGap = -1;
+        while (kp < gl.length && ip < newText.length) {
+          const g = gl[kp];
+          if (newText[ip] === " " && g.uni !== " " && kp > 0 && gapBefore[kp] > softGap && usedGap !== kp) { ip++; usedGap = kp; prefixGap = true; continue; }
+          const u = g.uni;
+          if (u === "") { kp++; continue; }
+          if (u && newText.startsWith(u, ip)) { ip += u.length; kp++; prefixGap = false; continue; }
+          break;
+        }
+        let usedGap2 = -1;
+        while (ks > kp && js > ip) {
+          const g = gl[ks - 1];
+          const u = g.uni;
+          if (u === "") { ks--; continue; }
+          if (u && js - u.length >= ip && newText.endsWith(u, js)) { js -= u.length; ks--; continue; }
+          // a space typed where the PDF only had a gap
+          if (newText[js - 1] === " " && ks < gl.length && gapBefore[ks] > softGap && usedGap2 !== ks && !(prefixGap && ks === kp)) { js--; usedGap2 = ks; continue; }
+          break;
+        }
+        // never let a suffix space consume the gap the prefix already used
+      }
+      return { kp, ks, ip, js, prefixGap };
+    }
+
+    // Split new text into runs, each drawn with one font: the line's own font where it has the glyphs.
+    async function buildRuns(midText, c) {
+      const { origFont, A, info, fontChange, st, want } = c;
+      const runs = [];
+      if (midText.length) {
+        let siblings = null;
+        for (const cl of graphemes(midText)) {
+          const isSpace = /^\s+$/.test(cl);
+          const cps = Array.from(cl);
+          const complex = cps.some((c) => COMPLEX.has(scriptOf(c.codePointAt(0))));
+          let choice = null;
+          if (isSpace && runs.length) {
+            const last = runs[runs.length - 1];
+            if (last.kind === "orig" && last.font.encodeChar(" ")) choice = last;
+            else if (last.kind === "fb" && last.entry.has(32)) choice = last;
+            if (choice) { choice.text += " "; continue; }
+          }
+          if (!fontChange && !complex) {
+            const codes = cps.map((c) => origFont.encodeChar(c));
+            if (codes.every(Boolean)) choice = { kind: "orig", font: origFont, res: A.res };
+          }
+          if (!choice && fontChange && (st.bold != null || st.italic != null) && !st.family && !complex) {
+            if (!siblings) siblings = pageFonts(info).filter((x) => x.f !== origFont && x.f.family === origFont.family);
+            const sib = siblings.find((x) => x.f.bold === want.bold && x.f.italic === want.italic && cps.every((c) => x.f.encodeChar(c)));
+            if (sib) choice = { kind: "orig", font: sib.f, res: sib.res };
+          }
+          if (!choice && isSpace) choice = { kind: "gap" };
+          if (!choice) {
+            const entry = await pool.pick(cl, want);
+            if (!entry) throw new Error("This font has no way to show: " + cl);
+            choice = { kind: "fb", entry, complex };
+          }
+          const last = runs[runs.length - 1];
+          const same = last && last.kind === choice.kind && (choice.kind === "gap" || (choice.kind === "orig" ? last.font === choice.font : last.entry === choice.entry));
+          if (same) last.text += cl;
+          else runs.push(Object.assign({}, choice, { text: cl }));
+        }
+      }
+      return runs;
+    }
+
+    // Write runs made by buildRuns into an emitter; returns the text drawn with fallback fonts.
+    function emitRuns(em, runs, o) {
+      const { sizeA, origFont, info, t3 } = o;
+      let fbUsed = "";
+      for (const run of runs) {
+        if (run.kind === "orig") {
+          em.setFont(run.res, sizeA);
+          for (const ch of run.text) {
+            const c = run.font.encodeChar(ch);
+            if (c) em.glyph(run.font.codeBytes(c.code, c.len), run.font.width(c.code, c.len), c.len === 1 && c.code === 32);
+            else em.num(-250);
+          }
+        } else if (run.kind === "gap") {
+          em.num(-(origFont.mono ? 600 : origFont.serif ? 250 : 278) * run.text.length);
+        } else {
+          fbUsed += run.text;
+          const res = o.dry ? "QwkDry" : resNameFor(info, run.entry.pdfFont);
+          const baseTs = em.cur.Ts, baseTc = em.cur.Tc;
+          em.setFont(res, sizeA * t3);
+          if (run.complex) em.setTc(0);
+          const enc = encodeFallback(run.entry, run.text);
+          for (const p of enc.pieces) {
+            if (p.rise !== undefined) em.setTs(baseTs + (p.rise / 1000) * em.cur.size);
+            else if (p.num !== undefined) em.num(p.num);
+            else em.glyph(p.bytes, p.w, !!p.space);
+          }
+          em.setTs(baseTs);
+          em.setTc(baseTc);
+        }
+      }
+      return fbUsed;
+    }
+
+    // ───────── wrapping: long edits flow on inside their paragraph ─────────
+    // When an edited line no longer fits its paragraph, the words after the edit move on to the
+    // following lines of the same paragraph (and, where the page is empty below it, to new lines),
+    // keeping each word's own font, size, colour and the paragraph's line spacing.
+    function lineGeom(edit) {
+      const t0 = edit.members[0].transform;
+      const dl = Math.hypot(t0[0], t0[1]) || 1;
+      const d0 = [t0[0] / dl, t0[1] / dl];
+      const o0 = [t0[4], t0[5]];
+      const al = (x, y) => (x - o0[0]) * d0[0] + (y - o0[1]) * d0[1];
+      const pp = (x, y) => -(x - o0[0]) * d0[1] + (y - o0[1]) * d0[0];
+      return { d0, o0, n0: [-d0[1], d0[0]], h0: Math.hypot(t0[2], t0[3]) || 10, al, pp, ga: (g) => al(g.x, g.y), gp: (g) => pp(g.x, g.y) };
+    }
+    function isWs(g) { return g.uni != null ? /^\s+$/.test(g.uni) : g.len === 1 && g.code === 32; }
+
+    // Rows of text on the page that run in the direction of the edited line.
+    function pageRows(G, hA) {
+      const visible = (g) => g.Tr !== 3 && g.Tr !== 7 && !g.vertical;
+      const same = it.glyphs.filter((g) => visible(g) && g.dx * G.d0[0] + g.dy * G.d0[1] > 0.999 && Math.abs(g.h - hA) <= 0.04 * hA);
+      const pts = same.map((g) => ({ g, a: G.ga(g), p: G.gp(g) })).sort((x, y) => y.p - x.p);
+      const segs = [];
+      let i = 0;
+      while (i < pts.length) {
+        let j = i;
+        while (j < pts.length && pts[i].p - pts[j].p < 0.2 * hA) j++;
+        const cl = pts.slice(i, j).sort((x, y) => x.a - y.a || x.g.id - y.g.id);
+        let cur = null, end = -Infinity;
+        for (const q of cl) {
+          if (!cur || q.a - end > 1.5 * hA) { cur = { gl: [], ps: [] }; segs.push(cur); end = -Infinity; }
+          cur.gl.push(q.g);
+          cur.ps.push(q.p);
+          end = Math.max(end, q.a + q.g.advU);
+        }
+        i = j;
+      }
+      for (const s of segs) {
+        const ink = s.gl.filter((g) => !isWs(g));
+        const base = ink.length ? ink : s.gl;
+        s.left = Math.min(...base.map(G.ga));
+        s.right = Math.max(...base.map((g) => G.ga(g) + g.advU));
+        const ps = base.map(G.gp).sort((a, b) => a - b);
+        s.p = ps[ps.length >> 1];
+        s.ids = new Set(s.gl.map((g) => g.id));
+      }
+      // glyphs of another size or direction inside a row (superscripts, symbols…) make it one we leave alone
+      for (const g of it.glyphs) {
+        if (!visible(g)) continue;
+        if (g.dx * G.d0[0] + g.dy * G.d0[1] > 0.999 && Math.abs(g.h - hA) <= 0.04 * hA) continue;
+        const a = G.ga(g), p = G.gp(g);
+        for (const s of segs) if (!s.mixed && p > s.p - 0.4 * hA && p < s.p + 0.8 * hA && a > s.left - 0.2 * hA && a < s.right + 0.2 * hA) s.mixed = true;
+      }
+      return segs;
+    }
+
+    // Boxes of everything drawn on the page, in the line's own coordinates.
+    function inkBoxes(G) {
+      const out = [];
+      const box = (pts) => {
+        const a = pts.map(([x, y]) => G.al(x, y)), p = pts.map(([x, y]) => G.pp(x, y));
+        return [Math.min(...a), Math.min(...p), Math.max(...a), Math.max(...p)];
+      };
+      for (const g of it.glyphs) {
+        if (g.Tr === 3 || g.Tr === 7) continue;
+        const d = [g.dx, g.dy], n = [-g.dy, g.dx], w = g.advU || 0.5 * g.h;
+        const c = (u, v) => [g.x + d[0] * u + n[0] * v, g.y + d[1] * u + n[1] * v];
+        out.push({ id: g.id, b: box([c(0, -0.2 * g.h), c(w, -0.2 * g.h), c(0, 0.75 * g.h), c(w, 0.75 * g.h)]) });
+      }
+      for (const s of it.shapes) {
+        const [x0, y0, x1, y1] = s.box;
+        out.push({ shape: true, b: box([[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) });
+      }
+      return out;
+    }
+
+    function wrapContext(idx, edits, ownerOf) {
+      const edit = edits[idx];
+      const st = edit.style || {};
+      if (st.sizeRatio && Math.abs(st.sizeRatio - 1) > 0.01) return null;
+      const G = lineGeom(edit);
+      const own = (edit._own || []).slice().sort((a, b) => G.ga(a) - G.ga(b) || a.id - b.id);
+      if (!own.length) return null;
+      const A = own[0];
+      const hA = A.h;
+      const okGlyph = (g) => g.font && !g.font.unsupported && !g.font.vertical && g.Tfs !== 0 && g.Th !== 0 && g.Tr !== 3 && g.Tr !== 7 && g.bt >= 0 && g.sid === A.sid && Math.abs(g.Th - A.Th) < 1e-3;
+      if (!own.every(okGlyph) || A.font.vertical) return null;
+      const segs = pageRows(G, hA);
+      const R0 = segs.find((s) => s.ids.has(A.id));
+      if (!R0 || R0.mixed || !R0.gl.every(okGlyph)) return null;
+      const editOk = (j) => { const e = edits[j], r = (e.style || {}).sizeRatio; return (!r || Math.abs(r - 1) <= 0.01) && e._own.every((o) => o.sid === A.sid); };
+      const rowOk = (s) => !s.mixed && s.gl.every(okGlyph) && s.gl.every((g) => !ownerOf.has(g.id) || (editOk(ownerOf.get(g.id)) && edits[ownerOf.get(g.id)]._own.every((o) => s.ids.has(o.id))));
+      if (!rowOk(R0)) return null;
+      const spaceW = (() => {
+        const c = A.font.encodeChar(" ");
+        const w = c ? A.font.width(c.code, c.len) : 250;
+        return ((w / 1000) * A.Tfs + A.Tc) * A.Th * A.mxLen;
+      })();
+      const firstWord = (s) => {
+        let end = s.left;
+        for (let k = 0; k < s.gl.length; k++) {
+          const g = s.gl[k];
+          if (isWs(g)) { if (k) break; else continue; }
+          const a = G.ga(g);
+          if (k && a - end > 0.08 * hA) break;
+          end = Math.max(end, a + g.advU);
+        }
+        return end - s.left;
+      };
+      // neighbouring rows: same column, regular spacing
+      const near = (s, dir, L) => {
+        let best = null;
+        for (const c of segs) {
+          if (c === s) continue;
+          const dp = (s.p - c.p) * dir;
+          if (L ? Math.abs(dp - L) > 0.12 * hA : dp < 0.95 * hA || dp > 2.2 * hA) continue;
+          if (c.left > s.right || c.right < s.left - 3 * hA) continue;
+          if (Math.abs(c.left - s.left) > 3 * hA) continue;
+          if (!best || Math.abs(c.left - s.left) < Math.abs(best.left - s.left)) best = c;
+        }
+        return best;
+      };
+      // line spacing: the closer of the rows just above and just below (a wider gap is a paragraph break)
+      const nUp = near(R0, -1, 0), nDn = near(R0, 1, 0);
+      const gUp = nUp ? nUp.p - R0.p : 0, gDn = nDn ? R0.p - nDn.p : 0;
+      let L = gUp && gDn ? Math.min(gUp, gDn) : gUp || gDn;
+      const down = [], up = [];
+      for (let s = R0, k = 0; L && k < 400; k++) {
+        const c = near(s, 1, L);
+        if (!c) break;
+        if (down.length && Math.abs(c.left - down[0].left) > 0.35 * hA) break;
+        down.push(c);
+        s = c;
+      }
+      for (let s = R0, k = 0; L && k < 400; k++) {
+        const c = near(s, -1, L);
+        if (!c) break;
+        const ref = down.length ? down[0].left : R0.left;
+        if (c.left < ref - 0.35 * hA || c.left > ref + 3 * hA) break;
+        up.push(c);
+        s = c;
+        if (Math.abs(c.left - ref) > 0.35 * hA) break; // an indented first line starts the paragraph
+      }
+      // keep only rows joined by soft line breaks (the next word did not fit)
+      const chain = up.slice().reverse().concat([R0], down);
+      const Wmax = Math.max(...chain.map((s) => s.right));
+      const fullRows = chain.slice(0, -1).filter((s) => Math.abs(s.right - Wmax) < 0.3 + 0.03 * hA);
+      const looksJustified = fullRows.length >= 2 && fullRows.length >= chain.length - 2;
+      const rowText = (s) => s.gl.map((g) => g.uni || "").join("").trim();
+      const soft = (p, q) => {
+        if (p.right + spaceW + firstWord(q) <= Wmax - 0.02 * hA) return false; // the next word would have fitted: a hard break
+        // the widest line of ragged text tells us nothing about the column width: use the sentence
+        if (!looksJustified && p.right >= Wmax - 0.5 * spaceW && /[.!?:;]["')\u201d\u2019]?$/.test(rowText(p)) && /^["'(\u201c\u2018]?[A-Z0-9\u2022\u2013\u2014-]/.test(rowText(q))) return false;
+        return true;
+      };
+      const para = [R0];
+      for (let k = 0, prev = R0; k < down.length; k++) {
+        if (!soft(prev, down[k])) break;
+        para.push(down[k]);
+        prev = down[k];
+      }
+      const above = [];
+      for (let k = 0, next = R0; k < up.length; k++) {
+        if (!soft(up[k], next)) break;
+        above.push(up[k]);
+        next = up[k];
+      }
+      // narrow ragged blocks (addresses, lists, table cells) are lines of their own
+      const blockW = Math.max(...above.concat(para).map((s) => s.right)) - Math.min(...above.concat(para).map((s) => s.left));
+      if (!looksJustified && blockW < 15 * hA) { para.length = 1; above.length = 0; }
+      // rows we may rewrite: the edited row and the paragraph rows below it, while they can be rewritten
+      let rows = [R0];
+      for (let k = 1; k < para.length; k++) { if (!rowOk(para[k])) break; rows.push(para[k]); }
+      const all = above.slice().reverse().concat(para);
+      // page box in line coordinates
+      const cb = page.getCropBox ? page.getCropBox() : page.getSize();
+      const bx = cb.x || 0, by = cb.y || 0;
+      const corners = [[bx, by], [bx + cb.width, by], [bx, by + cb.height], [bx + cb.width, by + cb.height]];
+      const pa = corners.map(([x, y]) => G.al(x, y)), pq = corners.map(([x, y]) => G.pp(x, y));
+      const pg = { a0: Math.min(...pa), a1: Math.max(...pa), p0: Math.min(...pq), p1: Math.max(...pq) };
+      let W, align = "left", paraLeft = rows.length > 1 ? rows[1].left : R0.left;
+      if (above.length && rows.length === 1) paraLeft = R0.left;
+      if (all.length > 1) {
+        W = Math.max(...all.map((s) => s.right));
+      } else {
+        // a line on its own may grow until it meets something on its row or the page margin
+        const margin = Math.max(18, Math.min(72, R0.left - pg.a0));
+        let right = pg.a1 - margin;
+        const centre = (pg.a0 + pg.a1) / 2;
+        if (Math.abs((R0.left + R0.right) / 2 - centre) < 2 && R0.left - pg.a0 > 0.12 * (pg.a1 - pg.a0)) {
+          align = "center";
+          const tm = Math.max(18, Math.min(...it.glyphs.filter((g) => g.Tr !== 3 && g.Tr !== 7 && !isWs(g)).map(G.ga)) - pg.a0);
+          right = pg.a1 - tm;
+          paraLeft = pg.a0 + tm;
+        } else {
+          for (const o of inkBoxes(G)) {
+            if (o.id !== undefined && R0.ids.has(o.id)) continue;
+            const b = o.b;
+            if (b[1] < R0.p + 0.75 * hA && b[3] > R0.p - 0.2 * hA && b[0] >= R0.right - 0.1 * hA) right = Math.min(right, b[0] - hA);
+          }
+        }
+        W = Math.max(R0.right, right);
+      }
+      const notLast = all.filter((s) => s !== para[para.length - 1]);
+      const justified = notLast.length >= 2 && notLast.every((s) => Math.abs(s.right - W) < 0.3 + 0.03 * hA);
+      if (!L) L = 1.2 * hA;
+      return { idx, edit, G, own, A, hA, R0, rows, para, above, rowOk, editOk, W, L, align, paraLeft, justified, spaceW, segs, pg, single: all.length === 1 };
+    }
+
+    // Atoms of a row: kept glyphs, new text (from edits) and word breaks.
+    function rowAtoms(ctx, s, edits, ownerOf, used) {
+      const { G, hA } = ctx;
+      const out = [];
+      const sp = () => { if (out.length && out[out.length - 1].t !== "sp") out.push({ t: "sp" }); };
+      let prevEnd = null;
+      const pushGlyph = (g) => {
+        const a = G.ga(g);
+        if (isWs(g)) { sp(); prevEnd = a + g.advU; return; }
+        if (prevEnd !== null && a - prevEnd > 0.08 * hA) sp();
+        out.push({ t: "g", g });
+        prevEnd = a + g.advU;
+      };
+      for (let k = 0; k < s.gl.length; k++) {
+        const g = s.gl[k];
+        const j = ownerOf.has(g.id) ? ownerOf.get(g.id) : -1;
+        if (j < 0) { pushGlyph(g); continue; }
+        if (used.has(j)) continue;
+        used.add(j);
+        const e = edits[j];
+        const st = e.style || {};
+        const ge = lineGeom(e);
+        const gl = e._own.slice().sort((a, b) => ge.ga(a) - ge.ga(b) || a.id - b.id);
+        const A = gl[0];
+        const newText = String(e.newText == null ? "" : e.newText).replace(/\s+/g, " ");
+        const styled = st.bold != null || st.italic != null || !!st.family || !!st.color || !!st.spacingEm || !!st.rise || !!st.underline || !!st.strike || !!st.bg;
+        const hasComplex = Array.from(newText).some((c) => COMPLEX.has(scriptOf(c.codePointAt(0))));
+        const origStr = gl.map((x) => x.uni || "").join("");
+        const textChanged = newText.trim() !== String(e.origText || origStr).replace(/\s+/g, " ").trim();
+        const piece = { t: "x", j, A, st, text: "" };
+        const addText = (txt) => {
+          for (const ch of txt) {
+            if (/\s/.test(ch)) { sp(); continue; }
+            const last = out[out.length - 1];
+            if (last && last.t === "x" && last.j === j) last.text += ch;
+            else out.push(Object.assign({}, piece, { text: ch }));
+          }
+        };
+        if (styled || (hasComplex && textChanged)) {
+          if (prevEnd !== null && G.ga(A) - prevEnd > 0.08 * hA) sp();
+          addText(newText);
+        } else {
+          const gapBefore = gl.map((x, i) => (i === 0 ? 0 : ge.ga(x) - (ge.ga(gl[i - 1]) + gl[i - 1].advU)));
+          const softGap = 0.08 * ge.h0;
+          const { kp, ks, ip, js, prefixGap } = diffLine(gl, newText, false, textChanged, gapBefore, softGap);
+          for (let q = 0; q < kp; q++) pushGlyph(gl[q]);
+          if (!kp && prevEnd !== null && G.ga(A) - prevEnd > 0.08 * hA) sp();
+          if (prefixGap) sp();
+          addText(newText.slice(ip, js));
+          if (ks < gl.length && (gapBefore[ks] > softGap || /\s$/.test(newText.slice(0, js)))) sp();
+          prevEnd = null;
+          for (let q = ks; q < gl.length; q++) pushGlyph(gl[q]);
+        }
+        prevEnd = G.ga(gl[gl.length - 1]) + gl[gl.length - 1].advU;
+        // skip the rest of this edit's glyphs in the row
+        const ids = new Set(gl.map((x) => x.id));
+        while (k + 1 < s.gl.length && ids.has(s.gl[k + 1].id)) k++;
+      }
+      while (out.length && out[out.length - 1].t === "sp") out.pop();
+      while (out.length && out[0].t === "sp") out.shift();
+      return out;
+    }
+
+    function wantFor(A, st) {
+      const want = { bold: st.bold != null ? st.bold : A.font.bold, italic: st.italic != null ? st.italic : A.font.italic, serif: A.font.serif, mono: A.font.mono, family: A.font.family };
+      if (st.family) Object.assign(want, cssToWant(st.family));
+      return want;
+    }
+    function setFill(em, f) { f = f || "0 g"; if (em.fill !== f) { em.raw(f); em.fill = f; } }
+    function setStroke(em, f) { if (f && em.stroke !== f) { em.raw(f); em.stroke = f; } }
+    function setTr(em, v) { if (em.Tr !== v) { em.raw(v + " Tr"); em.Tr = v; } }
+
+    // Draw one word (kept glyphs and new text) at the emitter's cursor.
+    // `lift` moves the word across the line (user units), for rows whose spacing changes.
+    function emitWord(em, word, anchor, info, dry, spans, ga, lift) {
+      let fb = "";
+      const liftTs = lift ? (lift * anchor.Tfs) / (anchor.h || 1) : 0;
+      let prev = null;
+      for (const part of word.parts) {
+        if (part.t === "g") {
+          const g = part.g, k = g.mxLen / anchor.mxLen;
+          // keep the original kerning between letters of the same word
+          if (prev && prev.t === "g" && prev.g.sid === g.sid && prev.g.bt === g.bt) {
+            const gap = ga(g) - (ga(prev.g) + prev.g.advU);
+            if (Math.abs(gap) > 1e-3 && Math.abs(gap) < 0.5 * g.h) em.moveTo(em.cursor + gap);
+          }
+          setFill(em, g.fill);
+          if ([1, 2, 5, 6].includes(g.Tr)) setStroke(em, g.stroke);
+          setTr(em, g.Tr);
+          em.setFont(g.res, g.Tfs * k);
+          em.setTc(g.Tc * k);
+          em.setTs(g.Ts * k + liftTs);
+          em.glyph(g.font.codeBytes(g.code, g.len), g.w, false);
+        } else {
+          const A = part.A, st = part.st, k = A.mxLen / anchor.mxLen;
+          const strokeMode = [1, 2, 5, 6].includes(A.Tr);
+          if (st.color) {
+            const [r, gg, b] = hexToRgb(st.color).map(fmt);
+            setFill(em, `${r} ${gg} ${b} rg`);
+            if (strokeMode) setStroke(em, `${r} ${gg} ${b} RG`);
+          } else {
+            setFill(em, A.fill);
+            if (strokeMode) setStroke(em, A.stroke);
+          }
+          setTr(em, A.Tr);
+          const sizeA = A.Tfs * k;
+          em.setTc(A.Tc * k + (st.spacingEm ? st.spacingEm * sizeA : 0));
+          em.setTs(A.Ts * k + liftTs + (st.rise ? (st.rise === "super" ? 0.33 : -0.14) * sizeA : 0));
+          const t3 = A.font.isType3 ? Math.abs(A.font.fontMatrix[3]) * 1000 || 1 : 1;
+          const x0 = em.cursor;
+          fb += emitRuns(em, part.runs, { sizeA, origFont: A.font, info, t3, dry });
+          if (spans && (st.bg || st.underline || st.strike)) spans.push({ a: x0, b: em.cursor, st, A, j: part.j });
+        }
+        prev = part;
+      }
+      return fb;
+    }
+
+    function wordText(w) { return w.parts.map((p) => (p.t === "g" ? p.g.uni || "" : p.text)).join(""); }
+
+    // The words of a run of rows, with where each row's own words start.
+    async function paraWords(ctx, rows, edits, ownerOf, info) {
+      const used = new Set();
+      const words = [], rowStartWord = [], rowHasEdit = [];
+      for (let r = 0; r < rows.length; r++) {
+        const before = used.size;
+        const atoms = rowAtoms(ctx, rows[r], edits, ownerOf, used);
+        rowHasEdit.push(used.size > before);
+        rowStartWord.push(words.length);
+        const joinPrev = words.length > 0 && /[-\u2010\u00ad]$/.test(wordText(words[words.length - 1]));
+        let cur = null, firstInRow = true;
+        for (const at of atoms) {
+          if (at.t === "sp") { cur = null; continue; }
+          if (!cur) {
+            cur = { parts: [], row: r, noSp: firstInRow && joinPrev };
+            firstInRow = false;
+            words.push(cur);
+          }
+          const last = cur.parts[cur.parts.length - 1];
+          if (at.t === "x" && last && last.t === "x" && last.j === at.j) last.text += at.text;
+          else cur.parts.push(Object.assign({}, at));
+        }
+      }
+      for (const w of words) {
+        for (const p of w.parts) {
+          if (p.t !== "x") continue;
+          const fontChange = p.st.bold != null || p.st.italic != null || !!p.st.family;
+          p.runs = await buildRuns(p.text, { origFont: p.A.font, A: p.A, info, fontChange, st: p.st, want: wantFor(p.A, p.st) });
+        }
+        const em = new Emitter(ctx.A, 1);
+        em.fill = ctx.A.fill || "0 g"; em.stroke = ctx.A.stroke; em.Tr = ctx.A.Tr;
+        emitWord(em, w, ctx.A, info, true, null, ctx.G.ga, 0);
+        w.width = em.cursor;
+      }
+      return { words, rowStartWord, rowHasEdit };
+    }
+
+    // Greedy line filling. Words never move up to an earlier row; rows past the existing ones are new.
+    function fillRows(ctx, pw, rows, canAdd) {
+      const { words, rowStartWord, rowHasEdit } = pw;
+      const lim = ctx.W + 0.02 * ctx.hA;
+      const lay = [];
+      let pos = 0, synced = false, stuck = false;
+      for (let r = 0; pos < words.length; r++) {
+        const existing = r < rows.length;
+        if (!existing && !canAdd(r)) { stuck = true; break; }
+        const start = ctx.align === "center" ? ctx.paraLeft : existing ? rows[r].left : ctx.paraLeft;
+        let x = start, i = pos;
+        while (i < words.length) {
+          const w = words[i];
+          const gap = i === pos || w.noSp ? 0 : ctx.spaceW;
+          if (i > pos && ((existing && w.row > r) || x + gap + w.width > lim)) break;
+          x += gap + w.width;
+          i++;
+        }
+        lay.push({ r, existing, start, from: pos, to: i, end: x });
+        pos = i;
+        if (pos < words.length && r + 1 < rows.length && pos === rowStartWord[r + 1] && !rowHasEdit[r + 1]) { synced = true; break; }
+      }
+      return { lay, pos, synced, stuck };
+    }
+
+    async function planWrap(ctx, edits, ownerOf) {
+      const { G, hA, W, L, spaceW, A: A0 } = ctx;
+      const info = it.streams[A0.sid];
+      let rows = ctx.rows;
+      let pw = await paraWords(ctx, rows, edits, ownerOf, info);
+      if (!pw.words.length) return null;
+      const boxes = inkBoxes(G);
+      const lastP = rows[rows.length - 1].p;
+      const encloses = (b) => b[0] <= ctx.R0.left && b[1] <= ctx.R0.p - 0.2 * hA && b[2] >= ctx.R0.right && b[3] >= ctx.R0.p + 0.75 * hA;
+      const blockedBy = (skip, test) => boxes.some((o) => !(o.id !== undefined && skip.has(o.id)) && !(o.shape && encloses(o.b)) && test(o.b));
+      const idsOf = (rs) => { const s = new Set(); rs.forEach((r) => r.gl.forEach((g) => s.add(g.id))); return s; };
+      let skip = idsOf(rows);
+      const a0 = ctx.paraLeft;
+      // the first thing below the paragraph, and the gap above it now
+      let nextTop = -Infinity;
+      for (const o of boxes) {
+        if ((o.id !== undefined && skip.has(o.id)) || (o.shape && encloses(o.b))) continue;
+        const b = o.b;
+        if (b[3] < lastP - 0.2 * hA + 1e-6 && b[0] < W + 0.1 * hA && b[2] > a0 - 0.1 * hA) nextTop = Math.max(nextTop, b[3]);
+      }
+      const gap0 = lastP - 0.2 * hA - nextTop;
+      const free = (p) => {
+        if (p - 0.2 * hA < ctx.pg.p0 + 18 || p + 0.75 * hA > ctx.pg.p1) return false;
+        // a new line may use empty room, but not the space that keeps this paragraph apart from the next thing
+        if (p - 0.2 * hA - nextTop < Math.min(gap0, 1.5 * hA)) return false;
+        const q = [a0 - 0.1 * hA, p - 0.2 * hA, W + 0.1 * hA, p + 0.75 * hA];
+        return !blockedBy(skip, (b) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
+      };
+      let f = fillRows(ctx, pw, rows, (r) => free(lastP - L * (r - rows.length + 1)));
+      const pos = (r, k) => (r < rows.length ? rows[r].p : lastP - L * (k - rows.length + 1));
+      let overflow = false;
+      let push = null;
+      if (f.stuck) {
+        // no free room for the new lines: move what follows in the column down, as a word processor would
+        const fAll = fillRows(ctx, pw, rows, () => true);
+        const k = fAll.lay.length - rows.length;
+        if (k > 0) push = planPush(ctx, boxes, skip, k * L, a0, ownerOf, edits);
+        if (push) f = fAll;
+        else {
+          // the rest stays on the last line, past the edge, as before
+          overflow = true;
+          const last = f.lay[f.lay.length - 1];
+          for (let i = f.pos; i < pw.words.length; i++) last.end += (pw.words[i].noSp ? 0 : spaceW) + pw.words[i].width;
+          last.to = pw.words.length;
+        }
+      }
+      const { words } = pw;
+      if (f.lay.length === 1 && !overflow) return null; // nothing actually wraps
+      const lay = f.lay.map((l, k) => Object.assign(l, { p: pos(l.r, k) }));
+      // positions of words in each row
+      const rowsOut = lay.map((l, k) => {
+        const isLast = !f.synced && k === lay.length - 1;
+        let gaps = 0;
+        for (let i = l.from + 1; i < l.to; i++) if (!words[i].noSp) gaps++;
+        let extra = 0;
+        if (ctx.justified && !isLast && gaps && l.end < W) { extra = (W - l.end) / gaps; if (extra > 1.5 * hA) extra = 0; }
+        let x = ctx.align === "center" ? (ctx.paraLeft + W) / 2 - (l.end - l.start) / 2 : l.start;
+        const xs = [];
+        for (let i = l.from; i < l.to; i++) {
+          if (i > l.from && !words[i].noSp) x += spaceW + extra;
+          xs.push(x);
+          x += words[i].width;
+        }
+        return Object.assign({}, l, { xs });
+      });
+      // write the rows
+      const rec = { blocks: [], remove: [], after: [], before: [] };
+      const fbByEdit = new Map();
+      const decos = (spans, anchorPt, ctm) => {
+        let bg = "", fg = "";
+        const inv = invert(ctm) || IDENT;
+        const nrm = G.n0;
+        const quad = (u0, u1, b0, b1) => [[u0, b0], [u1, b0], [u1, b1], [u0, b1]].map(([u, v]) => applyPt(inv, anchorPt[0] + G.d0[0] * u + nrm[0] * v, anchorPt[1] + G.d0[1] * u + nrm[1] * v)).map((q, i) => fmt(q[0]) + " " + fmt(q[1]) + (i ? " l" : " m")).join(" ") + " h f";
+        const merged = [];
+        for (const s of spans) {
+          const m = merged[merged.length - 1];
+          if (m && m.j === s.j && s.a - m.b < spaceW * 3 + 0.5 * hA) m.b = s.b;
+          else merged.push(Object.assign({}, s));
+        }
+        for (const s of merged) {
+          const h = s.A.h;
+          if (s.st.bg) {
+            const [r, g, b] = hexToRgb(s.st.bg).map(fmt);
+            bg += `q ${r} ${g} ${b} rg ${quad(s.a, s.b, -0.22 * h, 0.9 * h)} Q\n`;
+          }
+          const [r, g, b] = hexToRgb(s.st.color || edits[s.j].fgHex || "#000000").map(fmt);
+          const th = Math.max(0.05 * h, 0.3);
+          if (s.st.underline) fg += `q ${r} ${g} ${b} rg ${quad(s.a, s.b, -0.12 * h - th / 2, -0.12 * h + th / 2)} Q\n`;
+          if (s.st.strike) fg += `q ${r} ${g} ${b} rg ${quad(s.a, s.b, 0.3 * h - th / 2, 0.3 * h + th / 2)} Q\n`;
+        }
+        return { bg, fg };
+      };
+      const drawWords = (em, anchor, origin, ro, spans, lift, words) => {
+        const spaceCode = anchor.font.encodeChar(" ");
+        if (spaceCode) em.setTw(0);
+        for (let i = ro.from; i < ro.to; i++) {
+          const w = words[i];
+          if (i > ro.from && !w.noSp && spaceCode) {
+            em.setFont(anchor.res, anchor.Tfs);
+            em.setTc(anchor.Tc);
+            em.setTs(anchor.Ts + (lift ? (lift * anchor.Tfs) / (anchor.h || 1) : 0));
+            em.glyph(anchor.font.codeBytes(spaceCode.code, spaceCode.len), anchor.font.width(spaceCode.code, spaceCode.len), true);
+          }
+          em.moveTo(ro.xs[i - ro.from] - origin);
+          const fb = emitWord(em, w, anchor, info, false, spans, G.ga, lift);
+          if (fb) for (const p of w.parts) if (p.t === "x") fbByEdit.set(p.j, (fbByEdit.get(p.j) || "") + fb);
+        }
+      };
+      // rewrite an existing row: its glyphs go, the words are drawn from its first glyph, `ro.p` across
+      const writeRow = (s, ro, ws) => {
+        const anchor = s.gl.slice().sort((a, b) => G.ga(a) - G.ga(b) || a.id - b.id)[0];
+        const inf = it.streams[anchor.sid];
+        const lift = ro.p - G.gp(anchor);
+        const em = new Emitter(anchor, 1);
+        em.fill = anchor.fill || "0 g"; em.stroke = anchor.stroke; em.Tr = anchor.Tr;
+        const spans = [];
+        drawWords(em, anchor, G.ga(anchor), ro, spans, Math.abs(lift) > 1e-3 ? lift : 0, ws);
+        em.setFont(anchor.res, anchor.Tfs);
+        em.setTc(anchor.Tc);
+        em.setTw(anchor.Tw);
+        em.setTs(anchor.Ts);
+        if (em.fill !== (anchor.fill || "0 g")) setFill(em, anchor.fill);
+        if (anchor.stroke && em.stroke !== anchor.stroke) setStroke(em, anchor.stroke);
+        setTr(em, anchor.Tr);
+        em.flush();
+        rec.blocks.push({ sid: anchor.sid, id: anchor.id, raw: em.out.join("\n"), advU: em.cursor });
+        rec.remove.push(...s.gl);
+        if (spans.length) {
+          const d = decos(spans, [anchor.x + G.n0[0] * lift, anchor.y + G.n0[1] * lift], anchor.ctm);
+          const btr = inf.bts.find((b) => b.bt === anchor.bt);
+          if (d.bg) rec.before.push({ sid: anchor.sid, at: btr ? btr.bt : -1, s: d.bg });
+          if (d.fg) rec.after.push({ sid: anchor.sid, at: btr && btr.et < inf.ops.length ? btr.et : -1, s: d.fg });
+        }
+        return s.gl.find((g) => !isWs(g)) || anchor;
+      };
+      let lastAnchor = rows[0].gl.find((g) => !isWs(g)) || rows[0].gl[0];
+      for (const ro of rowsOut) {
+        if (ro.existing) {
+          lastAnchor = writeRow(rows[ro.r], ro, words);
+          continue;
+        } else {
+          // a new row below the paragraph, drawn as its own text object right after the paragraph's
+          const T = lastAnchor;
+          const tx = ro.xs.length ? ro.xs[0] : ro.start;
+          const Pw = [G.o0[0] + G.d0[0] * tx + G.n0[0] * ro.p, G.o0[1] + G.d0[1] * tx + G.n0[1] * ro.p];
+          const [ttx, tty] = solveVec(mul(T.Tm, T.ctm), Pw[0] - T.x, Pw[1] - T.y);
+          const Tm2 = mul([1, 0, 0, 1, ttx, tty], T.Tm);
+          const em = new Emitter(T, 1);
+          em.cur.Tw = 0;
+          em.fill = T.fill || "0 g"; em.stroke = T.stroke; em.Tr = T.Tr;
+          const spans = [];
+          drawWords(em, T, tx, ro, spans, 0, words);
+          em.flush();
+          const head = [T.fill || "0 g"];
+          if (T.stroke) head.push(T.stroke);
+          const d = spans.length ? decos(spans, Pw, T.ctm) : { bg: "", fg: "" };
+          const s = "q\n" + head.join("\n") + "\n" + d.bg + "BT\n" + `${pdfNameStr(T.res)} ${fmt(T.Tfs)} Tf ${fmt(T.Tc)} Tc 0 Tw ${fmt(T.Th * 100)} Tz ${fmt(T.Ts)} Ts ${T.Tr} Tr\n` + Tm2.map(fmt).join(" ") + " Tm\n" + em.out.join("\n") + "\nET\n" + d.fg + "Q";
+          const btr = info.bts.find((b) => b.bt === T.bt);
+          rec.after.push({ sid: info.id, at: btr && btr.et < info.ops.length ? btr.et : -1, s: s + "\n" });
+        }
+      }
+      const consumed = new Set();
+      if (push) {
+        // lines with other edits that had to move down: written again, lower, with their new text
+        for (const lr of push.lifted) {
+          const pwL = await paraWords(ctx, [lr], edits, ownerOf, info);
+          const a = lr.gl.find((g) => !isWs(g)) || lr.gl[0];
+          const c = a.font.encodeChar(" ");
+          const sw = (((c ? a.font.width(c.code, c.len) : 250) / 1000) * a.Tfs + a.Tc) * a.Th * a.mxLen;
+          let x = lr.left;
+          const xs = [];
+          pwL.words.forEach((w, i) => { if (i && !w.noSp) x += sw; xs.push(x); x += w.width; });
+          writeRow(lr, { from: 0, to: pwL.words.length, xs, p: lr.p - push.D }, pwL.words);
+          lr.gl.forEach((g) => { if (ownerOf.has(g.id)) consumed.add(ownerOf.get(g.id)); });
+        }
+      }
+      const rewritten = rowsOut.filter((r) => r.existing).length;
+      for (const ro of rowsOut) for (let i = ro.from; i < ro.to; i++) for (const p of words[i].parts) if (p.t === "x") consumed.add(p.j);
+      for (let r = 0; r < rewritten; r++) rows[r].gl.forEach((g) => { if (ownerOf.has(g.id)) consumed.add(ownerOf.get(g.id)); });
+      if (push) {
+        rec.blocks.push(...push.blocks);
+        rec.remove.push(...push.remove);
+      }
+      return { rec, rewritten, newRows: rowsOut.length - rewritten, overflow, pushed: push ? push.count : 0, consumed, fbByEdit, info };
+    }
+
+    function commitWrap(w) {
+      removeGlyphs(w.rec.remove);
+      for (const b of w.rec.blocks) planFor(b.sid).blockBefore.set(b.id, { raw: b.raw, advU: b.advU });
+      for (const b of w.rec.before) {
+        const plan = planFor(b.sid);
+        if (b.at >= 0) plan.beforeOp.set(b.at, (plan.beforeOp.get(b.at) || "") + b.s);
+        else plan.append.push(b.s);
+      }
+      for (const b of w.rec.after) {
+        const plan = planFor(b.sid);
+        if (b.at >= 0) plan.afterOp.set(b.at, (plan.afterOp.get(b.at) || "") + b.s);
+        else plan.append.push(b.s);
+      }
+      w.rec.remove.forEach((g) => claimed.add(g.id));
+    }
+
+    // Move the text below a paragraph down by D (user units) until a gap big enough to take it.
+    // Returns null when something there cannot be moved (drawings, images, other edits, page end).
+    function planPush(ctx, boxes, skip, D, a0, ownerOf, edits) {
+      const { G, hA, W } = ctx;
+      let colL = Math.min(a0, ctx.R0.left) - 0.1 * hA, colR = W + 0.1 * hA;
+      if (ctx.single) {
+        // a line on its own: everything below it on the page, across the text width, moves together
+        const ink = it.glyphs.filter((g) => g.Tr !== 3 && g.Tr !== 7 && !isWs(g));
+        colL = Math.min(colL, ...ink.map(G.ga)) - 0.1 * hA;
+        colR = Math.max(colR, ...ink.map((g) => G.ga(g) + g.advU)) + 0.1 * hA;
+      }
+      const encloses = (b) => b[0] <= ctx.R0.left && b[1] <= ctx.R0.p - 0.2 * hA && b[2] >= ctx.R0.right && b[3] >= ctx.R0.p + 0.75 * hA;
+      const lastP = ctx.rows[ctx.rows.length - 1].p;
+      const items = boxes.filter((o) => !(o.id !== undefined && skip.has(o.id)) && !(o.shape && encloses(o.b)) && o.b[0] < colR && o.b[2] > colL && o.b[3] < lastP);
+      items.sort((x, y) => y.b[3] - x.b[3]);
+      let ceiling = lastP - 0.2 * hA;
+      const ids = new Set();
+      for (const o of items) {
+        if (ceiling - o.b[3] >= D + 0.8 * hA) break;
+        if (o.shape) return null;
+        ids.add(o.id);
+        ceiling = Math.min(ceiling, o.b[1]);
+      }
+      if (!ids.size) return { blocks: [], remove: [], lifted: [], D, count: 0 };
+      if (ceiling - D < ctx.pg.p0 + 18) return null;
+      // whole baselines move together
+      const base = (g) => G.gp(g) - (g.Ts * g.h) / (g.Tfs || 1);
+      const key = (g) => g.sid + ":" + g.bt + ":" + Math.round(base(g) * 50);
+      const want = new Set([...ids].map((id) => key(it.glyphs[id])));
+      const groups = new Map();
+      for (const g of it.glyphs) {
+        if (g.Tr === 3 || g.Tr === 7) { if (ids.has(g.id)) return null; continue; }
+        const k = key(g);
+        if (!want.has(k)) continue;
+        if (skip.has(g.id)) return null;
+        if (!g.font || g.font.unsupported || g.font.vertical || g.bt < 0 || !g.Tfs || !g.Th) return null;
+        if (g.dx * G.d0[0] + g.dy * G.d0[1] < 0.999) return null;
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(g);
+      }
+      const blocks = [], remove = [];
+      // lines that hold other edits are rewritten whole (moved down with their new text)
+      const liftRows = new Map();
+      for (const [k, gl] of groups) {
+        if (!gl.some((g) => ownerOf.has(g.id))) continue;
+        const bk = k.split(":")[2];
+        if (!liftRows.has(bk)) liftRows.set(bk, []);
+        liftRows.get(bk).push(...gl);
+        groups.delete(k);
+      }
+      const lifted = [];
+      for (const gl of liftRows.values()) {
+        // every glyph of those edits must be on the line
+        const ids = new Set(gl.map((g) => g.id));
+        for (const g of gl) if (ownerOf.has(g.id) && !edits[ownerOf.get(g.id)]._own.every((o) => ids.has(o.id))) return null;
+        if (!gl.every((g) => !ownerOf.has(g.id) || ctx.editOk(ownerOf.get(g.id)))) return null;
+        gl.sort((a, b) => G.ga(a) - G.ga(b) || a.id - b.id);
+        const ink = gl.filter((g) => !isWs(g));
+        const base = ink.length ? ink : gl;
+        const ps = base.map(G.gp).sort((a, b) => a - b);
+        lifted.push({ gl, ids, left: Math.min(...base.map(G.ga)), right: Math.max(...base.map((g) => G.ga(g) + g.advU)), p: ps[ps.length >> 1] });
+      }
+      for (const gl of groups.values()) {
+        // a line shared with another column cannot move with this one
+        const byA = gl.slice().sort((a, b) => G.ga(a) - G.ga(b));
+        let segStart = G.ga(byA[0]), segEnd = segStart;
+        for (const g of byA) {
+          const a = G.ga(g);
+          if (a - segEnd > 1.5 * hA) {
+            if (segEnd < colL - 0.5 * hA || segStart > colR + 0.5 * hA) return null;
+            segStart = a;
+          }
+          segEnd = Math.max(segEnd, a + g.advU);
+        }
+        if (segEnd < colL - 0.5 * hA || segStart > colR + 0.5 * hA) return null;
+        gl.sort((a, b) => a.id - b.id);
+        const anchor = gl[0];
+        const lift = (-D * anchor.Tfs) / (anchor.h || 1);
+        const em = new Emitter(anchor, 1);
+        em.fill = anchor.fill || "0 g"; em.stroke = anchor.stroke; em.Tr = anchor.Tr;
+        const a00 = G.ga(anchor);
+        em.setTw(0);
+        for (const g of gl) {
+          const k = g.mxLen / anchor.mxLen;
+          em.moveTo(G.ga(g) - a00);
+          setFill(em, g.fill);
+          if ([1, 2, 5, 6].includes(g.Tr)) setStroke(em, g.stroke);
+          setTr(em, g.Tr);
+          em.setFont(g.res, g.Tfs * k);
+          em.setTc(g.Tc * k);
+          em.setTs(g.Ts * k + lift);
+          em.glyph(g.font.codeBytes(g.code, g.len), g.w, false);
+        }
+        em.setFont(anchor.res, anchor.Tfs);
+        em.setTc(anchor.Tc);
+        em.setTw(anchor.Tw);
+        em.setTs(anchor.Ts);
+        if (em.fill !== (anchor.fill || "0 g")) setFill(em, anchor.fill);
+        if (anchor.stroke && em.stroke !== anchor.stroke) setStroke(em, anchor.stroke);
+        setTr(em, anchor.Tr);
+        em.flush();
+        blocks.push({ sid: anchor.sid, id: anchor.id, raw: em.out.join("\n"), advU: em.cursor });
+        remove.push(...gl);
+      }
+      return { blocks, remove, lifted, D, count: groups.size + lifted.length };
+    }
+
+    async function planAllWraps(edits, results) {
+      if (opts.wrap === false) return;
+      const ownerOf = new Map();
+      edits.forEach((e, i) => (e._own || []).forEach((g) => ownerOf.set(g.id, i)));
+      const cands = [];
+      for (let i = 0; i < edits.length; i++) {
+        let ctx = null;
+        try { ctx = wrapContext(i, edits, ownerOf); } catch (e) { ctx = null; }
+        if (!ctx) continue;
+        let dry;
+        try { dry = await planEdit(edits[i], true); } catch (e) { continue; }
+        if (dry && dry.status === "dry" && dry.dryEnd > ctx.W + 0.08 * ctx.hA) cands.push(ctx);
+      }
+      // top of the page first, in one frame of reference
+      if (cands.length > 1) {
+        const ref = cands[0].G;
+        const key = (c) => [ref.pp(c.A.x, c.A.y), ref.al(c.A.x, c.A.y)];
+        cands.sort((a, b) => key(b)[0] - key(a)[0] || key(a)[1] - key(b)[1]);
+      }
+      const done = new Set();
+      for (const ctx of cands) {
+        if (done.has(ctx.idx)) continue;
+        let w = null;
+        try { w = await planWrap(ctx, edits, ownerOf); } catch (e) { w = null; }
+        if (!w) continue;
+        if ([...w.consumed].some((j) => done.has(j))) continue;
+        commitWrap(w);
+        for (const j of w.consumed) {
+          done.add(j);
+          const e = edits[j];
+          const st = e.style || {};
+          const fontChange = st.bold != null || st.italic != null || !!st.family;
+          const fb = w.fbByEdit.get(j) || "";
+          const f = e._own && e._own[0] && e._own[0].font;
+          results[j] = {
+            status: !fontChange && !fb ? "exact" : "fallback",
+            fallbackText: fb,
+            fallbackFonts: [],
+            font: f ? f.baseFont.replace(/^[A-Z]{6}\+/, "") : "",
+            wrapped: true,
+          };
+          // how wide the edited line's box is now, from where the line starts (the editor sizes its outline with it)
+          const t0 = e.members[0].transform;
+          results[j].wrapWidth = Math.max(0, ctx.W - ctx.G.al(t0[4], t0[5]));
+          if (j === ctx.idx) Object.assign(results[j], { rows: w.rewritten + w.newRows, newRows: w.newRows, overflow: w.overflow, movedDown: w.pushed });
+        }
+      }
     }
 
     function removeGlyphs(gl) {
@@ -1770,7 +2584,12 @@
         if (!t && !pm && !bo && !ao) continue;
         out.push(b.subarray(pos, op.s));
         if (bo) out.push(toBytes("\n" + bo));
-        if (t || (pm && (op.op === "'" || op.op === '"'))) out.push(toBytes(renderShow(op, i, plan)));
+        if (t || (pm && (op.op === "'" || op.op === '"'))) {
+          // some writers put no space before the operands ("Tf[<01>]TJ"): keep the new operators apart
+          const prev = op.s > 0 ? b[op.s - 1] : 10;
+          const sep = prev === 32 || prev === 10 || prev === 13 || prev === 9 ? "" : "\n";
+          out.push(toBytes(sep + renderShow(op, i, plan)));
+        }
         else if (pm) out.push(toBytes(renderPos(op, pm)));
         else out.push(b.subarray(op.s, op.e));
         if (ao) out.push(toBytes("\n" + ao));

@@ -5,7 +5,7 @@
    • Web Share Target  — share a PDF from another app into QwikPDF
 ═══════════════════════════════════════════════════════════════ */
 
-const CACHE_NAME  = 'qwikpdf-v344534534992';
+const CACHE_NAME  = 'qwikpdf-v344534534993';
 const CACHE_SHELL = [
   '/',
   '/css/general.css',
