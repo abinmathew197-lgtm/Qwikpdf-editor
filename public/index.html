@@ -33,7 +33,6 @@
   <link rel="icon" href="/img/favicon.png" type="image/x-icon">
   <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon.png">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="/css/general.css?v=9" as="style">
@@ -51,7 +50,7 @@
   <link rel="stylesheet" href="/css/general.css?v=9">
   <link rel="stylesheet" href="/css/general0.css?v=9">
   <link rel="stylesheet" href="/css/all.min.css">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" media="print" onload="this.media='all'">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLXS3T20P8"></script>
   <script>function gtag() { dataLayer.push(arguments) } window.dataLayer = window.dataLayer || [], gtag("js", new Date), gtag("config", "G-KLXS3T20P8")</script>
   <script type="application/ld+json">{
@@ -4476,25 +4475,17 @@
     </div>
   </footer>
   <script>function toggleGuide(e) { var t = e.querySelector(".stepsid"), n = e.querySelector(".guide-toggle i"); if (t) { var i = t.classList.toggle("open"); n && (n.style.transform = i ? "rotate(180deg)" : ""), e.setAttribute("aria-expanded", i) } } !function () { var e = document.getElementById("qpdfNavTrigger"), t = document.getElementById("qpdfNavDropdown"); e && t && (e.addEventListener("click", function (n) { n.stopPropagation(); var i = t.classList.toggle("active"); e.setAttribute("aria-expanded", i) }), document.addEventListener("click", function () { t.classList.remove("active"), e.setAttribute("aria-expanded", "false") }), t.addEventListener("click", function (e) { e.stopPropagation() })) }(), document.querySelectorAll(".faq-trigger").forEach(function (e) { e.addEventListener("keydown", function (t) { if ("Enter" === t.key || " " === t.key) { t.preventDefault(), e.click(); var n = e.parentElement.querySelector(".faq-ans").classList.contains("faq-open"); e.setAttribute("aria-expanded", n) } }) }), function () { var e = document.getElementById("scrollTopBtn"); e && window.addEventListener("scroll", function () { e.classList.toggle("visible", window.scrollY > 400) }) }(), function () { var e = document.getElementById("dropZone"); e && (e.addEventListener("dragover", function () { e.classList.add("drag-over") }), e.addEventListener("dragleave", function () { e.classList.remove("drag-over") }), e.addEventListener("drop", function () { e.classList.remove("drag-over") })) }(), function () { var e = document.querySelector(".header-center-desktop"); function t() { } e && (t(), window.addEventListener("resize", t)) }()</script>
-  <script src="/js/general3.js?v=9"></script>
-  <script src="/js/tesseract.min.js"></script>
-  <script src="/js/bootstrap.bundle.min.js"></script>
-  <script src="/js/pdf.min.js"></script>
-  <script src="/js/jspdf.umd.min.js"></script>
-  <script src="/js/html2canvas.min.js"></script>
-  <script src="/js/Sortable.min.js"></script>
-  <script src="/js/jszip.min.js"></script>
-  <script src="/js/FileSaver.min.js"></script>
-  <script src="/js/pdf-lib.min.js"></script>
-  <script src="/js/firebase-app.js"></script>
-  <script src="/js/firebase-firestore.js"></script>
-  <script src="/js/firebase-analytics.js"></script>
-  <script src="/js/app.js"></script>
-  <script src="/js/general0.js?v=9"></script>
-  <script src="/js/general1.js?v=9"></script>
-  <script src="/js/general2.js?v=10"></script>
-  <script src="/js/qwikpdf-ui-mode.js?v=9"></script>
-  <script src="/js/qwikpdf-file-handler.js?v=9"></script>
+  <!-- PDF libraries (pdf.js, pdf-lib, jsPDF, Tesseract, Firebase...) load on first use, see /js/qwk-lazy.js.
+       The app scripts are deferred so the page can paint before they download; they still run in this order. -->
+  <script src="/js/qwk-lazy.js?v=1" defer></script>
+  <script src="/js/general3.js?v=9" defer></script>
+  <script src="/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/js/app.js?v=2" defer></script>
+  <script src="/js/general0.js?v=11" defer></script>
+  <script src="/js/general1.js?v=9" defer></script>
+  <script src="/js/general2.js?v=11" defer></script>
+  <script src="/js/qwikpdf-ui-mode.js?v=9" defer></script>
+  <script src="/js/qwikpdf-file-handler.js?v=9" defer></script>
 </body>
 
 </html>

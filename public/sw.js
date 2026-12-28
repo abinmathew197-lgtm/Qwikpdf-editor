@@ -5,7 +5,7 @@
    • Web Share Target  — share a PDF from another app into QwikPDF
 ═══════════════════════════════════════════════════════════════ */
 
-const CACHE_NAME  = 'qwikpdf-v344534534991';
+const CACHE_NAME  = 'qwikpdf-v344534534992';
 const CACHE_SHELL = [
   '/',
   '/css/general.css',
@@ -15,14 +15,10 @@ const CACHE_SHELL = [
   '/js/general1.js',
   '/js/general2.js',
   '/js/general3.js',
-  '/js/pdf.min.js',
-  '/js/pdf-lib.min.js',
-  '/js/jspdf.umd.min.js',
+  '/js/qwk-lazy.js',
   '/js/bootstrap.bundle.min.js',
-  '/js/Sortable.min.js',
-  '/js/jszip.min.js',
-  '/js/FileSaver.min.js',
-  '/js/html2canvas.min.js',
+  // PDF libraries (pdf.js, pdf-lib, jsPDF...) are not precached: they load
+  // when someone first uses a tool, and the fetch handler below caches them.
   '/img/favicon.png',
   '/img/icons/icon-192x192.png',
   '/img/icons/icon-512x512.png',
