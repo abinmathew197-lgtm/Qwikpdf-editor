@@ -11,9 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, so the IndexNow step can see what changed
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_QWIKPDF }}
           channelId: live
           projectId: qwikpdf
+      # Tell Bing, Yandex and the other IndexNow engines which pages changed.
+      # Runs only after a successful deploy, and can never fail the deploy.
+      - name: Ping IndexNow with changed pages
+        continue-on-error: true
+        run: node tools/indexnow-submit.mjs --before "${{ github.event.before }}" --after "${{ github.sha }}"
