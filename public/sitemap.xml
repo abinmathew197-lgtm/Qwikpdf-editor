@@ -7,7 +7,7 @@
 
   <url>
     <loc>https://qwikpdf.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -213,7 +213,7 @@
 
   <url>
     <loc>https://qwikpdf.com/add-image-to-pdf.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -241,14 +241,14 @@
 
   <url>
     <loc>https://qwikpdf.com/sign-pdf-online.html</loc>
-    <lastmod>2026-06-30</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://qwikpdf.com/fill-pdf-forms.html</loc>
-    <lastmod>2026-03-01</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -408,6 +408,30 @@
 <url>
   <loc>https://qwikpdf.com/pdf-viewer-windows.html</loc>
   <lastmod>2026-10-19</lastmod>
+  <changefreq>daily</changefreq>
+  <priority>1.0</priority>
+</url>
+<url>
+  <loc>https://qwikpdf.com/add-tick-mark-to-pdf.html</loc>
+  <lastmod>2026-12-29</lastmod>
+  <changefreq>daily</changefreq>
+  <priority>1.0</priority>
+</url>
+<url>
+  <loc>https://qwikpdf.com/sign-pdf-on-phone.html</loc>
+  <lastmod>2026-12-29</lastmod>
+  <changefreq>daily</changefreq>
+  <priority>1.0</priority>
+</url>
+<url>
+  <loc>https://qwikpdf.com/add-stamp-to-pdf.html</loc>
+  <lastmod>2026-12-29</lastmod>
+  <changefreq>daily</changefreq>
+  <priority>1.0</priority>
+</url>
+<url>
+  <loc>https://qwikpdf.com/add-photo-to-pdf-form.html</loc>
+  <lastmod>2026-12-29</lastmod>
   <changefreq>daily</changefreq>
   <priority>1.0</priority>
 </url>
