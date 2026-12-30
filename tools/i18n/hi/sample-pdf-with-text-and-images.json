@@ -1,7 +1,6 @@
 {
  "keywords": "सैंपल PDF डाउनलोड, sample pdf download, टेस्ट PDF फाइल, 1MB PDF, 2MB PDF, 5MB PDF, 10MB PDF",
  "text": {
-  "Sample PDF Files – Text & Images | 100KB to 100MB | QwikPDF": "सैंपल PDF फाइल डाउनलोड – टेक्स्ट और इमेज वाली | 100KB से 100MB | QwikPDF",
   "Download free sample PDF files of any size with text and images. Get test PDF files at exactly 100KB, 500KB, 1MB, 2MB, 5MB, 10MB, 50MB and 100MB.": "टेक्स्ट और इमेज वाली सैंपल PDF फाइलें फ्री डाउनलोड करें। ठीक 100KB, 500KB, 1MB, 2MB, 5MB, 10MB, 50MB और 100MB की टेस्ट PDF फाइलें। Sample PDF download, बिना साइन-अप।",
   "Now with Text + Images in every PDF": "अब हर PDF में टेक्स्ट और इमेज दोनों",
   "Sample PDF Files<br/><span>With Text &amp; Images — Any Size</span>": "सैंपल PDF फाइलें<br/><span>टेक्स्ट और इमेज के साथ — किसी भी साइज़ में</span>",
@@ -44,7 +43,8 @@
   "Large files require generating a significant amount of padding data in your browser's JavaScript engine. The PDF content (text + images) is built first, then padding is appended as a raw data stream to reach the exact target size. The progress bar shows real-time generation status.": "बड़ी फाइलों के लिए ब्राउज़र को काफी अतिरिक्त डेटा बनाना पड़ता है। पहले PDF का कंटेंट (टेक्स्ट + इमेज) बनता है, फिर सही साइज़ तक पहुँचने के लिए खाली डेटा जोड़ा जाता है। प्रोग्रेस बार में दिखता है कि काम कहाँ तक पहुँचा।",
   "Yes. Everything is generated entirely in your browser using JavaScript — nothing is downloaded from an external server, and no data leaves your device. The PDFs contain only text, PNG images drawn on a canvas, and padding data. No scripts, no macros, no executable code.": "हाँ। सब कुछ JavaScript से आपके ब्राउज़र में ही बनता है — किसी बाहरी सर्वर से कुछ डाउनलोड नहीं होता और कोई डेटा आपके डिवाइस से बाहर नहीं जाता। PDF में सिर्फ टेक्स्ट, Canvas पर बनी PNG इमेज और भराव का डेटा है। कोई स्क्रिप्ट, मैक्रो या चलने वाला कोड नहीं।",
   "© 2025 QwikPDF · Sample PDF Files with Text & Images · <a href=\"#\">Privacy Policy</a> · <a href=\"#\">Terms of Service</a>": "© 2025 QwikPDF · टेक्स्ट और इमेज वाली सैंपल PDF फाइलें · <a href=\"/pages/privacy.html\">प्राइवेसी पॉलिसी</a>",
-  "© 2025 QwikPDF · Sample PDF Files with Text &amp; Images · <a href=\"#\">Privacy Policy</a> · <a href=\"#\">Terms of Service</a>": "© 2025 QwikPDF · टेक्स्ट और इमेज वाली सैंपल PDF फाइलें · <a href=\"/pages/privacy.html\">प्राइवेसी पॉलिसी</a>"
+  "© 2025 QwikPDF · Sample PDF Files with Text &amp; Images · <a href=\"#\">Privacy Policy</a> · <a href=\"#\">Terms of Service</a>": "© 2025 QwikPDF · टेक्स्ट और इमेज वाली सैंपल PDF फाइलें · <a href=\"/pages/privacy.html\">प्राइवेसी पॉलिसी</a>",
+  "Sample PDF with Text and Images – 100 KB to 100 MB | QwikPDF": "टेक्स्ट और इमेज वाली सैंपल PDF – 100 KB से 100 MB | QwikPDF"
  },
  "keep_words": [
   "CDN",
