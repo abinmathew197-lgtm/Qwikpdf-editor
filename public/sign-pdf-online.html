@@ -543,6 +543,14 @@ footer a:hover { text-decoration:underline; }
   <p class="sec-sub">Everything you need for working with PDF files — all free and browser-based.</p>
   <div class="tools-grid">
     <a href="https://qwikpdf.com/" class="tool-a home-link"><svg width="14" height="14" fill="none" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7l6-5.5L13 7M3 6v6.5h8V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>QwikPDF Home</a>
+    <a href="https://qwikpdf.com/sign-pdf-on-phone.html" class="tool-a">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Sign PDF on Phone
+    </a>
+    <a href="https://qwikpdf.com/add-stamp-to-pdf.html" class="tool-a">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Add Stamp to PDF
+    </a>
       <a href="https://qwikpdf.com/pdf-to-jpg-converter.html" class="tool-a">
       <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><rect x="1" y="2" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><circle cx="4.5" cy="5.5" r="1" fill="currentColor"/><path d="M1 9.5l3.5-2.5L7 9.5l2-2 4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       PDF to JPG
@@ -709,12 +717,14 @@ function initDrawPad() {
 function resizeDrawCanvas() {
   const w = drawPadWrap.clientWidth;
   const h = 140;
+  // The pad is hidden until a PDF is open, so it has no width yet: size it once it shows
+  if (!w) return;
   if (drawCanvas.width === w && drawCanvas.height === h) return;
   // Save current drawing
-  const tmp = drawCtx.getImageData(0, 0, drawCanvas.width, drawCanvas.height);
+  const tmp = (drawCanvas.width && drawCanvas.height) ? drawCtx.getImageData(0, 0, drawCanvas.width, drawCanvas.height) : null;
   drawCanvas.width  = w;
   drawCanvas.height = h;
-  drawCtx.putImageData(tmp, 0, 0);
+  if (tmp) drawCtx.putImageData(tmp, 0, 0);
 }
 
 function getTouchPos(e) {
@@ -1400,6 +1410,7 @@ function updateUI() {
   document.getElementById('toolbar').classList.toggle('visible', has);
   document.getElementById('sigPanel').classList.toggle('visible', has);
   document.getElementById('hintBanner').classList.toggle('visible', has);
+  if (has) resizeDrawCanvas();
 }
 
 function removeFile(uid) {

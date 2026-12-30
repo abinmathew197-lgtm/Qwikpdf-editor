@@ -613,6 +613,14 @@ footer a:hover{text-decoration:underline;}
   <p class="sec-sub">Everything you need for working with PDF files — all free and browser-based.</p>
   <div class="tools-grid">
     <a href="https://qwikpdf.com/" class="tool-a home-link"><svg width="14" height="14" fill="none" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7l6-5.5L13 7M3 6v6.5h8V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>QwikPDF Home</a>
+    <a href="https://qwikpdf.com/add-tick-mark-to-pdf.html" class="tool-a">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Add Tick Mark to PDF
+    </a>
+    <a href="https://qwikpdf.com/add-photo-to-pdf-form.html" class="tool-a">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Add Photo to PDF Form
+    </a>
       <a href="https://qwikpdf.com/pdf-to-jpg-converter.html" class="tool-a">
       <svg width="14" height="14" fill="none" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="2" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><circle cx="4.5" cy="5.5" r="1" fill="currentColor"/><path d="M1 9.5l3.5-2.5L7 9.5l2-2 4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       PDF to JPG
@@ -1193,6 +1201,9 @@ async function downloadFilledPDF(){
       const text=el.content;
       const fz=el.fontSize;
 
+      // Symbols are drawn as shapes: the standard PDF fonts have no ✓ ✕ ★ glyphs
+      if(el.type==='symbol'){drawSymbolShape(page,el,color);continue;}
+
       // pdf-lib y: el.y is already in PDF-point space (bottom-up)
       page.drawText(text,{
         x:el.x, y:el.y,
@@ -1213,6 +1224,33 @@ async function downloadFilledPDF(){
     console.error(e);showToast('Download failed. Please try again.');wrap.classList.remove('show');
   }
   btn.disabled=elements.length===0;
+}
+
+/* Draw a placed symbol as vector shapes, centred in its box like the on-screen preview. */
+function drawSymbolShape(page,el,color){
+  const {LineCapStyle}=PDFLib;
+  const s=el.fontSize, cx=el.x+el.w/2, cy=el.y+el.h/2;
+  const k=v=>(v*s).toFixed(2); // SVG units are y-down, relative to the box centre
+  const stroke=(d,wt)=>page.drawSvgPath(d,{x:cx,y:cy,borderColor:color,borderWidth:s*wt,borderLineCap:LineCapStyle.Round});
+  const fill=d=>page.drawSvgPath(d,{x:cx,y:cy,color});
+  switch(el.content){
+    case '✓': stroke(`M ${k(-.3)} ${k(.02)} L ${k(-.1)} ${k(.25)} L ${k(.32)} ${k(-.3)}`,.09);break;
+    case '✔': stroke(`M ${k(-.3)} ${k(.02)} L ${k(-.1)} ${k(.25)} L ${k(.32)} ${k(-.3)}`,.16);break;
+    case '✕': stroke(`M ${k(-.25)} ${k(-.25)} L ${k(.25)} ${k(.25)} M ${k(.25)} ${k(-.25)} L ${k(-.25)} ${k(.25)}`,.09);break;
+    case '✗': stroke(`M ${k(-.24)} ${k(-.3)} L ${k(.22)} ${k(.3)} M ${k(.28)} ${k(-.26)} L ${k(-.26)} ${k(.24)}`,.12);break;
+    case '○': page.drawEllipse({x:cx,y:cy,xScale:s*.33,yScale:s*.33,borderColor:color,borderWidth:s*.07});break;
+    case '●': page.drawEllipse({x:cx,y:cy,xScale:s*.3,yScale:s*.3,color});break;
+    case '▭': page.drawRectangle({x:cx-s*.4,y:cy-s*.22,width:s*.8,height:s*.44,borderColor:color,borderWidth:s*.07});break;
+    case '▬': page.drawRectangle({x:cx-s*.42,y:cy-s*.14,width:s*.84,height:s*.28,color});break;
+    case '—': page.drawRectangle({x:cx-s*.45,y:cy-s*.04,width:s*.9,height:s*.08,color});break;
+    case '→': stroke(`M ${k(-.42)} 0 L ${k(.38)} 0 M ${k(.14)} ${k(-.22)} L ${k(.4)} 0 L ${k(.14)} ${k(.22)}`,.08);break;
+    case '★': {
+      let d='';
+      for(let i=0;i<10;i++){const r=i%2?.17:.42, a=-Math.PI/2+i*Math.PI/5;d+=(i?' L ':'M ')+k(r*Math.cos(a))+' '+k(r*Math.sin(a)+.03);}
+      fill(d+' Z');break;
+    }
+    default: stroke(`M ${k(-.3)} ${k(.02)} L ${k(-.1)} ${k(.25)} L ${k(.32)} ${k(-.3)}`,.09);
+  }
 }
 
 /* ═══════════════════════════ UTIL ═══════════════════════════ */
