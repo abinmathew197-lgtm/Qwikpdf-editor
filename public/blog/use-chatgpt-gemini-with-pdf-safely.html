@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="content-language" content="en">
+  <meta name="robots" content="index, follow">
+  <title>How to Use ChatGPT or Gemini with a PDF Safely (2027 Guide) | QwikPDF</title>
+  <meta name="description" content="What happens to a PDF you upload to ChatGPT or Gemini, how long it is kept, what to strip out first, and when a private PDF editor is the better choice.">
+  <meta name="keywords" content="ChatGPT PDF privacy, upload PDF to ChatGPT safe, Gemini PDF privacy, is it safe to upload documents to ChatGPT, AI PDF security, remove metadata before uploading, ChatGPT file retention">
+
+  <meta property="og:title" content="How to Use ChatGPT or Gemini with a PDF Safely">
+  <meta property="og:description" content="Where your PDF goes when you upload it to ChatGPT or Gemini, what to remove before you share it, and which jobs don&#x27;t need AI at all.">
+  <meta property="og:url" content="https://qwikpdf.com/blog/use-chatgpt-gemini-with-pdf-safely.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://qwikpdf.com/img/preview-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Use ChatGPT or Gemini with a PDF Safely">
+  <meta name="twitter:description" content="Where your PDF goes when you upload it to ChatGPT or Gemini, what to remove before you share it, and which jobs don&#x27;t need AI at all.">
+  <meta name="twitter:image" content="https://qwikpdf.com/img/preview-image.png">
+
+  <link rel="canonical" href="https://qwikpdf.com/blog/use-chatgpt-gemini-with-pdf-safely.html">
+  <link rel="icon" href="/img/favicon.png" type="image/x-icon">
+  <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Use ChatGPT or Gemini with a PDF Safely",
+  "description": "What happens to a PDF you upload to ChatGPT or Gemini, how long it is kept, what to strip out first, and when a private PDF editor is the better choice.",
+  "image": "https://qwikpdf.com/img/preview-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "QwikPDF"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QwikPDF",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://qwikpdf.com/img/favicon.png"
+    }
+  },
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://qwikpdf.com/blog/use-chatgpt-gemini-with-pdf-safely.html"
+  }
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it safe to upload a PDF to ChatGPT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on what is in the file. ChatGPT stores chats and files until you delete them, deleted chats are removed within 30 days, and on Free, Plus and Pro plans your content can be used for training unless you turn off \"Improve the model for everyone\". For a public document that is usually fine. For anything with personal, financial or medical details, remove those details first or use a tool that keeps the file on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ChatGPT keep my PDF after I delete the chat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenAI says deleted chats are scheduled for permanent deletion within 30 days, unless it must keep them longer for security or legal reasons. Files saved to your Library can stay after the chat is gone, so tick \"Also delete files uploaded or created in this chat\" or delete the file from your Library."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Gemini use my uploaded files to train its models?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google says a subset of Gemini chats is reviewed by people to improve its services, and reviewed chats are kept for up to three years. You can stop future chats being used this way in your Gemini activity settings, and temporary chats are not used to train Google's models, though they are still kept for around two months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does covering text with a white box hide it from AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A white or black box hides text on screen, but the text is usually still in the PDF, and an AI model can read it. Remove the text in the original document, or save the pages as images and turn them back into a PDF so only what you can see remains."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does QwikPDF use AI on my files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. QwikPDF has no AI features. It processes files in your browser, so the PDF stays on your device while you edit, merge, split, compress or sign it."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --g:    #01796f;
+      --gd:   #015f57;
+      --ga:   #00a896;
+      --gl:   #e6f4f3;
+      --gxl:  #f0faf9;
+      --bdr:  #cde3e1;
+      --tx:   #152a27;
+      --mu:   #4a7a77;
+      --white: #ffffff;
+      --r:    14px;
+      --shadow: 0 4px 24px rgba(1,121,111,.10), 0 1px 6px rgba(0,0,0,.05);
+      --shadow-lg: 0 12px 48px rgba(1,121,111,.15), 0 2px 10px rgba(0,0,0,.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--tx);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--g); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bdr);
+    }
+    .nav-inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      height: 58px; gap: 16px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-icon i { color: #fff; font-size: 13px; }
+    .nav-logo-text { font-size: .95rem; font-weight: 700; color: var(--tx); letter-spacing: -.02em; }
+    .nav-logo-text span { color: var(--g); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a { font-size: .82rem; font-weight: 600; color: var(--mu); padding: 5px 11px; border-radius: 7px; border: 1px solid transparent; transition: all .15s; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--g); background: var(--gxl); border-color: var(--bdr); text-decoration: none; }
+    .nav-cta { background: var(--g) !important; color: #fff !important; border-color: var(--gd) !important; padding: 6px 14px !important; }
+    .nav-cta:hover { background: var(--gd) !important; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { display: block; width: 20px; height: 2px; background: var(--tx); border-radius: 2px; }
+    .nav-mobile-links { display: none; flex-direction: column; gap: 2px; padding: 10px 24px 14px; border-top: 1px solid var(--bdr); background: var(--white); }
+    .nav-mobile-links.open { display: flex; }
+    .nav-mobile-links a { font-size: .9rem; font-weight: 600; color: var(--tx); padding: 9px 12px; border-radius: 8px; transition: background .12s; }
+    .nav-mobile-links a:hover { background: var(--gxl); text-decoration: none; }
+    .nav-mobile-links .nav-cta { background: var(--g) !important; color: #fff !important; text-align: center; margin-top: 4px; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--g) 0%, var(--gd) 100%);
+      padding: 64px 0 56px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,.06) 0%, transparent 60%), radial-gradient(circle at 80% 20%, rgba(255,255,255,.04) 0%, transparent 50%);
+    }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 5px 14px; border-radius: 50px; margin-bottom: 18px; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(1.7rem, 4vw, 2.8rem); color: #fff; line-height: 1.2; margin-bottom: 14px; position: relative; max-width: 780px; margin-left: auto; margin-right: auto; }
+    .hero-meta { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 18px; position: relative; }
+    .hero-meta span { font-size: .8rem; color: rgba(255,255,255,.75); display: flex; align-items: center; gap: 6px; }
+
+    /* ── LAYOUT ── */
+    main { flex: 1; padding: 60px 0 80px; }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      position: sticky; top: 78px;
+      background: var(--gxl); border: 1.5px solid var(--bdr);
+      border-radius: var(--r); padding: 22px 20px;
+    }
+    .toc-title { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mu); margin-bottom: 14px; }
+    .toc a { display: flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 500; color: var(--mu); padding: 6px 10px; border-radius: 8px; transition: all .12s; margin-bottom: 2px; }
+    .toc a:hover { background: var(--gl); color: var(--g); text-decoration: none; }
+    .toc a i { font-size: 9px; flex-shrink: 0; }
+
+    /* Article body */
+    .article-body { min-width: 0; }
+
+    /* Summary box */
+    .summary-box {
+      background: var(--gxl); border: 1.5px solid var(--bdr);
+      border-left: 4px solid var(--g); border-radius: var(--r);
+      padding: 22px 26px; margin-bottom: 44px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .summary-box i { color: var(--g); font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+    .summary-box p { font-size: .92rem; color: var(--mu); line-height: 1.75; margin: 0; }
+    .summary-box strong { color: var(--tx); }
+
+    /* Sections */
+    .article-section { margin-bottom: 52px; scroll-margin-top: 90px; }
+    .article-section:last-child { margin-bottom: 0; }
+
+    .section-label-inline {
+      display: inline-block; font-size: .68rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--g);
+      background: var(--gl); padding: 3px 10px; border-radius: 50px; margin-bottom: 10px;
+    }
+
+    .article-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem; color: var(--tx);
+      margin-bottom: 16px; line-height: 1.25;
+      padding-bottom: 12px; border-bottom: 2px solid var(--bdr);
+    }
+    .article-section h3 { font-size: 1.05rem; font-weight: 700; color: var(--tx); margin: 24px 0 10px; }
+    .article-section p { font-size: .93rem; color: #3a5552; line-height: 1.85; margin-bottom: 14px; }
+    .article-section p:last-child { margin-bottom: 0; }
+    .article-section ul, .article-section ol { padding-left: 0; list-style: none; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .article-section ul li, .article-section ol li { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; color: #3a5552; line-height: 1.7; }
+    .article-section ul li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--g); flex-shrink: 0; margin-top: 9px; }
+    .article-section ol { counter-reset: item; }
+    .article-section ol li { counter-increment: item; }
+    .article-section ol li::before { content: counter(item); min-width: 22px; height: 22px; background: var(--g); color: #fff; border-radius: 50%; font-size: .72rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 3px; }
+
+    /* Stat cards */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0; }
+    .stat-card { background: var(--gxl); border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 20px 16px; text-align: center; }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 1.9rem; color: var(--g); display: block; line-height: 1; margin-bottom: 6px; }
+    .stat-lbl { font-size: .75rem; font-weight: 600; color: var(--mu); text-transform: uppercase; letter-spacing: .05em; }
+    .stat-sub { font-size: .72rem; color: var(--mu); margin-top: 4px; display: block; }
+
+    /* Info cards grid */
+    .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; }
+    .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 20px 0; }
+    .info-card { background: var(--white); border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 22px 20px; position: relative; overflow: hidden; transition: all .2s; }
+    .info-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--g), var(--ga)); }
+    .info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--g); }
+    .info-card-icon { width: 44px; height: 44px; background: var(--gl); border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--g); font-size: 17px; margin-bottom: 14px; }
+    .info-card h4 { font-size: .95rem; font-weight: 700; color: var(--tx); margin-bottom: 8px; }
+    .info-card p { font-size: .85rem; color: var(--mu); line-height: 1.7; margin: 0; }
+
+    /* Warning/info banners */
+    .banner { border-radius: var(--r); padding: 18px 22px; margin: 20px 0; display: flex; align-items: flex-start; gap: 14px; }
+    .banner-warn { background: #fff8e6; border: 1.5px solid #f0c040; }
+    .banner-info { background: var(--gxl); border: 1.5px solid var(--bdr); }
+    .banner i { font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+    .banner-warn i { color: #c87a00; }
+    .banner-info i { color: var(--g); }
+    .banner p { font-size: .9rem; line-height: 1.75; margin: 0; color: #3a5552; }
+    .banner strong { color: var(--tx); }
+
+    /* Table */
+    .article-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: .88rem; }
+    .article-table th { background: var(--g); color: #fff; padding: 11px 14px; text-align: left; font-weight: 600; font-size: .8rem; letter-spacing: .03em; }
+    .article-table td { padding: 10px 14px; border-bottom: 1px solid var(--bdr); color: #3a5552; line-height: 1.55; vertical-align: top; }
+    .article-table tr:nth-child(even) td { background: var(--gxl); }
+    .article-table tr:hover td { background: var(--gl); }
+    .check { color: var(--g); font-weight: 700; }
+    .cross { color: #c53030; font-weight: 700; }
+
+    /* Chart container */
+    .chart-wrap { background: var(--white); border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 24px; margin: 20px 0; box-shadow: var(--shadow); }
+    .chart-title { font-size: .85rem; font-weight: 700; color: var(--tx); margin-bottom: 16px; }
+
+    /* CTA */
+    .article-cta { background: linear-gradient(135deg, var(--g), var(--gd)); border-radius: var(--r); padding: 44px 40px; text-align: center; margin-top: 52px; position: relative; overflow: hidden; }
+    .article-cta::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.06); }
+    .article-cta h3 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: #fff; margin-bottom: 10px; position: relative; }
+    .article-cta p { font-size: .92rem; color: rgba(255,255,255,.82); margin-bottom: 24px; position: relative; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--g); font-size: .9rem; font-weight: 700; padding: 12px 28px; border-radius: 50px; transition: all .18s; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+    .cta-btn:hover { background: var(--gxl); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    .site-footer { background: var(--tx); padding: 48px 0 28px; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-brand p { font-size: .83rem; color: rgba(255,255,255,.55); line-height: 1.7; margin-top: 12px; max-width: 260px; }
+    .footer-logo { display: flex; align-items: center; gap: 9px; }
+    .footer-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .footer-logo-icon i { color: #fff; font-size: 13px; }
+    .footer-logo-text { font-size: .95rem; font-weight: 700; color: #fff; }
+    .footer-col h4 { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+    .footer-col a { display: block; font-size: .85rem; color: rgba(255,255,255,.65); margin-bottom: 9px; transition: color .12s; }
+    .footer-col a:hover { color: #fff; text-decoration: none; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; gap: 16px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.35); }
+    .footer-security { font-size: .75rem; color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 8px 14px; display: flex; align-items: center; gap: 7px; }
+    .footer-security i { color: var(--ga); font-size: 11px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .article-layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-grid-3 { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .card-grid-2, .card-grid-3 { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .article-cta { padding: 36px 24px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      main { padding: 44px 0 60px; }
+      .hero { padding: 52px 0 44px; }
+    }
+
+    /* Prediction box */
+    .prediction { background: #fffdf5; border: 1.5px solid #f0d98a; border-left: 4px solid #c87a00; border-radius: var(--r); padding: 16px 20px; margin: 20px 0 0; }
+    .prediction-label { display: inline-flex; align-items: center; gap: 6px; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #9a5d00; margin-bottom: 6px; }
+    .prediction p { font-size: .9rem; color: #3a5552; line-height: 1.75; margin: 0; }
+    .article-section p a, .article-section li a { text-decoration: underline; text-underline-offset: 2px; }
+    sup.src { font-size: .68rem; font-weight: 700; margin-left: 1px; }
+    sup.src a { text-decoration: none; }
+
+    /* Sources */
+    .sources-list { counter-reset: src; list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .sources-list li { counter-increment: src; font-size: .84rem; color: var(--mu); line-height: 1.6; display: flex; gap: 10px; scroll-margin-top: 90px; overflow-wrap: anywhere; }
+    .sources-list li::before { content: counter(src) "."; font-weight: 700; color: var(--g); min-width: 22px; flex-shrink: 0; }
+    .article-section .sources-list li::before { width: auto; height: auto; background: none; border-radius: 0; margin-top: 0; }
+
+    /* FAQ */
+    .faq-item { border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 18px 20px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1rem; }
+    .faq-item p { margin: 0; }
+    .updated-note { font-size: .82rem; color: var(--mu); margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+
+<!-- ── NAV ── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-file-pdf"></i></div>
+        <span class="nav-logo-text">Qwik<span>PDF</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/pages/about.html">About</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="https://qwikpdf.com/blog/blog.html" class="active">Blog</a>
+        <a href="/pages/privacy.html">Privacy</a>
+        <a href="/" class="nav-cta"><i class="fas fa-arrow-left" style="font-size:10px;"></i> Back to Editor</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-links" id="navMobileLinks">
+    <a href="/pages/about.html">About</a>
+    <a href="/pages/contact.html">Contact</a>
+    <a href="https://qwikpdf.com/blog/blog.html">Blog</a>
+    <a href="/pages/privacy.html">Privacy Policy</a>
+    <a href="/pages/terms.html">Terms of Service</a>
+    <a href="/" class="nav-cta">← Back to PDF Editor</a>
+  </div>
+</nav>
+
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><i class="fas fa-user-shield" style="font-size:9px;"></i> Privacy Guide</div>
+    <h1>How to Use ChatGPT or Gemini with a PDF Safely</h1>
+    <div class="hero-meta">
+      <span><i class="fas fa-calendar-alt"></i> January 2027</span>
+      <span><i class="fas fa-clock"></i> 8 min read</span>
+      <span><i class="fas fa-tag"></i> Privacy Guide</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="container">
+    <div class="article-layout">
+
+      <!-- TOC Sidebar -->
+      <aside class="toc">
+        <div class="toc-title">In This Article</div>
+        <a href="#what-happens"><i class="fas fa-chevron-right"></i> What happens to the file</a>
+        <a href="#chatgpt"><i class="fas fa-chevron-right"></i> ChatGPT: what's kept</a>
+        <a href="#gemini"><i class="fas fa-chevron-right"></i> Gemini: what's kept</a>
+        <a href="#checklist"><i class="fas fa-chevron-right"></i> Checklist before you upload</a>
+        <a href="#hidden"><i class="fas fa-chevron-right"></i> Hidden text and AI</a>
+        <a href="#when-local"><i class="fas fa-chevron-right"></i> When an editor is better</a>
+        <a href="#faq"><i class="fas fa-chevron-right"></i> FAQ</a>
+        <a href="#sources"><i class="fas fa-chevron-right"></i> Sources</a>
+      </aside>
+
+      <!-- Article body -->
+      <article class="article-body">
+
+        <div class="summary-box">
+          <i class="fas fa-user-shield"></i>
+          <p><strong>Short version:</strong> When you give a PDF to ChatGPT or Gemini, a copy goes to the company's servers and stays there for a while, sometimes for years if a person reviews the chat. On personal plans, your content can be used to improve the models unless you switch that off. Before you upload, send only the pages the AI needs, remove personal details properly (covering them is not enough), clean the metadata and check for hidden text. If you only need to change, fill, sign, merge or shrink a file, you don't need AI at all. Everything below is based on the companies' own help pages, linked at the end.</p>
+        </div>
+
+        <div class="article-section">
+          <p>Asking an AI chatbot about a PDF is genuinely useful. It can summarize a 60-page report, explain a confusing clause in a lease, or pull the numbers out of a table. It is also one of the easiest ways to hand a copy of a private document to a company without thinking about it.</p>
+          <p>Our <a href="/blog/pdf-editor-trends-2027.html">PDF trends for 2027</a> post looked at how AI is arriving in every PDF reader. This guide goes one step further: what actually happens to your file, what the two most popular chatbots say they keep, and a short checklist to follow before you press upload.</p>
+        </div>
+
+        <div class="article-section" id="what-happens">
+          <span class="section-label-inline">The basics</span>
+          <h2>What happens to a PDF when you upload it</h2>
+          <p>A chatbot can't read a file that stays on your computer. When you attach a PDF, the file is sent to the provider's servers, where the model reads it. That includes everything the model can pull out of the file, not only what you see on screen: text hidden in white or tiny fonts, text under a box that covers it, and often the document's metadata.</p>
+          <p>The same is true of the AI buttons now built into browsers. Chrome's Summarize button for PDFs sends the open document to Gemini,<sup class="src"><a href="#src-5">5</a></sup> and Edge offers Copilot "Summarize" and "Explain" buttons in its PDF reader.<sup class="src"><a href="#src-6">6</a></sup> A button inside the browser can feel local, but the summary is made in the cloud.</p>
+          <p>Once the file is there, three questions matter:</p>
+          <ul>
+            <li><span><strong>How long is it kept?</strong> Both services keep chats, and the files in them, for some time, even after you delete them.</span></li>
+            <li><span><strong>Can people read it?</strong> Google says a subset of Gemini chats is read by human reviewers.<sup class="src"><a href="#src-4">4</a></sup></span></li>
+            <li><span><strong>Is it used to train future models?</strong> On personal plans, it can be, unless you change a setting.<sup class="src"><a href="#src-2">2</a></sup><sup class="src"><a href="#src-4">4</a></sup></span></li>
+          </ul>
+        </div>
+
+        <div class="article-section" id="chatgpt">
+          <span class="section-label-inline">ChatGPT</span>
+          <h2>ChatGPT: what happens to your file</h2>
+          <ul>
+            <li><span><strong>Chats are kept until you delete them.</strong> When you delete a chat, OpenAI says it schedules it "for permanent deletion from its systems within 30 days", unless it must keep it longer for security or legal reasons.<sup class="src"><a href="#src-1">1</a></sup></span></li>
+            <li><span><strong>Files can outlive the chat.</strong> Files can be saved to your Library separately from the conversation. When you delete a chat, tick "Also delete files uploaded or created in this chat", or the saved copy stays in your Library. Files in a project or a custom GPT stay until you delete the file, the project or the GPT.<sup class="src"><a href="#src-1">1</a></sup></span></li>
+            <li><span><strong>Training is on unless you turn it off.</strong> For Free, Plus and Pro accounts, OpenAI says "we may use your content to train our models". You can stop this by turning off "Improve the model for everyone" in Settings &gt; Data controls. OpenAI says it doesn't use ChatGPT Business, Enterprise or Edu content for training by default.<sup class="src"><a href="#src-2">2</a></sup></span></li>
+            <li><span><strong>Temporary Chat is the lighter option.</strong> Temporary chats don't appear in your history, aren't used for training, and are deleted from OpenAI's systems within 30 days.<sup class="src"><a href="#src-3">3</a></sup></span></li>
+          </ul>
+        </div>
+
+        <div class="article-section" id="gemini">
+          <span class="section-label-inline">Gemini</span>
+          <h2>Gemini: what happens to your file</h2>
+          <ul>
+            <li><span><strong>People may read some chats.</strong> Google's Gemini privacy hub says "a subset of chats are reviewed by human reviewers" and that reviewed chats "are retained for up to three years", even if you later delete them or change your settings.<sup class="src"><a href="#src-4">4</a></sup></span></li>
+            <li><span><strong>Turning history off doesn't mean nothing is kept.</strong> With Gemini's activity setting off, Google says future chats are still saved for around two months to respond to you and to protect its services.<sup class="src"><a href="#src-4">4</a></sup></span></li>
+            <li><span><strong>Temporary chats</strong> are not used to train Google's AI models, but are still kept with your account for around two months.<sup class="src"><a href="#src-4">4</a></sup></span></li>
+            <li><span><strong>Google's own advice</strong> is plain: "Please don't enter confidential information that you wouldn't want a reviewer to see or Google to use to improve our services."<sup class="src"><a href="#src-4">4</a></sup></span></li>
+          </ul>
+          <div class="banner banner-info">
+            <i class="fas fa-briefcase"></i>
+            <p><strong>Using a work account?</strong> Business and school plans often come with different rules, and your employer may have its own policy on which documents can go into AI tools. Check it before you upload anything that belongs to a client or your company.</p>
+          </div>
+        </div>
+
+        <div class="article-section" id="checklist">
+          <span class="section-label-inline">Checklist</span>
+          <h2>Six things to do before you upload a PDF</h2>
+          <ol>
+            <li><span><strong>Send only the pages it needs.</strong> If you want a question answered about page 14, there is no reason to share the other 40. <a href="/pdf-splitter.html">Extract the pages you need</a> into a new file, or <a href="/pdf-organizer.html">delete the pages you don't</a>.</span></li>
+            <li><span><strong>Remove personal details properly.</strong> Covering a name or account number with a white or black box hides it on screen, but the text is usually still in the file, and an AI reads it. Our <a href="/white-out-pdf-text.html">White Out tool</a> covers text; it does not delete it. The safest route is to remove the detail in the original document (the Word file or spreadsheet) and make a new PDF. If you only have the PDF, one workaround is to cover the detail, <a href="/pdf-to-jpg-converter.html">save the pages as images</a> and <a href="/jpg-to-pdf.html">turn the images back into a PDF</a>. The new file only contains what you can see. The text can no longer be selected, and the file may be larger.</span></li>
+            <li><span><strong>Check and clean the metadata.</strong> PDFs often carry the author's name, company, software and dates. The <a href="/check-pdf-details-online.html">PDF details inspector</a> shows what is stored, and the <a href="/pdf-metadata-editor.html">metadata editor</a> lets you change the title, author, subject and keywords before you share the file.</span></li>
+            <li><span><strong>Look for hidden text.</strong> Select all the text on a page and see whether anything lights up where the page looks empty. Our guide to <a href="/blog/hidden-text-in-pdf-ai-prompts.html">finding hidden text in PDFs</a> covers more ways to check.</span></li>
+            <li><span><strong>Pick the right chat mode.</strong> For a one-off question, use a temporary chat, or turn off model training first. Remember that even temporary chats are kept for up to a month (ChatGPT) or around two months (Gemini).<sup class="src"><a href="#src-3">3</a></sup><sup class="src"><a href="#src-4">4</a></sup></span></li>
+            <li><span><strong>Clean up afterwards.</strong> Delete the chat, and in ChatGPT delete the file from your Library too.<sup class="src"><a href="#src-1">1</a></sup></span></li>
+          </ol>
+        </div>
+
+        <div class="article-section" id="hidden">
+          <span class="section-label-inline">Watch out</span>
+          <h2>Hidden text can steer the AI, too</h2>
+          <p>Privacy is one risk. The other is that a PDF can contain instructions meant for the AI. Security groups call this indirect prompt injection: text inside a file or web page that the model reads and may follow. OWASP, which publishes a widely used list of AI security risks, notes that such input "can affect the model even if they are imperceptible to humans", and gives the example of a resume with hidden instructions that push an AI toward recommending the candidate.<sup class="src"><a href="#src-7">7</a></sup></p>
+          <p>This is not theoretical. A Duke University-led study of 200,000 real resumes found that at least 1% contained hidden instructions aimed at AI screening tools.<sup class="src"><a href="#src-8">8</a></sup> So if someone sends you a PDF and you ask a chatbot to summarize or rate it, the answer may have been shaped by text you never saw. Treat an AI summary of someone else's document as a first read, not a verdict.</p>
+        </div>
+
+        <div class="article-section" id="when-local">
+          <span class="section-label-inline">Choosing a tool</span>
+          <h2>When a PDF editor is the better choice</h2>
+          <p>A lot of PDF jobs have nothing to do with understanding the text. They are about changing the file, and for those an AI chatbot is the wrong tool: you would be sharing the document only to get it back slightly different.</p>
+          <table class="article-table">
+            <thead><tr><th>You want to…</th><th>Better choice</th></tr></thead>
+            <tbody>
+              <tr><td>Summarize a long public report or paper</td><td>AI chatbot or your browser's summary button</td></tr>
+              <tr><td>Understand a clause in a contract you're allowed to share</td><td>AI chatbot, with the personal details removed first</td></tr>
+              <tr><td>Fix a typo, change a date or add a line of text</td><td><a href="/">Edit the PDF text</a> in a PDF editor</td></tr>
+              <tr><td>Fill in and sign a form</td><td><a href="/fill-pdf-forms.html">Fill the form</a> and <a href="/sign-pdf-online.html">add your signature</a></td></tr>
+              <tr><td>Combine, split or shrink files for an upload portal</td><td><a href="/pdf-merger.html">Merge</a>, <a href="/pdf-splitter.html">split</a> or <a href="/compress-pdf.html">compress</a> in a PDF tool</td></tr>
+              <tr><td>Anything with ID numbers, medical, tax or bank details</td><td>A tool that keeps the file on your device, or remove those details first</td></tr>
+            </tbody>
+          </table>
+          <p>QwikPDF has no AI features. It works in your browser, so the file stays on your device while you edit it. That makes it a good fit for the jobs in the lower half of the table, and it is why we suggest using it to prepare a file before you share it with a chatbot. For more on local processing, see <a href="/blog/merge-pdf-without-uploading-to-server.html">merging PDFs without uploading them</a> and <a href="/blog/gdpr-compliant-pdf-editor-free.html">what GDPR means for PDF editors</a>.</p>
+          <div class="prediction">
+            <span class="prediction-label"><i class="fas fa-lightbulb"></i> Our prediction</span>
+            <p>In 2027, more chatbots and browsers will show a clear warning or a "private mode" choice when you attach a document, and more employers will set written rules on which files may go into AI tools. Until then, the checklist above is the safest habit.</p>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="article-section" id="faq">
+          <span class="section-label-inline">FAQ</span>
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Is it safe to upload a PDF to ChatGPT?</h3>
+            <p>It depends on what is in the file. ChatGPT stores chats and files until you delete them, deleted chats are removed within 30 days, and on Free, Plus and Pro plans your content can be used for training unless you turn off &quot;Improve the model for everyone&quot;. For a public document that is usually fine. For anything with personal, financial or medical details, remove those details first or use a tool that keeps the file on your device.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does ChatGPT keep my PDF after I delete the chat?</h3>
+            <p>OpenAI says deleted chats are scheduled for permanent deletion within 30 days, unless it must keep them longer for security or legal reasons. Files saved to your Library can stay after the chat is gone, so tick &quot;Also delete files uploaded or created in this chat&quot; or delete the file from your Library.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does Gemini use my uploaded files to train its models?</h3>
+            <p>Google says a subset of Gemini chats is reviewed by people to improve its services, and reviewed chats are kept for up to three years. You can stop future chats being used this way in your Gemini activity settings, and temporary chats are not used to train Google&#x27;s models, though they are still kept for around two months.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does covering text with a white box hide it from AI?</h3>
+            <p>No. A white or black box hides text on screen, but the text is usually still in the PDF, and an AI model can read it. Remove the text in the original document, or save the pages as images and turn them back into a PDF so only what you can see remains.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does QwikPDF use AI on my files?</h3>
+            <p>No. QwikPDF has no AI features. It processes files in your browser, so the PDF stays on your device while you edit, merge, split, compress or sign it.</p>
+          </div>
+        </div>
+
+        <!-- Sources -->
+        <div class="article-section" id="sources">
+          <span class="section-label-inline">Sources</span>
+          <h2>Sources</h2>
+          <ol class="sources-list">
+            <li id="src-1"><span>OpenAI Help Center, "Chat and file retention in ChatGPT": <a href="https://help.openai.com/en/articles/8983778" target="_blank" rel="noopener">help.openai.com</a></span></li>
+            <li id="src-2"><span>OpenAI Help Center, "How your data is used to improve model performance": <a href="https://help.openai.com/en/articles/5722486" target="_blank" rel="noopener">help.openai.com</a></span></li>
+            <li id="src-3"><span>OpenAI Help Center, "Data Controls FAQ": <a href="https://help.openai.com/en/articles/7730893-data-controls-faq" target="_blank" rel="noopener">help.openai.com</a></span></li>
+            <li id="src-4"><span>Google, Gemini Apps Privacy Hub (updated December 2026): <a href="https://support.google.com/gemini/answer/13594961" target="_blank" rel="noopener">support.google.com</a></span></li>
+            <li id="src-5"><span>PiunikaWeb, "Google Chrome gets a built-in Gemini Summarize button for PDFs in latest Beta" (June 29, 2026): <a href="https://piunikaweb.com/2026/06/29/google-chrome-gets-a-built-in-gemini-summarize-button-for-pdfs-in-latest-beta/" target="_blank" rel="noopener">piunikaweb.com</a></span></li>
+            <li id="src-6"><span>Windows Forum, "Edge 145 adds Summarize and Explain for PDFs with Copilot" (February 18, 2026): <a href="https://windowsforum.com/news/edge-145-adds-summarize-and-explain-for-pdfs-with-copilot.402319/" target="_blank" rel="noopener">windowsforum.com</a></span></li>
+            <li id="src-7"><span>OWASP GenAI Security Project, "LLM01:2025 Prompt Injection": <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">genai.owasp.org</a></span></li>
+            <li id="src-8"><span>Duke Pratt School of Engineering, "Thwarting hidden resume hacks targeting AI hiring tools" (July 22, 2026): <a href="https://pratt.duke.edu/news/thwarting-prompt-injection/" target="_blank" rel="noopener">pratt.duke.edu</a></span></li>
+          </ol>
+          <p class="updated-note">Published January 1, 2027. AI services change their privacy settings and retention periods often, so check each provider's help pages for the latest details.</p>
+        </div>
+
+        <!-- CTA -->
+        <div class="article-cta">
+          <h3>Prepare Your PDF Privately</h3>
+          <p>Extract pages, check metadata and edit PDFs in your browser. No uploads, no account, no AI.</p>
+          <a href="/" class="cta-btn"><i class="fas fa-file-pdf"></i> Open PDF Editor, It's Free</a>
+        </div>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fas fa-file-pdf"></i></div>
+          <span class="footer-logo-text">QwikPDF</span>
+        </div>
+        <p>Free browser-based PDF editor with 20+ tools. Your files never leave your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="/pages/about.html">About Us</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="/pages/journey.html">Our Story</a>
+        <a href="https://qwikpdf.com/blog/blog.html">Blog</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="/pages/privacy.html">Privacy Policy</a>
+        <a href="/pages/terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 qwikpdf.com · All rights reserved.</p>
+      <div class="footer-security">
+        <i class="fas fa-shield-alt"></i>
+        Files never uploaded · 100% browser-based · GDPR friendly
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  document.getElementById('navHamburger').addEventListener('click', function () {
+    document.getElementById('navMobileLinks').classList.toggle('open');
+  });
+</script>
+</body>
+</html>

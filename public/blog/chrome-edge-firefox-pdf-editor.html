@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="content-language" content="en">
+  <meta name="robots" content="index, follow">
+  <title>Chrome, Edge and Firefox PDF Editors Compared (2027): What They Can Do | QwikPDF</title>
+  <meta name="description" content="What the built-in PDF editors in Chrome, Edge and Firefox can do in 2027, side by side, and which PDF jobs still need a separate online editor.">
+  <meta name="keywords" content="edit PDF in Chrome, Chrome PDF editor, Edge PDF editor, Firefox PDF editor, browser PDF editor, annotate PDF in browser, delete pages PDF Firefox, add text to PDF in Edge">
+
+  <meta property="og:title" content="Chrome, Edge and Firefox Can Now Edit PDFs: What They Do and Where They Stop">
+  <meta property="og:description" content="A side-by-side look at the PDF tools built into Chrome, Edge and Firefox, and the jobs they still can&#x27;t do.">
+  <meta property="og:url" content="https://qwikpdf.com/blog/chrome-edge-firefox-pdf-editor.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://qwikpdf.com/img/preview-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chrome, Edge and Firefox Can Now Edit PDFs: What They Do and Where They Stop">
+  <meta name="twitter:description" content="A side-by-side look at the PDF tools built into Chrome, Edge and Firefox, and the jobs they still can&#x27;t do.">
+  <meta name="twitter:image" content="https://qwikpdf.com/img/preview-image.png">
+
+  <link rel="canonical" href="https://qwikpdf.com/blog/chrome-edge-firefox-pdf-editor.html">
+  <link rel="icon" href="/img/favicon.png" type="image/x-icon">
+  <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Chrome, Edge and Firefox Can Now Edit PDFs: What They Do and Where They Stop",
+  "description": "What the built-in PDF editors in Chrome, Edge and Firefox can do in 2027, side by side, and which PDF jobs still need a separate online editor.",
+  "image": "https://qwikpdf.com/img/preview-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "QwikPDF"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QwikPDF",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://qwikpdf.com/img/favicon.png"
+    }
+  },
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://qwikpdf.com/blog/chrome-edge-firefox-pdf-editor.html"
+  }
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I edit a PDF in Google Chrome?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can annotate it. Since Chrome 145 on desktop, you can highlight text, add sticky notes and add basic signatures, and Chrome can fill in form fields and draw on pages. Google hasn't announced typing new text onto the page, and Chrome can't change existing text or delete and reorder pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Microsoft Edge edit PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Edge can add text, draw, highlight, add comments, fill in basic forms and read PDFs aloud, and Copilot can summarize them. Editing the text already in a PDF goes through Adobe Acrobat and needs a paid subscription."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Firefox delete or reorder PDF pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since Firefox 150 (April 2026), the built-in PDF viewer can reorder pages and copy, paste, delete or export them, and Mozilla's help page also describes merging another PDF into the open one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are signatures added in a browser legally binding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are image or drawn signatures, not certificate-based e-signatures. Mozilla says signatures added in the Firefox PDF viewer are not legally binding e-signatures. Many everyday forms accept a drawn signature, but check what the recipient needs for legal or official documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still need a PDF editor if my browser can annotate PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For many small jobs, no. You still need one to change existing text, compress a file to a set size, convert pages to or from images, add page numbers or watermarks, and, in Chrome or Edge, to merge files or delete pages."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --g:    #01796f;
+      --gd:   #015f57;
+      --ga:   #00a896;
+      --gl:   #e6f4f3;
+      --gxl:  #f0faf9;
+      --bdr:  #cde3e1;
+      --tx:   #152a27;
+      --mu:   #4a7a77;
+      --white: #ffffff;
+      --r:    14px;
+      --shadow: 0 4px 24px rgba(1,121,111,.10), 0 1px 6px rgba(0,0,0,.05);
+      --shadow-lg: 0 12px 48px rgba(1,121,111,.15), 0 2px 10px rgba(0,0,0,.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--tx);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--g); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bdr);
+    }
+    .nav-inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      height: 58px; gap: 16px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-icon i { color: #fff; font-size: 13px; }
+    .nav-logo-text { font-size: .95rem; font-weight: 700; color: var(--tx); letter-spacing: -.02em; }
+    .nav-logo-text span { color: var(--g); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a { font-size: .82rem; font-weight: 600; color: var(--mu); padding: 5px 11px; border-radius: 7px; border: 1px solid transparent; transition: all .15s; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--g); background: var(--gxl); border-color: var(--bdr); text-decoration: none; }
+    .nav-cta { background: var(--g) !important; color: #fff !important; border-color: var(--gd) !important; padding: 6px 14px !important; }
+    .nav-cta:hover { background: var(--gd) !important; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { display: block; width: 20px; height: 2px; background: var(--tx); border-radius: 2px; }
+    .nav-mobile-links { display: none; flex-direction: column; gap: 2px; padding: 10px 24px 14px; border-top: 1px solid var(--bdr); background: var(--white); }
+    .nav-mobile-links.open { display: flex; }
+    .nav-mobile-links a { font-size: .9rem; font-weight: 600; color: var(--tx); padding: 9px 12px; border-radius: 8px; transition: background .12s; }
+    .nav-mobile-links a:hover { background: var(--gxl); text-decoration: none; }
+    .nav-mobile-links .nav-cta { background: var(--g) !important; color: #fff !important; text-align: center; margin-top: 4px; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--g) 0%, var(--gd) 100%);
+      padding: 64px 0 56px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,.06) 0%, transparent 60%), radial-gradient(circle at 80% 20%, rgba(255,255,255,.04) 0%, transparent 50%);
+    }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 5px 14px; border-radius: 50px; margin-bottom: 18px; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(1.7rem, 4vw, 2.8rem); color: #fff; line-height: 1.2; margin-bottom: 14px; position: relative; max-width: 780px; margin-left: auto; margin-right: auto; }
+    .hero-meta { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 18px; position: relative; }
+    .hero-meta span { font-size: .8rem; color: rgba(255,255,255,.75); display: flex; align-items: center; gap: 6px; }
+
+    /* ── LAYOUT ── */
+    main { flex: 1; padding: 60px 0 80px; }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      position: sticky; top: 78px;
+      background: var(--gxl); border: 1.5px solid var(--bdr);
+      border-radius: var(--r); padding: 22px 20px;
+    }
+    .toc-title { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mu); margin-bottom: 14px; }
+    .toc a { display: flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 500; color: var(--mu); padding: 6px 10px; border-radius: 8px; transition: all .12s; margin-bottom: 2px; }
+    .toc a:hover { background: var(--gl); color: var(--g); text-decoration: none; }
+    .toc a i { font-size: 9px; flex-shrink: 0; }
+
+    /* Article body */
+    .article-body { min-width: 0; }
+
+    /* Summary box */
+    .summary-box {
+      background: var(--gxl); border: 1.5px solid var(--bdr);
+      border-left: 4px solid var(--g); border-radius: var(--r);
+      padding: 22px 26px; margin-bottom: 44px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .summary-box i { color: var(--g); font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+    .summary-box p { font-size: .92rem; color: var(--mu); line-height: 1.75; margin: 0; }
+    .summary-box strong { color: var(--tx); }
+
+    /* Sections */
+    .article-section { margin-bottom: 52px; scroll-margin-top: 90px; }
+    .article-section:last-child { margin-bottom: 0; }
+
+    .section-label-inline {
+      display: inline-block; font-size: .68rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--g);
+      background: var(--gl); padding: 3px 10px; border-radius: 50px; margin-bottom: 10px;
+    }
+
+    .article-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem; color: var(--tx);
+      margin-bottom: 16px; line-height: 1.25;
+      padding-bottom: 12px; border-bottom: 2px solid var(--bdr);
+    }
+    .article-section h3 { font-size: 1.05rem; font-weight: 700; color: var(--tx); margin: 24px 0 10px; }
+    .article-section p { font-size: .93rem; color: #3a5552; line-height: 1.85; margin-bottom: 14px; }
+    .article-section p:last-child { margin-bottom: 0; }
+    .article-section ul, .article-section ol { padding-left: 0; list-style: none; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .article-section ul li, .article-section ol li { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; color: #3a5552; line-height: 1.7; }
+    .article-section ul li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--g); flex-shrink: 0; margin-top: 9px; }
+    .article-section ol { counter-reset: item; }
+    .article-section ol li { counter-increment: item; }
+    .article-section ol li::before { content: counter(item); min-width: 22px; height: 22px; background: var(--g); color: #fff; border-radius: 50%; font-size: .72rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 3px; }
+
+    /* Stat cards */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0; }
+    .stat-card { background: var(--gxl); border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 20px 16px; text-align: center; }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 1.9rem; color: var(--g); display: block; line-height: 1; margin-bottom: 6px; }
+    .stat-lbl { font-size: .75rem; font-weight: 600; color: var(--mu); text-transform: uppercase; letter-spacing: .05em; }
+    .stat-sub { font-size: .72rem; color: var(--mu); margin-top: 4px; display: block; }
+
+    /* Info cards grid */
+    .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; }
+    .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 20px 0; }
+    .info-card { background: var(--white); border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 22px 20px; position: relative; overflow: hidden; transition: all .2s; }
+    .info-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--g), var(--ga)); }
+    .info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--g); }
+    .info-card-icon { width: 44px; height: 44px; background: var(--gl); border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--g); font-size: 17px; margin-bottom: 14px; }
+    .info-card h4 { font-size: .95rem; font-weight: 700; color: var(--tx); margin-bottom: 8px; }
+    .info-card p { font-size: .85rem; color: var(--mu); line-height: 1.7; margin: 0; }
+
+    /* Warning/info banners */
+    .banner { border-radius: var(--r); padding: 18px 22px; margin: 20px 0; display: flex; align-items: flex-start; gap: 14px; }
+    .banner-warn { background: #fff8e6; border: 1.5px solid #f0c040; }
+    .banner-info { background: var(--gxl); border: 1.5px solid var(--bdr); }
+    .banner i { font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+    .banner-warn i { color: #c87a00; }
+    .banner-info i { color: var(--g); }
+    .banner p { font-size: .9rem; line-height: 1.75; margin: 0; color: #3a5552; }
+    .banner strong { color: var(--tx); }
+
+    /* Table */
+    .article-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: .88rem; }
+    .article-table th { background: var(--g); color: #fff; padding: 11px 14px; text-align: left; font-weight: 600; font-size: .8rem; letter-spacing: .03em; }
+    .article-table td { padding: 10px 14px; border-bottom: 1px solid var(--bdr); color: #3a5552; line-height: 1.55; vertical-align: top; }
+    .article-table tr:nth-child(even) td { background: var(--gxl); }
+    .article-table tr:hover td { background: var(--gl); }
+    .check { color: var(--g); font-weight: 700; }
+    .cross { color: #c53030; font-weight: 700; }
+
+    /* Chart container */
+    .chart-wrap { background: var(--white); border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 24px; margin: 20px 0; box-shadow: var(--shadow); }
+    .chart-title { font-size: .85rem; font-weight: 700; color: var(--tx); margin-bottom: 16px; }
+
+    /* CTA */
+    .article-cta { background: linear-gradient(135deg, var(--g), var(--gd)); border-radius: var(--r); padding: 44px 40px; text-align: center; margin-top: 52px; position: relative; overflow: hidden; }
+    .article-cta::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.06); }
+    .article-cta h3 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: #fff; margin-bottom: 10px; position: relative; }
+    .article-cta p { font-size: .92rem; color: rgba(255,255,255,.82); margin-bottom: 24px; position: relative; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--g); font-size: .9rem; font-weight: 700; padding: 12px 28px; border-radius: 50px; transition: all .18s; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+    .cta-btn:hover { background: var(--gxl); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    .site-footer { background: var(--tx); padding: 48px 0 28px; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-brand p { font-size: .83rem; color: rgba(255,255,255,.55); line-height: 1.7; margin-top: 12px; max-width: 260px; }
+    .footer-logo { display: flex; align-items: center; gap: 9px; }
+    .footer-logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--g), var(--ga)); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .footer-logo-icon i { color: #fff; font-size: 13px; }
+    .footer-logo-text { font-size: .95rem; font-weight: 700; color: #fff; }
+    .footer-col h4 { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+    .footer-col a { display: block; font-size: .85rem; color: rgba(255,255,255,.65); margin-bottom: 9px; transition: color .12s; }
+    .footer-col a:hover { color: #fff; text-decoration: none; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; gap: 16px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.35); }
+    .footer-security { font-size: .75rem; color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 8px 14px; display: flex; align-items: center; gap: 7px; }
+    .footer-security i { color: var(--ga); font-size: 11px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .article-layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-grid-3 { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .card-grid-2, .card-grid-3 { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .article-cta { padding: 36px 24px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      main { padding: 44px 0 60px; }
+      .hero { padding: 52px 0 44px; }
+    }
+
+    /* Prediction box */
+    .prediction { background: #fffdf5; border: 1.5px solid #f0d98a; border-left: 4px solid #c87a00; border-radius: var(--r); padding: 16px 20px; margin: 20px 0 0; }
+    .prediction-label { display: inline-flex; align-items: center; gap: 6px; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #9a5d00; margin-bottom: 6px; }
+    .prediction p { font-size: .9rem; color: #3a5552; line-height: 1.75; margin: 0; }
+    .article-section p a, .article-section li a { text-decoration: underline; text-underline-offset: 2px; }
+    sup.src { font-size: .68rem; font-weight: 700; margin-left: 1px; }
+    sup.src a { text-decoration: none; }
+
+    /* Sources */
+    .sources-list { counter-reset: src; list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .sources-list li { counter-increment: src; font-size: .84rem; color: var(--mu); line-height: 1.6; display: flex; gap: 10px; scroll-margin-top: 90px; overflow-wrap: anywhere; }
+    .sources-list li::before { content: counter(src) "."; font-weight: 700; color: var(--g); min-width: 22px; flex-shrink: 0; }
+    .article-section .sources-list li::before { width: auto; height: auto; background: none; border-radius: 0; margin-top: 0; }
+
+    /* FAQ */
+    .faq-item { border: 1.5px solid var(--bdr); border-radius: var(--r); padding: 18px 20px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1rem; }
+    .faq-item p { margin: 0; }
+    .updated-note { font-size: .82rem; color: var(--mu); margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+
+<!-- ── NAV ── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-file-pdf"></i></div>
+        <span class="nav-logo-text">Qwik<span>PDF</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/pages/about.html">About</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="https://qwikpdf.com/blog/blog.html" class="active">Blog</a>
+        <a href="/pages/privacy.html">Privacy</a>
+        <a href="/" class="nav-cta"><i class="fas fa-arrow-left" style="font-size:10px;"></i> Back to Editor</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-links" id="navMobileLinks">
+    <a href="/pages/about.html">About</a>
+    <a href="/pages/contact.html">Contact</a>
+    <a href="https://qwikpdf.com/blog/blog.html">Blog</a>
+    <a href="/pages/privacy.html">Privacy Policy</a>
+    <a href="/pages/terms.html">Terms of Service</a>
+    <a href="/" class="nav-cta">← Back to PDF Editor</a>
+  </div>
+</nav>
+
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><i class="fas fa-window-maximize" style="font-size:9px;"></i> Comparison</div>
+    <h1>Chrome, Edge and Firefox Can Now Edit PDFs: What They Do and Where They Stop</h1>
+    <div class="hero-meta">
+      <span><i class="fas fa-calendar-alt"></i> January 2027</span>
+      <span><i class="fas fa-clock"></i> 8 min read</span>
+      <span><i class="fas fa-tag"></i> Comparison</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="container">
+    <div class="article-layout">
+
+      <!-- TOC Sidebar -->
+      <aside class="toc">
+        <div class="toc-title">In This Article</div>
+        <a href="#table"><i class="fas fa-chevron-right"></i> Side-by-side table</a>
+        <a href="#chrome"><i class="fas fa-chevron-right"></i> Chrome</a>
+        <a href="#edge"><i class="fas fa-chevron-right"></i> Edge</a>
+        <a href="#firefox"><i class="fas fa-chevron-right"></i> Firefox</a>
+        <a href="#gaps"><i class="fas fa-chevron-right"></i> What browsers still can't do</a>
+        <a href="#which"><i class="fas fa-chevron-right"></i> Which to use</a>
+        <a href="#faq"><i class="fas fa-chevron-right"></i> FAQ</a>
+        <a href="#sources"><i class="fas fa-chevron-right"></i> Sources</a>
+      </aside>
+
+      <!-- Article body -->
+      <article class="article-body">
+
+        <div class="summary-box">
+          <i class="fas fa-window-maximize"></i>
+          <p><strong>Short version:</strong> All three big browsers can now do more than display a PDF. Chrome added highlights and sticky notes in 2026, Edge lets you add text, draw and highlight, and Firefox has become a real editor that can add text, images and signatures, merge PDFs and delete or reorder pages. None of them changes the text already on the page for free, shrinks a file to a set size, or converts pages to and from images. For those jobs a dedicated PDF editor still helps.</p>
+        </div>
+
+        <div class="article-section">
+          <p>A few years ago, the PDF viewer in your browser was for reading and printing. If you needed to add a line of text or sign a form, you went looking for another app. That is changing quickly, and it means you may not need a separate tool for many small jobs.</p>
+          <p>Our <a href="/blog/pdf-editor-trends-2027.html">PDF trends for 2027</a> post called this "browsers and phones absorb basic editing". This guide goes into detail: exactly what each browser can do today, according to the browser makers and recent reporting, and where each one stops.</p>
+        </div>
+
+        <div class="article-section" id="table">
+          <span class="section-label-inline">At a glance</span>
+          <h2>Chrome vs Edge vs Firefox: PDF features side by side</h2>
+          <table class="article-table">
+            <thead><tr><th>Feature</th><th>Chrome (desktop)</th><th>Edge</th><th>Firefox</th></tr></thead>
+            <tbody>
+              <tr><td>Fill in form fields</td><td class="check">Yes</td><td class="check">Yes (basic)</td><td class="check">Yes</td></tr>
+              <tr><td>Highlight text</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+              <tr><td>Notes or comments</td><td class="check">Sticky notes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+              <tr><td>Draw with a pen</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+              <tr><td>Type new text on the page</td><td>Not announced</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+              <tr><td>Add images</td><td>Not announced</td><td>Not listed</td><td class="check">Yes, with alt text</td></tr>
+              <tr><td>Signature</td><td>Basic</td><td>Draw it by hand</td><td class="check">Typed, drawn or image, saved for reuse</td></tr>
+              <tr><td>Delete, reorder, copy pages</td><td class="cross">No</td><td class="cross">No</td><td class="check">Yes</td></tr>
+              <tr><td>Merge PDFs</td><td class="cross">No</td><td class="cross">No</td><td class="check">Yes</td></tr>
+              <tr><td>Edit existing text</td><td class="cross">No</td><td>Paid, with Acrobat</td><td class="cross">No</td></tr>
+              <tr><td>AI summary</td><td>In testing (Gemini)</td><td class="check">Copilot</td><td class="cross">No</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:.82rem;">Based on the sources linked at the end, as of January 2027. Features roll out gradually and can differ by version, device and country.</p>
+        </div>
+
+        <div class="article-section" id="chrome">
+          <span class="section-label-inline">Chrome</span>
+          <h2>Google Chrome: annotations arrive</h2>
+          <p>In February 2026 Google announced that you can "highlight text and add notes to a PDF right from your browser".<sup class="src"><a href="#src-1">1</a></sup> Chrome Unboxed reported that the update came with Chrome 145 on desktop and added highlighting, sticky notes and basic signatures.<sup class="src"><a href="#src-2">2</a></sup> Chrome can also fill in form fields, and a draw tool lets you mark up a page or sign by hand.<sup class="src"><a href="#src-3">3</a></sup> Google also added a way to save a PDF straight to Google Drive.<sup class="src"><a href="#src-1">1</a></sup></p>
+          <p>On Android, Chrome has opened PDFs itself since version 135, with a pen, highlighter and eraser, and a button to save an edited copy.<sup class="src"><a href="#src-4">4</a></sup></p>
+          <p><strong>Where it stops:</strong> Google's announcement doesn't include typing new text onto the page or inserting images, and Chrome can't delete or reorder pages.<sup class="src"><a href="#src-10">10</a></sup> A common workaround for removing pages is to print to PDF and choose a page range, which only works for a continuous block of pages.<sup class="src"><a href="#src-3">3</a></sup> Google has also been testing a Gemini Summarize button for PDFs.<sup class="src"><a href="#src-11">11</a></sup></p>
+        </div>
+
+        <div class="article-section" id="edge">
+          <span class="section-label-inline">Edge</span>
+          <h2>Microsoft Edge: add text, ink and Copilot</h2>
+          <p>Edge's PDF reader lets you draw ("inking"), highlight, add comments, have a PDF read aloud, and fill in basic forms. JavaScript forms and the older XFA form type are not supported. Edge can also check certificate-based digital signatures in a PDF.<sup class="src"><a href="#src-5">5</a></sup> Microsoft's own feature page adds an <strong>Add text</strong> button for typing anywhere on the page, built-in translation and Copilot summaries.<sup class="src"><a href="#src-6">6</a></sup><sup class="src"><a href="#src-12">12</a></sup></p>
+          <p>Behind the scenes, Edge switched its PDF engine to one made by Adobe, and Microsoft planned to retire the old engine in early 2026. The viewer shows an "Edit with Acrobat" button, but editing the text already in a PDF that way needs a paid Acrobat subscription.<sup class="src"><a href="#src-7">7</a></sup></p>
+          <p><strong>Where it stops:</strong> Edge can't delete or reorder pages,<sup class="src"><a href="#src-10">10</a></sup> and Microsoft doesn't list merging files or inserting images. For signatures, you draw with the pen tool.</p>
+        </div>
+
+        <div class="article-section" id="firefox">
+          <span class="section-label-inline">Firefox</span>
+          <h2>Firefox: closest to a real PDF editor</h2>
+          <p>Mozilla's help page lists a long set of tools: add text in a chosen size and colour, draw, highlight, comment, insert images (with alt text for screen readers), add a typed, drawn or image signature and save it for reuse, and fill in forms.<sup class="src"><a href="#src-8">8</a></sup></p>
+          <p>Since Firefox 150 in April 2026, the viewer can also reorder pages and copy, paste, delete or export them.<sup class="src"><a href="#src-9">9</a></sup> Mozilla's help page now describes merging as well: you can add another PDF into the open document, though only PDF files can be merged.<sup class="src"><a href="#src-8">8</a></sup></p>
+          <p><strong>Where it stops:</strong> Firefox adds new things on top of the page; it doesn't change the text that is already there. Mozilla also says plainly that "signatures added using the Firefox PDF viewer are not legally binding e-signatures".<sup class="src"><a href="#src-8">8</a></sup> The same is true of QwikPDF's <a href="/sign-pdf-online.html">Sign PDF tool</a>, which places your signature on the page as an image.</p>
+        </div>
+
+        <div class="article-section" id="gaps">
+          <span class="section-label-inline">The gaps</span>
+          <h2>What browser PDF editors still can't do</h2>
+          <p>These are the jobs where a dedicated online PDF editor still earns its place. All of the QwikPDF tools below run in your browser tab, so the file stays on your device.</p>
+          <div class="card-grid-2">
+            <div class="info-card"><div class="info-card-icon"><i class="fas fa-i-cursor"></i></div><h4>Change the text that's already there</h4><p>Fixing a typo or a date in the original text, in a matching font. <a href="/">Edit PDF text</a> does this for free; Edge sends you to a paid Acrobat plan.</p></div>
+            <div class="info-card"><div class="info-card-icon"><i class="fas fa-compress-alt"></i></div><h4>Shrink a file to a set size</h4><p>Upload portals often cap files at 100 KB, 200 KB or 1 MB. <a href="/compress-pdf.html">Compress PDF</a> or go straight to <a href="/compress-pdf-to-200kb.html">200 KB</a>.</p></div>
+            <div class="info-card"><div class="info-card-icon"><i class="fas fa-layer-group"></i></div><h4>Merge, split and delete pages in Chrome or Edge</h4><p>Firefox now does this; Chrome and Edge don't. Use <a href="/pdf-merger.html">Merge PDF</a>, <a href="/pdf-splitter.html">Split PDF</a> or <a href="/pdf-organizer.html">delete pages</a>.</p></div>
+            <div class="info-card"><div class="info-card-icon"><i class="fas fa-image"></i></div><h4>Convert to and from images</h4><p>Save pages as pictures with <a href="/pdf-to-jpg-converter.html">PDF to JPG</a>, or turn photos of documents into a PDF with <a href="/jpg-to-pdf.html">JPG to PDF</a>.</p></div>
+            <div class="info-card"><div class="info-card-icon"><i class="fas fa-list-ol"></i></div><h4>Page numbers, watermarks, crop</h4><p><a href="/add-page-numbers-to-pdf.html">Add page numbers</a>, <a href="/add-watermark-to-pdf.html">add a watermark</a>, <a href="/crop-pdf.html">crop pages</a> or <a href="/rotate-pdf.html">rotate them permanently</a>.</p></div>
+            <div class="info-card"><div class="info-card-icon"><i class="fas fa-info-circle"></i></div><h4>See and change file details</h4><p>Check a file's metadata and fonts with the <a href="/check-pdf-details-online.html">PDF details inspector</a> and change them with the <a href="/pdf-metadata-editor.html">metadata editor</a>.</p></div>
+          </div>
+          <div class="prediction">
+            <span class="prediction-label"><i class="fas fa-lightbulb"></i> Our prediction</span>
+            <p>With Firefox now offering page tools and merging, we expect Chrome or Edge to add at least basic page deletion and reordering in 2027. Editing existing text and compressing to a set size will stay with dedicated tools for longer, because they are much harder to do well.</p>
+          </div>
+        </div>
+
+        <div class="article-section" id="which">
+          <span class="section-label-inline">Our advice</span>
+          <h2>Which should you use?</h2>
+          <ol>
+            <li><span><strong>Just highlighting or leaving a note?</strong> Use the browser you already have.</span></li>
+            <li><span><strong>Filling and signing a simple form?</strong> Firefox or Edge will usually do. If you use Chrome, QwikPDF's <a href="/fill-pdf-forms.html">form filler</a> adds text, ticks and symbols anywhere on the page.</span></li>
+            <li><span><strong>Removing, reordering or merging pages?</strong> Firefox can do it. In Chrome or Edge, use a page tool.</span></li>
+            <li><span><strong>Fixing existing text, compressing or converting?</strong> Use a dedicated PDF editor.</span></li>
+            <li><span><strong>Thinking of using the AI summary button?</strong> Remember it sends the document to the cloud. Read our guide to <a href="/blog/use-chatgpt-gemini-with-pdf-safely.html">using AI with PDFs safely</a> first.</span></li>
+          </ol>
+          <p>For more ways to work without paid software, see <a href="/blog/how-to-edit-pdf-without-adobe.html">how to edit a PDF without Adobe</a>.</p>
+        </div>
+
+        <!-- FAQ -->
+        <div class="article-section" id="faq">
+          <span class="section-label-inline">FAQ</span>
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Can I edit a PDF in Google Chrome?</h3>
+            <p>You can annotate it. Since Chrome 145 on desktop, you can highlight text, add sticky notes and add basic signatures, and Chrome can fill in form fields and draw on pages. Google hasn&#x27;t announced typing new text onto the page, and Chrome can&#x27;t change existing text or delete and reorder pages.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can Microsoft Edge edit PDFs?</h3>
+            <p>Edge can add text, draw, highlight, add comments, fill in basic forms and read PDFs aloud, and Copilot can summarize them. Editing the text already in a PDF goes through Adobe Acrobat and needs a paid subscription.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can Firefox delete or reorder PDF pages?</h3>
+            <p>Yes. Since Firefox 150 (April 2026), the built-in PDF viewer can reorder pages and copy, paste, delete or export them, and Mozilla&#x27;s help page also describes merging another PDF into the open one.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Are signatures added in a browser legally binding?</h3>
+            <p>They are image or drawn signatures, not certificate-based e-signatures. Mozilla says signatures added in the Firefox PDF viewer are not legally binding e-signatures. Many everyday forms accept a drawn signature, but check what the recipient needs for legal or official documents.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do I still need a PDF editor if my browser can annotate PDFs?</h3>
+            <p>For many small jobs, no. You still need one to change existing text, compress a file to a set size, convert pages to or from images, add page numbers or watermarks, and, in Chrome or Edge, to merge files or delete pages.</p>
+          </div>
+        </div>
+
+        <!-- Sources -->
+        <div class="article-section" id="sources">
+          <span class="section-label-inline">Sources</span>
+          <h2>Sources</h2>
+          <ol class="sources-list">
+            <li id="src-1"><span>Google, "New features in Chrome for work, life and everything in between" (February 19, 2026): <a href="https://blog.google/products-and-platforms/products/chrome/chrome-productivity-improvements/" target="_blank" rel="noopener">blog.google</a></span></li>
+            <li id="src-2"><span>Chrome Unboxed, "Chrome's latest update brings native split view and PDF annotations to the desktop" (February 19, 2026): <a href="https://chromeunboxed.com/chromes-latest-update-brings-native-split-view-and-pdf-annotations-to-the-desktop/" target="_blank" rel="noopener">chromeunboxed.com</a></span></li>
+            <li id="src-3"><span>Lawrence Technological University, "Use Google Chrome to annotate, comment and fill in PDFs" (2026): <a href="https://ltu.edu/wp-content/uploads/2026/03/Use-Google-Chrome-to-Annotate-Comment-Fill-in-PDFs.pdf" target="_blank" rel="noopener">ltu.edu</a></span></li>
+            <li id="src-4"><span>heise online, "Android: Chrome browser gets native PDF tool with annotation tools": <a href="https://heise.de/-10363031" target="_blank" rel="noopener">heise.de</a></span></li>
+            <li id="src-5"><span>Microsoft Learn, "PDF reader in Microsoft Edge": <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-pdf" target="_blank" rel="noopener">learn.microsoft.com</a></span></li>
+            <li id="src-6"><span>Microsoft, Edge PDF reader feature page: <a href="https://www.microsoft.com/en-gb/edge/features/pdf-reader" target="_blank" rel="noopener">microsoft.com</a></span></li>
+            <li id="src-7"><span>Windows Latest, "Microsoft Edge will auto update PDF to Adobe engine, won't kill off legacy PDF until 2026" (April 16, 2025): <a href="https://windowslatest.com/2025/04/16/microsoft-edge-will-auto-update-pdf-to-adobe-engine-wont-kill-off-legacy-pdf-until-2026" target="_blank" rel="noopener">windowslatest.com</a></span></li>
+            <li id="src-8"><span>Mozilla Support, "View and edit PDF files using Firefox's built-in viewer" (updated May 2026): <a href="https://support.mozilla.org/en-US/kb/different-ways-access-pdf-files-firefox" target="_blank" rel="noopener">support.mozilla.org</a></span></li>
+            <li id="src-9"><span>PCWorld, "Firefox 150 turns its PDF viewer into a real PDF editor" (April 22, 2026): <a href="https://www.pcworld.com/article/3121683/firefox-150-turns-its-pdf-viewer-into-a-real-pdf-editor.html" target="_blank" rel="noopener">pcworld.com</a></span></li>
+            <li id="src-10"><span>Digital Citizen, "Firefox Nightly adds built-in PDF page deletion and reordering, while Chrome and Edge don't" (February 26, 2026): <a href="https://www.digitalcitizen.life/firefox-nightly-adds-built-in-pdf-page-deletion-and-reordering-while-chrome-and-edge-dont/" target="_blank" rel="noopener">digitalcitizen.life</a></span></li>
+            <li id="src-11"><span>PiunikaWeb, "Google Chrome gets a built-in Gemini Summarize button for PDFs in latest Beta" (June 29, 2026): <a href="https://piunikaweb.com/2026/06/29/google-chrome-gets-a-built-in-gemini-summarize-button-for-pdfs-in-latest-beta/" target="_blank" rel="noopener">piunikaweb.com</a></span></li>
+            <li id="src-12"><span>Windows Forum, "Edge 145 adds Summarize and Explain for PDFs with Copilot" (February 18, 2026): <a href="https://windowsforum.com/news/edge-145-adds-summarize-and-explain-for-pdfs-with-copilot.402319/" target="_blank" rel="noopener">windowsforum.com</a></span></li>
+          </ol>
+          <p class="updated-note">Published January 1, 2027. Browser features roll out gradually and change with each release, so check each source for the latest details.</p>
+        </div>
+
+        <!-- CTA -->
+        <div class="article-cta">
+          <h3>Do What Your Browser Can't</h3>
+          <p>Edit existing text, compress, merge and convert PDFs in your browser. No uploads, no account.</p>
+          <a href="/" class="cta-btn"><i class="fas fa-file-pdf"></i> Open PDF Editor, It's Free</a>
+        </div>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fas fa-file-pdf"></i></div>
+          <span class="footer-logo-text">QwikPDF</span>
+        </div>
+        <p>Free browser-based PDF editor with 20+ tools. Your files never leave your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="/pages/about.html">About Us</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="/pages/journey.html">Our Story</a>
+        <a href="https://qwikpdf.com/blog/blog.html">Blog</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="/pages/privacy.html">Privacy Policy</a>
+        <a href="/pages/terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 qwikpdf.com · All rights reserved.</p>
+      <div class="footer-security">
+        <i class="fas fa-shield-alt"></i>
+        Files never uploaded · 100% browser-based · GDPR friendly
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  document.getElementById('navHamburger').addEventListener('click', function () {
+    document.getElementById('navMobileLinks').classList.toggle('open');
+  });
+</script>
+</body>
+</html>
