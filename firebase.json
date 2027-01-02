@@ -5,6 +5,23 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/home",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/sample-pdf.html",
+        "destination": "/sample-pdf-files-download.html",
+        "type": 301
+      },
+      {
+        "source": "/pdf-metadata-editor",
+        "destination": "/pdf-metadata-editor.html",
+        "type": 301
+      }
     ]
   },
   "functions": [
