@@ -1,0 +1,15 @@
+name: IndexNow - submit every page
+# Run by hand (Actions tab > "IndexNow - submit every page" > Run workflow) to send
+# every URL in public/sitemap.xml to IndexNow, for example once after setup.
+# Day to day, the deploy workflow submits only the pages that changed.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit sitemap URLs to IndexNow
+        run: node tools/indexnow-submit.mjs --all
